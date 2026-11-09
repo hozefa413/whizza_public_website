@@ -1,0 +1,1 @@
+window.WHIZZA_CORE_API_BASE_URL = '';
