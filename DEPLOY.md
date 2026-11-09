@@ -31,6 +31,35 @@ submissions are sent to `POST /api/public/submissions` and stored by the core
 API in PostgreSQL. There is no Google Sheets or Apps Script submission
 integration. Historical spreadsheet responses, if any, have not been imported.
 
+### Enable live survey submissions
+
+1. Deploy the core API with its PostgreSQL connection configured and the exact
+   public website origin in `CORS_ALLOWED_ORIGINS` (for example,
+   `https://www.example.com`; do not include a path or trailing slash).
+2. With the API migration/admin database credentials configured, run this from
+   the monorepo root to apply any pending migrations, including `0007`:
+
+   ```sh
+   npm --prefix core-app run db:migrate
+   ```
+
+3. Ensure the restricted runtime role has the survey insert policy and grants:
+
+   ```sh
+   npm --prefix core-app/apps/api run create-app-role
+   ```
+
+4. Set `window.WHIZZA_CORE_API_BASE_URL` in
+   `public/assets/api-config.js` to the deployed API origin, such as
+   `https://api.example.com`. If the website host reverse-proxies `/api` to the
+   core API on the same origin, leave it empty instead.
+5. Deploy the updated static `public/` directory and submit a test survey. A
+   successful request returns HTTP `201`; confirm storage through an authorized
+   database/admin connection. The runtime API role intentionally cannot read
+   survey responses.
+
+Historical spreadsheet responses have not been imported into PostgreSQL.
+
 ---
 
 ## Part 1 — Deploy it (pick ONE host)
