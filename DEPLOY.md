@@ -20,15 +20,16 @@ inventory below are relative to `public/`, except where marked repository-root.
 | `assets/` | Shared readiness styles, survey styles and scripts, configuration, and site icons. |
 | `assets/api-config.js` | Core API URL for survey submissions. |
 | `assets/portal-config.js` | B2C customer portal URL used by product links. |
-| Repository-root `archive/google-sheets/google-sheet-backend.gs` | Retired historical reference; do not deploy. |
 | Repository-root `netlify.toml`, `vercel.json` | Configure only `public/` as static output. |
 | `.nojekyll` | Makes GitHub Pages serve files as-is. |
 
 Before deployment, set `window.WHIZZA_CORE_API_BASE_URL` in
 `public/assets/api-config.js` (or configure a same-origin `/api` reverse proxy),
 set `window.WHIZZA_B2C_PORTAL_URL` in `public/assets/portal-config.js`, and add
-the public website origin to the core API's exact CORS allowlist. The website
-does not fall back to Google Sheets.
+the public website origin to the core API's exact CORS allowlist. Survey
+submissions are sent to `POST /api/public/submissions` and stored by the core
+API in PostgreSQL. There is no Google Sheets or Apps Script submission
+integration. Historical spreadsheet responses, if any, have not been imported.
 
 ---
 

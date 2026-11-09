@@ -39,7 +39,6 @@ served as-is.
 | `assets/survey.js` | Survey behaviour: country data, validation, submission. |
 | `assets/api-config.js` | Core API base URL configuration for survey submissions. |
 | `assets/portal-config.js` | B2C customer portal destination; set the URL before launch. |
-| Repository-root `archive/google-sheets/google-sheet-backend.gs` | Retired Google Apps Script kept for historical reference; not used for new submissions. |
 | `robots.txt` | Search engine indexing. |
 | `_headers` | Security + cache headers (Netlify / Cloudflare Pages). |
 | Repository-root `netlify.toml`, `vercel.json` | Host configs publish only `public/`, excluding archives and internal files. |
@@ -118,12 +117,15 @@ survey.html form
   → POST (URL-encoded, type=survey) → Whizza core API → PostgreSQL
 ```
 
-The API URL is configured in `assets/api-config.js` as
-`window.WHIZZA_CORE_API_BASE_URL`. Set it to the core API's origin for cross-origin
-deployments, or leave it empty when the site host reverse-proxies `/api` to the
-core API. The core API must allow the website's exact origin in
-`CORS_ALLOWED_ORIGINS`. The retired Apps Script is not used as a fallback and
-historical Google Sheet data has not been imported.
+The survey posts directly to the Whizza core API at
+`POST /api/public/submissions`; the API validates the response and stores it in
+PostgreSQL. The API URL is configured in `assets/api-config.js` as
+`window.WHIZZA_CORE_API_BASE_URL`. Set it to the core API's origin for
+cross-origin deployments, or leave it empty when the site host reverse-proxies
+`/api` to the core API. The core API must allow the website's exact origin in
+`CORS_ALLOWED_ORIGINS`. There is no Google Sheets or Apps Script submission
+integration. Historical spreadsheet responses, if any existed, have not been
+imported into PostgreSQL.
 
 Set `window.WHIZZA_B2C_PORTAL_URL` in `assets/portal-config.js` to the deployed
 B2C portal's HTTPS URL before production. Until then, product links land on a
