@@ -641,3 +641,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .eng-ckrow{display:flex;align-items:flex-start;gap:8px}
 .eng-ask-ck{font-weight:600;font-size:.88rem;line-height:1.3}
 .eng-qchk .eng-hint{margin-left:26px}
+
+/* Align controls across a row even when some questions have a hint and others don't */
+.eng-formgrid{align-items:stretch}
+.eng-q{display:flex;flex-direction:column;gap:6px}
+.eng-q>.st-in,.eng-q>.eng-numrow{margin-top:auto}
+.eng-ask{min-height:1.3em}
