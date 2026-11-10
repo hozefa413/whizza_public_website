@@ -1,8 +1,68 @@
-/* ============ dynamic form renderer, the visible face of the Question Intelligence Engine ============ */
+/* ============ dynamic form renderer — the visible face of the Question Intelligence Engine ============
+   Questions are asked in Whizza's voice: travel-experience framed, warm, and
+   scenario-aware (some phrasings change with the destination/route). Engine
+   logic and facts live in home-engine.js; this file only decides how we ask. */
 (function(){
   var host=document.getElementById('engForm'); if(!host)return;
   var VAL={}, CUR_TOUCHED={};
   var CORE=['egDest','egNat','egRes','egPurpose','egSupportVisa','egEmp','egSponsor','egRefusal','egCompliance'];
+
+  /* friendly destination names for scenario-aware phrasing */
+  var DESTN={uk:'the UK',schengen:'the Schengen zone',us:'the US',ca:'Canada',au:'Australia',
+             jp:'Japan',sg:'Singapore',tr:'Türkiye',nz:'New Zealand',uae:'the UAE'};
+  function dn(p){return DESTN[p.dest]||'your destination';}
+
+  /* travel-themed section headers: [title, subtitle] keyed by engine domain */
+  var DOMT={
+    Route:['Where to?','The shape of your journey'],
+    Trip:['Your trip','How long, and what for'],
+    Host:['Who you’re visiting','The people at the other end'],
+    Money:['The money story','What an officer checks you can afford'],
+    Funding:['Who’s paying','Self, family, or a sponsor'],
+    You:['About you','What keeps your life rooted'],
+    History:['Your travel record','Passport, past trips, any history'],
+    Logistics:['Trip logistics','The bookings that back your plan']
+  };
+
+  /* creative, on-brand ways of asking — {ask, hint}; either may be a fn(profile) */
+  var ASK={
+    egDest:{ask:'Where’s the journey taking you?',hint:'The rulebook changes completely by country — let’s start here.'},
+    egNat:{ask:'Which passport will you travel on?',hint:'Your passport selects which rules apply — never your risk.'},
+    egRes:{ask:'And where do you call home right now?',hint:'Where you apply from shapes the evidence you’ll gather.'},
+    egPurpose:{ask:function(p){return 'Why '+dn(p)+'? What’s this trip about?';}},
+    egSupportVisa:{ask:'Already hold a US, UK, Schengen or Ireland visa?',hint:'A strong prior visa can open an easier lane.'},
+    egDays:{ask:function(p){return 'How long in '+dn(p)+'?';},hint:'Your rough number of days on the ground.'},
+    egHostRel:{ask:'Who’s waiting for you there?'},
+    egHostStatus:{ask:'What’s their status in the country?'},
+    egSalary:{ask:'What lands in your account each month?',hint:'Steady income shows the trip won’t strain you.'},
+    egExpenses:{ask:'And what goes out each month?'},
+    egSavings:{ask:'What’s your travel fund looking like?',hint:function(p){return 'Enough to cover '+dn(p)+' comfortably, with a buffer.';}},
+    egCost:{ask:'Roughly, what will the whole trip cost?'},
+    egDeposit:{ask:'Any big, recent top-up to your balance?',hint:'Unexplained lump sums are the #1 funding query — a paper trail clears them.'},
+    egSponsor:{ask:'Who’s footing the bill?'},
+    egSponsorRel:{ask:'How do you know your sponsor?'},
+    egSponsorLoc:{ask:'Where does your sponsor live?'},
+    egSponsorScope:{ask:'How much are they covering?'},
+    egCompanyAuth:{ask:'Company letter authorising the spend is ready'},
+    egEmp:{ask:'How do you spend your working days?'},
+    egBizReg:{ask:'Is your business officially registered?'},
+    egEnrol:{ask:'Enrolment letter from your school is ready'},
+    egTies:{ask:'What’s anchoring you back home?',hint:'Jobs, family, property — the reasons you’ll return.'},
+    egPassport:{ask:'How much runway is left on your passport?'},
+    egCompliance:{ask:'Any overstays or bans in your past?'},
+    egRefusal:{ask:'Ever been turned down for a visa?'},
+    egRefWhere:{ask:'Which country refused you?'},
+    egRefWhen:{ask:'How recent was that?'},
+    egRefChanged:{ask:'What’s changed in your life since?'},
+    egHistory:{ask:'How well-stamped is your passport?'},
+    egHotel:{ask:'Somewhere to stay is booked'},
+    egTicket:{ask:'Return journey is booked'},
+    egIns:{ask:'Travel insurance is sorted'},
+    egLeave:{ask:'Leave from work is approved (NOC)'},
+    egInvite:{ask:'Invitation letter is in hand'}
+  };
+  function resolve(v,p){return typeof v==='function'?v(p):v;}
+
   function profileFromVals(){
     function v(id,d){return VAL[id]!==undefined?VAL[id]:d;}
     return {dest:v('egDest','uk'),nationality:v('egNat','IN'),residence:v('egRes','AE'),
@@ -25,33 +85,41 @@
   }
   window.WHIZZA_PROFILE=profileFromVals;
   var CURS=['AED','INR','PKR','BDT','LKR','NGN','EGP'];
+
   function renderForm(){
     var p=profileFromVals();
     var ids=WHIZZA_ENGINE.visibleQuestions(p);
     var ctx=WHIZZA_ENGINE.ctxOf(p);
-    /* currency intelligence: derive from residence until the user overrides */
     ['egSalaryCur','egSavingsCur','egCostCur'].forEach(function(cid){
       if(!CUR_TOUCHED[cid]) VAL[cid]=ctx.defaultCur;
     });
     var bar=document.getElementById('engCtxBar');
-    if(bar)bar.innerHTML=(ctx.pack?('Route: '+ctx.pack.name+' · '):'')+ids.length+' questions, tailored to your case, never a generic form';
+    if(bar)bar.innerHTML='✈ '+ids.length+' questions, shaped by your route'+(ctx.pack?(' to '+ctx.pack.name):'')+' — nothing generic, nothing assumed.';
     var html='',lastDom='';
     WHIZZA_ENGINE.QPACK.forEach(function(q){
       if(ids.indexOf(q.id)===-1)return;
-      if(q.dom!==lastDom){html+='<div class="eng-dom">'+q.dom+'</div>';lastDom=q.dom;}
+      if(q.dom!==lastDom){
+        var dt=DOMT[q.dom]||[q.dom,''];
+        html+='<div class="eng-dom"><span class="eng-dom-t">'+dt[0]+'</span>'+(dt[1]?'<span class="eng-dom-s">'+dt[1]+'</span>':'')+'</div>';
+        lastDom=q.dom;
+      }
+      var meta=ASK[q.id]||{};
+      var lab=resolve(meta.ask,p)||q.label;
+      var hint=resolve(meta.hint,p)||'';
+      var hintHtml=hint?'<span class="eng-hint">'+hint+'</span>':'';
       var val=VAL[q.id];
       if(q.type==='select'){
-        html+='<label class="st-lab eng-q">'+q.label+'<select id="'+q.id+'" class="st-in">'+
+        html+='<label class="eng-q"><span class="eng-ask">'+lab+'</span>'+hintHtml+'<select id="'+q.id+'" class="st-in">'+
           q.opts.map(function(o){return '<option value="'+o[0]+'"'+((val!==undefined?val:o[0])===o[0]&&val!==undefined?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></label>';
         if(val===undefined)VAL[q.id]=q.opts[0][0];
       } else if(q.type==='number'){
         var dv=val!==undefined?val:(q.val!==undefined?q.val:'');
-        html+='<label class="st-lab eng-q">'+q.label+'<span class="eng-numrow"><input id="'+q.id+'" class="st-in" type="number" min="0" value="'+dv+'">'+
+        html+='<label class="eng-q"><span class="eng-ask">'+lab+'</span>'+hintHtml+'<span class="eng-numrow"><input id="'+q.id+'" class="st-in" type="number" min="0" value="'+dv+'">'+
           (q.cur?('<select id="'+q.cur+'" class="st-in eng-cur">'+CURS.map(function(cu){return '<option'+((VAL[q.cur]||ctx.defaultCur)===cu?' selected':'')+'>'+cu+'</option>';}).join('')+'</select>'):'')+'</span></label>';
         if(val===undefined)VAL[q.id]=dv;
       } else {
         var cv=val!==undefined?!!val:(q.val!==undefined?q.val:false);
-        html+='<label class="st-chk eng-q eng-qchk"><input type="checkbox" id="'+q.id+'"'+(cv?' checked':'')+'> '+q.label+'</label>';
+        html+='<label class="eng-q eng-qchk"><span class="eng-ckrow"><input type="checkbox" id="'+q.id+'"'+(cv?' checked':'')+'> <span class="eng-ask eng-ask-ck">'+lab+'</span></span>'+hintHtml+'</label>';
         if(val===undefined)VAL[q.id]=cv;
       }
     });
