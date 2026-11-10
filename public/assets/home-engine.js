@@ -725,9 +725,12 @@ function applyPackOverride(j){
   PACKS_SOURCE='rulepacks.json · '+(j.version||PACK_DATE);
   return true;
 }
+/* reflect the live rule-pack date into any ".pack-date" stamp on the page */
+function fillPackDate(){try{var n=document.querySelectorAll('.pack-date');for(var i=0;i<n.length;i++)n[i].textContent=PACK_DATE;}catch(e){}}
+fillPackDate();
 if(typeof fetch==='function'){
   try{fetch('assets/rulepacks.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;})
-    .then(function(j){if(j)applyPackOverride(j);}).catch(function(){});}catch(e){}
+    .then(function(j){if(j)applyPackOverride(j);fillPackDate();}).catch(function(){});}catch(e){}
 }
 return {evaluate:evaluateCase,selfTest:selfTest,PACKS:PACKS,FX:FX,VERSION:VERSION,PACK_DATE:PACK_DATE,
         QPACK:QPACK,visibleQuestions:visibleQuestions,ctxOf:ctxOf,HOME_CUR:HOME_CUR,
@@ -750,6 +753,19 @@ return {evaluate:evaluateCase,selfTest:selfTest,PACKS:PACKS,FX:FX,VERSION:VERSIO
   var chainSteps=['RULE','REQUIREMENT','CLAIM','FACT','CONSISTENCY','RISK','MITIGATION','READINESS'];
   var COL={SUPPORTED:'#35D07F',ATTENTION:'#FFB547',UNRESOLVED:'#FF7A7E'};
 
+  function engEsc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function engWrap(s,max){
+    s=String(s).toUpperCase().trim();
+    var words=s.split(/\s+/),lines=[],cur='';
+    for(var i=0;i<words.length;i++){
+      var t=cur?cur+' '+words[i]:words[i];
+      if(t.length>max&&cur){lines.push(cur);cur=words[i];}else cur=t;
+    }
+    if(cur)lines.push(cur);
+    if(lines.length>2)lines=[lines[0],lines.slice(1).join(' ')];
+    if(lines[1]&&lines[1].length>max+3)lines[1]=lines[1].slice(0,max+2)+'…';
+    return lines;
+  }
   function buildViz(res,p){
     var svg=document.getElementById('engViz');
     var n=res.reqs.length;
@@ -763,17 +779,19 @@ return {evaluate:evaluateCase,selfTest:selfTest,PACKS:PACKS,FX:FX,VERSION:VERSIO
       var x=90+(640/(Math.max(cols-1,1)))*col, y=row===0?190:255;
       var q=res.reqs[k];
       links+='<line id="egL'+k+'" x1="410" y1="120" x2="'+x+'" y2="'+(y-14)+'" stroke="rgba(160,175,255,.14)" stroke-width="1" stroke-dasharray="3 4" opacity="0"/>';
+      var lab=engWrap(q.label,17),tsp='';
+      for(var li=0;li<lab.length;li++){tsp+='<tspan x="'+x+'" dy="'+(li===0?0:10.5)+'">'+engEsc(lab[li])+'</tspan>';}
       nodes+='<g id="egN'+k+'" opacity=".28"><circle cx="'+x+'" cy="'+(y-18)+'" r="8" fill="rgba(160,175,255,.16)" stroke="rgba(160,175,255,.3)" stroke-width="1.4"/>'
-        +'<text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing=".08em" fill="#8FA0D8" font-family="Space Grotesk,sans-serif">'+q.label.toUpperCase().slice(0,20)+'</text></g>';
+        +'<text x="'+x+'" y="'+(y+2)+'" text-anchor="middle" font-size="9" font-weight="700" letter-spacing=".03em" fill="#8FA0D8" font-family="Source Sans 3,system-ui,sans-serif">'+tsp+'</text></g>';
     }
     svg.innerHTML=dots
       +'<path id="egPath" d="'+d+'" fill="none" stroke="rgba(160,175,255,.22)" stroke-width="1.6" stroke-dasharray="2 8" stroke-linecap="round"/>'
       +'<circle id="egHub" cx="410" cy="120" r="5" fill="#4CC9F0"><animate attributeName="r" values="4;6;4" dur="2s" repeatCount="indefinite"/></circle>'
       +links+nodes
       +'<circle cx="'+A.x+'" cy="'+A.y+'" r="6" fill="#4CC9F0"/><circle cx="'+A.x+'" cy="'+A.y+'" r="11" fill="none" stroke="rgba(76,201,240,.4)"/>'
-      +'<text x="'+A.x+'" y="'+(A.y+24)+'" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing=".14em" fill="#B9C2E8" font-family="Space Grotesk,sans-serif">'+CITY[p.residence]+'</text>'
+      +'<text x="'+A.x+'" y="'+(A.y+24)+'" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing=".14em" fill="#B9C2E8" font-family="Source Sans 3,system-ui,sans-serif">'+CITY[p.residence]+'</text>'
       +'<circle id="egDestDot" cx="'+B.x+'" cy="'+B.y+'" r="6" fill="#F04E7C"/><circle cx="'+B.x+'" cy="'+B.y+'" r="11" fill="none" stroke="rgba(240,78,124,.4)"/>'
-      +'<text x="'+B.x+'" y="'+(B.y+24)+'" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing=".14em" fill="#B9C2E8" font-family="Space Grotesk,sans-serif">'+DCITY[p.dest]+'</text>'
+      +'<text x="'+B.x+'" y="'+(B.y+24)+'" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing=".14em" fill="#B9C2E8" font-family="Source Sans 3,system-ui,sans-serif">'+DCITY[p.dest]+'</text>'
       +'<path id="egPlane" d="M11 0 L2.4 2 L-3.6 7.6 L-2.2 1.8 L-8.4 1 L-10.8 2.7 L-12.4 2 L-9.9 0 L-12.4 -2 L-10.8 -2.7 L-8.4 -1 L-2.2 -1.8 L-3.6 -7.6 L2.4 -2 Z" fill="#7EF2D4"/>';
     return {path:document.getElementById('egPath'),plane:document.getElementById('egPlane')};
   }
@@ -869,7 +887,7 @@ return {evaluate:evaluateCase,selfTest:selfTest,PACKS:PACKS,FX:FX,VERSION:VERSIO
       var passed=res.reqs.filter(function(q){return q.state==='SUPPORTED';});
       var reqHtml='';
       if(actionable.length)reqHtml+='<div class="eng-reqs-grid">'+actionable.map(cardFor).join('')+'</div>';
-      if(passed.length)reqHtml+='<details class="eng-passed"'+(actionable.length?'':' open')+'>'
+      if(passed.length)reqHtml+='<details class="eng-passed">'
         +'<summary><b>'+passed.length+'</b> requirement'+(passed.length===1?'':'s')+' already supported</summary>'
         +'<div class="eng-reqs-grid eng-passed-grid">'+passed.map(cardFor).join('')+'</div></details>';
       out.classList.remove('eng-reqs-grid');
@@ -879,8 +897,8 @@ return {evaluate:evaluateCase,selfTest:selfTest,PACKS:PACKS,FX:FX,VERSION:VERSIO
         :res.overall==='AMBER'?'Your case is workable, the items above need answers before an officer asks. Journiq turns each fix into a checked-off document.'
         :res.overall==='RED'?'A binary rule is unmet, fix the red item first; everything else is secondary. Journiq will re-check the moment you have.'
         :'The engine refuses to guess. Complete the missing inputs, nothing is assumed for you or against you.';
-      var cta=isTeaser?'<a class="btn btn-hero" href="/survey">Join the waitlist, verify it on real documents →</a>'
-                      :'<a class="btn btn-hero" href="/portal">Verify it on my real documents →</a>';
+      var cta=isTeaser?'<a class="btn btn-hero" href="/waitlist">Join the waitlist, verify it on real documents →</a>'
+                      :'<a class="btn btn-hero" href="#stress">Verify it on my real documents →</a>';
       var flips=res.reqs.filter(function(q){return q.state!=='SUPPORTED'&&q.fix;}).slice(0,3)
         .map(function(q){return '<li>'+q.fix+'</li>';}).join('');
       ver.innerHTML='<div class="eng-verdict eng-v'+cls+'"><div class="eng-vstate">'+res.overall+'</div>'
@@ -973,6 +991,39 @@ return {evaluate:evaluateCase,selfTest:selfTest,PACKS:PACKS,FX:FX,VERSION:VERSIO
       +'<p style="margin-top:12px;font-size:.76rem;color:var(--mut2)">Built from your selection, nationality, residence and purpose. Requirements are set by the destination government; always confirm at the official source above · verified '+d.verified+'.</p>';
     slot.scrollIntoView({block:'start'});
   };
+  function whizzaTelemetrySession(){
+    try{
+      var k='wz_tsid',v=sessionStorage.getItem(k);
+      if(!v||!/^[A-Za-z0-9_-]{8,64}$/.test(v)){
+        v=(Date.now().toString(36)+Math.random().toString(36).slice(2,12)).replace(/[^A-Za-z0-9_-]/g,'').slice(0,32);
+        if(v.length<8)v=('wz'+v+'00000000').slice(0,16);
+        sessionStorage.setItem(k,v);
+      }
+      return v;
+    }catch(e){
+      return ('wz'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)).slice(0,32);
+    }
+  }
+  // Records every stress-test / calculator session server-side. Fails silently when no API
+  // base (or same-origin /api proxy) is reachable, and never blocks the UI.
+  function whizzaSendTelemetry(type,payload){
+    if(window.WHIZZA_TELEMETRY_ENABLED===false)return;
+    try{
+      var base=(window.WHIZZA_CORE_API_BASE_URL||'').replace(/\/+$/,'');
+      var url=base+'/api/public/events';
+      var params=new URLSearchParams({
+        type:type,
+        sessionId:whizzaTelemetrySession(),
+        source:location.href,
+        payload:JSON.stringify(payload||{})
+      });
+      if(navigator.sendBeacon){
+        navigator.sendBeacon(url,params);
+      }else{
+        fetch(url,{method:'POST',body:params,credentials:'omit',keepalive:true}).catch(function(){});
+      }
+    }catch(e){/* telemetry must never break the page */}
+  }
   window.runDestStress=function(i){
     var d=DESTS[i];
     var destMap={gb:'uk',fr:'schengen',de:'schengen',it:'schengen',jp:'jp',ae:'uae',us:'us',ca:'ca',au:'au',sg:'sg',tr:'tr',nz:'nz'};
@@ -981,6 +1032,7 @@ return {evaluate:evaluateCase,selfTest:selfTest,PACKS:PACKS,FX:FX,VERSION:VERSIO
     var natMap={'India':'IN','Pakistan':'PK','Bangladesh':'BD','Sri Lanka':'LK','Nigeria':'NG','Egypt':'EG','UAE':'AE'};
     var nat=(typeof TP!=='undefined'&&TP&&natMap[TP.nat])||null;
     if(!dk||!nat){
+      whizzaSendTelemetry('stress_test',{dest:d.cc,destLabel:d.c,nat:(TP&&TP.nat)||null,res:(TP&&TP.res)||null,purpose:(TP&&TP.purpose)||null,covered:false});
       slot.innerHTML='<div class="glass" style="padding:16px 20px;font-size:.86rem;color:var(--ink2)">'
         +(!dk?'The live engine does not cover <b>'+d.c+'</b> yet, it joins at launch. '
              :'The live engine covers <b>Indian, Pakistani, Bangladeshi, Sri Lankan, Nigerian, Egyptian and UAE passports</b> today, yours joins at launch. ')
@@ -997,6 +1049,7 @@ return {evaluate:evaluateCase,selfTest:selfTest,PACKS:PACKS,FX:FX,VERSION:VERSIO
     if(!stageHome){stageHome=st.parentElement;stageNext=st.nextSibling;}
     slot.innerHTML='';slot.appendChild(st);
     run();
+    whizzaSendTelemetry('stress_test',{dest:dk,destLabel:d.c,nat:nat,res:(TP&&TP.res)||null,purpose:(TP&&TP.purpose)||null,covered:true});
     st.scrollIntoView({block:'nearest'});
   };
   var jump=document.getElementById('runStress');

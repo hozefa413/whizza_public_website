@@ -1,1 +1,0 @@
-window.WHIZZA_B2C_PORTAL_URL = '';

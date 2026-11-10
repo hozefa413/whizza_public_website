@@ -6,6 +6,6 @@
     "node": ">=20.6.0"
   },
   "scripts": {
-    "check": "node --check public/assets/analytics-config.js && node --check public/assets/api-config.js && node --check public/assets/portal-config.js && node --check public/assets/privacy-controls.js && node --check public/assets/survey.js && node scripts/check-inline-scripts.mjs public/index.html public/portal.html public/survey.html public/404.html public/privacy.html public/terms.html public/thank-you.html"
+    "check": "node --check public/assets/analytics-config.js && node --check public/assets/api-config.js && node --check public/assets/home-journiq.js && node --check public/assets/privacy-controls.js && node --check public/assets/survey.js && node --check public/assets/waitlist.js && node scripts/check-inline-scripts.mjs public/index.html public/survey.html public/waitlist.html public/404.html public/privacy.html public/terms.html public/thank-you.html"
   }
 }

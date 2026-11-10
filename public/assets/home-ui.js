@@ -1,3 +1,9 @@
+/* ============ knowledge-base verified date ============ */
+/* Single source of truth for every "verified …" stamp on the site. */
+/* Update this one line when the knowledge base is re-verified; the */
+/* command bar, destination cards and Source-of-truth cards all read it. */
+window.KB_VERIFIED='10 Nov 2026';
+
 /* starfield removed with the light retheme */
 
 /* ============ nav scroll ============ */
@@ -135,52 +141,61 @@ const DESTS=[
   {c:'United Kingdom',fee:'£135',stay:'Up to 6 months',ptime:'~3 weeks (official guideline)',cc:'gb',f:'🇬🇧',cities:'London • Edinburgh • Manchester',visa:'Visa required · Visitor',prep:4,
    gov:['UK Government · GOV.UK','https://www.gov.uk/standard-visitor'],apply:['Official application portal','https://www.gov.uk/apply-to-come-to-the-uk'],
    guide:['Official visitor guidance','https://www.gov.uk/standard-visitor'],emb:['UK visa application centres','https://www.gov.uk/find-a-visa-application-centre'],
-   verified:'16 Aug 2026',bio:'Required',route:'Online',type:'Standard Visitor',auth:'UK Home Office'},
+   bio:'Required',route:'Online',type:'Standard Visitor',auth:'UK Home Office'},
   {c:'France',fee:'€90',stay:'90 in any 180 days',ptime:'~15 days (official guideline)',cc:'fr',f:'🇫🇷',cities:'Paris • Nice • Lyon',visa:'Schengen C required',prep:4,
    gov:['France-Visas (official)','https://france-visas.gouv.fr'],apply:['France-Visas portal','https://france-visas.gouv.fr'],
    guide:['Schengen short-stay guidance','https://france-visas.gouv.fr'],emb:['Consulate / visa centre, France','https://france-visas.gouv.fr'],
-   verified:'15 Aug 2026',bio:'Required',route:'Portal + centre',type:'Short-stay C',auth:'French Government'},
+   bio:'Required',route:'Portal + centre',type:'Short-stay C',auth:'French Government'},
   {c:'United States',fee:'$185',stay:'Up to 6 months (CBP decides)',stayShort:'Up to 6 months',ptime:'Interview wait varies, official tool',cc:'us',f:'🇺🇸',cities:'New York • SF • Chicago',visa:'B-1/B-2 required',prep:5,
    gov:['U.S. Dept of State','https://travel.state.gov'],apply:['DS-160 (CEAC)','https://ceac.state.gov/genniv/'],
    guide:['Visitor visa guidance','https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html'],emb:['US Embassy & consulates','https://www.usembassy.gov'],
-   verified:'14 Aug 2026',bio:'Interview',route:'Online + interview',type:'B-1/B-2 Visitor',auth:'U.S. Government'},
+   bio:'Interview',route:'Online + interview',type:'B-1/B-2 Visitor',auth:'U.S. Government'},
   {c:'Canada',fee:'CAD 100',stay:'Up to 6 months',ptime:'Varies, official checker',cc:'ca',f:'🇨🇦',cities:'Toronto • Vancouver',visa:'TRV required',prep:4,
    gov:['Government of Canada','https://www.canada.ca/en/immigration-refugees-citizenship.html'],apply:['IRCC portal','https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html'],
    guide:['Visitor visa guidance','https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html'],emb:['VACs worldwide','https://www.canada.ca'],
-   verified:'14 Aug 2026',bio:'Required',route:'Online',type:'Visitor (TRV)',auth:'IRCC'},
+   bio:'Required',route:'Online',type:'Visitor (TRV)',auth:'IRCC'},
   {c:'Australia',fee:'AUD 200',stay:'3, 6 or 12 months',ptime:'~20 days (official guideline)',cc:'au',f:'🇦🇺',cities:'Sydney • Melbourne',visa:'Visitor 600 required',prep:3,
    gov:['Home Affairs','https://immi.homeaffairs.gov.au'],apply:['ImmiAccount','https://online.immi.gov.au'],
    guide:['Visitor 600 guidance','https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600'],emb:['AVACs','https://immi.homeaffairs.gov.au'],
-   verified:'16 Aug 2026',bio:'Sometimes',route:'Online',type:'Visitor 600',auth:'Australian Government'},
+   bio:'Sometimes',route:'Online',type:'Visitor 600',auth:'Australian Government'},
   {c:'Japan',fee:'Official schedule',stay:'Up to 90 days',ptime:'Varies, see MOFA',cc:'jp',f:'🇯🇵',cities:'Tokyo • Kyoto • Osaka',visa:'Visa required · eVisa',prep:3,
    gov:['MOFA Japan','https://www.mofa.go.jp/j_info/visit/visa/'],apply:['Japan eVisa','https://www.evisa.mofa.go.jp'],
    guide:['Visit visa guidance','https://www.mofa.go.jp/j_info/visit/visa/'],emb:['Embassies of Japan','https://www.mofa.go.jp'],
-   verified:'14 Aug 2026',bio:'Not typically',route:'eVisa / consulate',type:'Temporary Visitor',auth:'Government of Japan'},
+   bio:'Not typically',route:'eVisa / consulate',type:'Temporary Visitor',auth:'Government of Japan'},
   {c:'Singapore',fee:'Official schedule',stay:'Up to 30 days',ptime:'Varies, see ICA',cc:'sg',f:'🇸🇬',cities:'Singapore',visa:'Visa required',prep:2,
    gov:['ICA Singapore','https://www.ica.gov.sg'],apply:['Authorised channels','https://www.ica.gov.sg'],
    guide:['Entry visa guidance','https://www.ica.gov.sg'],emb:['Singapore missions','https://www.mfa.gov.sg'],
-   verified:'14 Aug 2026',bio:'Not typically',route:'Authorised agents',type:'Entry visa',auth:'ICA Singapore'},
+   bio:'Not typically',route:'Authorised agents',type:'Entry visa',auth:'ICA Singapore'},
   {c:'Türkiye',fee:'eVisa fee by nationality',stay:'90 in any 180 days',ptime:'Minutes–days (eVisa)',cc:'tr',f:'🇹🇷',cities:'Istanbul • Cappadocia',visa:'eVisa (conditions)',prep:2,
    gov:['Türkiye eVisa (official)','https://www.evisa.gov.tr'],apply:['evisa.gov.tr','https://www.evisa.gov.tr'],
    guide:['MFA visa info','https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa'],emb:['Turkish missions','https://www.mfa.gov.tr'],
-   verified:'13 Aug 2026',bio:'No',route:'eVisa online',type:'eVisa',auth:'Republic of Türkiye'},
+   bio:'No',route:'eVisa online',type:'eVisa',auth:'Republic of Türkiye'},
   {c:'Germany',fee:'€90',stay:'90 in any 180 days',ptime:'~15 days (official guideline)',cc:'de',f:'🇩🇪',cities:'Berlin • Munich',visa:'Schengen C required',prep:4,
    gov:['Auswärtiges Amt','https://www.auswaertiges-amt.de/en/visa-service'],apply:['Consulate / VIDEX','https://videx.diplo.de'],
    guide:['Schengen guidance','https://www.auswaertiges-amt.de/en/visa-service'],emb:['German missions','https://www.auswaertiges-amt.de'],
-   verified:'13 Aug 2026',bio:'Required',route:'Portal + centre',type:'Short-stay C',auth:'German Government'},
+   bio:'Required',route:'Portal + centre',type:'Short-stay C',auth:'German Government'},
   {c:'Italy',fee:'€90',stay:'90 in any 180 days',ptime:'~15 days (official guideline)',cc:'it',f:'🇮🇹',cities:'Rome • Florence • Milan',visa:'Schengen C required',prep:4,
    gov:['Farnesina / Esteri','https://vistoperitalia.esteri.it'],apply:['Visto per l’Italia','https://vistoperitalia.esteri.it'],
    guide:['Visa for Italy','https://vistoperitalia.esteri.it'],emb:['Italian missions','https://www.esteri.it'],
-   verified:'13 Aug 2026',bio:'Required',route:'Portal + centre',type:'Short-stay C',auth:'Italian Government'},
+   bio:'Required',route:'Portal + centre',type:'Short-stay C',auth:'Italian Government'},
   {c:'UAE',fee:'Varies by permit',stay:'30–90 days typical',ptime:'Varies, see ICP',cc:'ae',f:'🇦🇪',cities:'Dubai • Abu Dhabi',visa:'Depends on status',prep:1,
    gov:['UAE Government (u.ae)','https://u.ae/en/information-and-services/visa-and-emirates-id'],apply:['ICP / GDRFA','https://icp.gov.ae'],
    guide:['Visa information','https://u.ae/en/information-and-services/visa-and-emirates-id'],emb:['UAE missions','https://www.mofa.gov.ae'],
-   verified:'15 Aug 2026',bio:'Varies',route:'Online',type:'Visit visa',auth:'UAE Government'},
+   bio:'Varies',route:'Online',type:'Visit visa',auth:'UAE Government'},
   {c:'New Zealand',fee:'NZD official schedule',stay:'Visitor up to 9 months',ptime:'Varies, see INZ',cc:'nz',f:'🇳🇿',cities:'Auckland • Queenstown',visa:'Visitor visa / NZeTA',prep:3,
    gov:['Immigration NZ','https://www.immigration.govt.nz'],apply:['INZ portal','https://www.immigration.govt.nz'],
    guide:['Visitor visa guidance','https://www.immigration.govt.nz/new-zealand-visas'],emb:['NZ missions','https://www.mfat.govt.nz'],
-   verified:'13 Aug 2026',bio:'Sometimes',route:'Online',type:'Visitor',auth:'NZ Government'},
+   bio:'Sometimes',route:'Online',type:'Visitor',auth:'NZ Government'},
 ];
+/* all destinations share the single knowledge-base verified date */
+DESTS.forEach(d=>{d.verified=window.KB_VERIFIED;});
+/* fill static "Source of truth" verified dates from the knowledge base */
+document.querySelectorAll('.sot-verified[data-dest]').forEach(el=>{
+  const d=DESTS.find(x=>x.c===el.dataset.dest);
+  if(d&&d.verified)el.textContent='· verified '+d.verified;
+});
+/* any other bare "verified date" stamps also read the single KB date */
+document.querySelectorAll('.kb-verified-date').forEach(el=>{el.textContent=window.KB_VERIFIED;});
 const FILTERS=[['all','All destinations'],['fast','⚡ eVisa / fast prep'],['schengen','Schengen'],['deep','Deeper preparation']];
 const DCAT=d=>d.c==='Türkiye'||d.c==='Japan'||d.c==='UAE'?'fast':(d.visa.includes('Schengen')?'schengen':(d.prep>=4?'deep':'all'));
 document.getElementById('destFilters').innerHTML=FILTERS.map(([k,l],i)=>
@@ -301,7 +316,7 @@ function renderDestIntel(i){
     :`<p style="color:var(--mut);margin-top:26px;font-size:.9rem">The full step-by-step pack for a ${TP.nat} ${TP.purpose.toLowerCase()} traveller opens in the app,
       every step traced to ${d.gov[0]}.</p>`}
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px">
-      <a class="btn btn-hero" href="/portal">Create this case in Whizza →</a>
+      <a class="btn btn-hero" href="#stress">Create this case in Whizza →</a>
       <a class="btn btn-ghost" href="${d.gov[1]}" target="_blank" rel="noopener">Visit official portal ↗</a>
       <button class="btn btn-ghost" type="button" data-action="open-dest" data-i="${i}">← Edit my profile</button>
     </div>
@@ -329,9 +344,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeDest();});
     const core=t==='YOUR STORY';
     nodes+=`<circle class="enode" data-i="${i}" cx="${x}" cy="${y}" r="${core?26:14}" fill="${core?'url(#eg2)':'#0E1430'}"
       stroke="${core?'none':'rgba(120,200,255,.5)'}" stroke-width="1.5"/>
-      ${core?`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="9" font-weight="800" fill="#04121B" font-family="Space Grotesk">STORY</text>`:''}
+      ${core?`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="9" font-weight="800" fill="#04121B" font-family="Source Sans 3">STORY</text>`:''}
       <text x="${x}" y="${y+(core?44:32)}" text-anchor="middle" font-size="11.5" font-weight="700"
-        fill="rgba(210,218,255,.85)" font-family="Plus Jakarta Sans">${t}</text>`;});
+        fill="rgba(210,218,255,.85)" font-family="Source Sans 3">${t}</text>`;});
   document.getElementById('egraph').innerHTML=`
     <svg viewBox="0 0 960 420">
       <defs><radialGradient id="eg2"><stop offset="0" stop-color="#7BE8D8"/><stop offset="1" stop-color="#00C2A8"/></radialGradient></defs>
