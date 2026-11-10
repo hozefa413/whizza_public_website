@@ -435,6 +435,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .eng-logwrap{margin-top:14px}
 .eng-logwrap summary{cursor:pointer;font-size:.78rem;font-weight:700;color:var(--mut);padding:6px 2px}
 
+/* Journiq graph — living visualization */
+#engViz .egStar{animation:egTwinkle 3.4s ease-in-out infinite}
+@keyframes egTwinkle{0%,100%{opacity:.14}50%{opacity:.55}}
+#engViz .egLink{animation:egDash 1.6s linear infinite}
+#engViz .egRoute{animation:egDash 2.4s linear infinite}
+@keyframes egDash{to{stroke-dashoffset:-24}}
+#engViz .egN{transition:opacity .5s ease}
+#engViz .egOrb{transition:fill .45s ease,stroke .45s ease}
+#engViz .egHalo{opacity:0;transform-box:fill-box;transform-origin:center}
+#engViz .egN.on .egHalo{animation:egHalo 2.2s ease-out infinite}
+@keyframes egHalo{0%{transform:scale(.6);opacity:.5}70%{opacity:0}100%{transform:scale(2.3);opacity:0}}
+#engViz .egRipple{opacity:0;transform-box:fill-box;transform-origin:center}
+#engViz .egN.lit .egRipple{animation:egRipple .9s ease-out}
+@keyframes egRipple{0%{transform:scale(.55);opacity:.85}100%{transform:scale(3.1);opacity:0}}
+@media (prefers-reduced-motion:reduce){#engViz .egStar,#engViz .egLink,#engViz .egRoute,#engViz .egHalo,#engViz .egRipple{animation:none!important}}
+
 /* analytical results dashboard */
 .eng-summary{margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;
   background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 22px;
@@ -647,3 +663,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .eng-q{display:flex;flex-direction:column;gap:6px}
 .eng-q>.st-in,.eng-q>.eng-numrow{margin-top:auto}
 .eng-ask{min-height:1.3em}
+
+/* ═══ Analysis graph: progressive completion (pipeline-run pattern) ═══ */
+/* chain spine: current step = working pulse; passed steps = constant ✓ done */
+.eng-chain span{position:relative;transition:background .25s,color .25s,border-color .25s}
+.eng-chain span.on{background:var(--indigo,#5B53F5);color:#fff;border-color:var(--indigo,#5B53F5);animation:engWork 1.2s ease-out infinite}
+.eng-chain span.done{background:rgba(53,208,127,.16);color:#7CF2D0;border-color:rgba(53,208,127,.5);animation:none}
+.eng-chain span.done::before{content:'✓';font-weight:900;margin-right:.35em}
+.jq-stage .eng-chain span.done{color:#7CF2D0}
+@keyframes engWork{0%{box-shadow:0 0 0 0 rgba(120,130,255,.55)}70%{box-shadow:0 0 0 7px rgba(120,130,255,0)}100%{box-shadow:0 0 0 0 rgba(120,130,255,0)}}
+@media(prefers-reduced-motion:reduce){.eng-chain span.on{animation:none}}
+
+/* a graph link whose node finished locks SOLID (flow stops) */
+#engViz .egLink--done{animation:none!important;stroke-dasharray:none!important}
+/* settled = analysis complete: stop all flowing CSS animation, leave a constant diagram */
+#engViz.eng-settled .egLink,#engViz.eng-settled .egRoute,#engViz.eng-settled .egStar{animation:none!important}

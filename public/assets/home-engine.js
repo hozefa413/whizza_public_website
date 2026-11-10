@@ -768,31 +768,66 @@ return {evaluate:evaluateCase,selfTest:selfTest,PACKS:PACKS,FX:FX,VERSION:VERSIO
   }
   function buildViz(res,p){
     var svg=document.getElementById('engViz');
+    var anim=!RM;
     var n=res.reqs.length;
     var A={x:70,y:96}, B={x:750,y:70};
     var d='M '+A.x+' '+A.y+' Q 410 -18 '+B.x+' '+B.y;
-    var dots='';for(var i=0;i<46;i++){dots+='<circle cx="'+((i*173)%820)+'" cy="'+((i*97)%300)+'" r="1.1" fill="rgba(160,175,255,.18)"/>';}
-    var nodes='';var links='';
+
+    var defs='<defs>'
+      +'<filter id="egGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+      +'<filter id="egBlur" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="4.5"/></filter>'
+      +'<radialGradient id="egHubCore"><stop offset="0%" stop-color="#EAFBFF"/><stop offset="45%" stop-color="#5CD4F5"/><stop offset="100%" stop-color="#2E8FD0"/></radialGradient>'
+      +'<radialGradient id="egHubAura"><stop offset="0%" stop-color="rgba(92,200,255,.55)"/><stop offset="100%" stop-color="rgba(92,200,255,0)"/></radialGradient>'
+      +'<radialGradient id="egOrbDim"><stop offset="0%" stop-color="rgba(195,210,255,.55)"/><stop offset="100%" stop-color="rgba(120,140,220,.08)"/></radialGradient>'
+      +'<linearGradient id="egRoute" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#4CC9F0"/><stop offset="50%" stop-color="#8E86F0"/><stop offset="100%" stop-color="#F04E7C"/></linearGradient>'
+      +'<linearGradient id="egTrail" x1="1" y1="0" x2="0" y2="0"><stop offset="0%" stop-color="rgba(126,242,212,.9)"/><stop offset="100%" stop-color="rgba(126,242,212,0)"/></linearGradient>'
+      +'<radialGradient id="egBg" cx="50%" cy="28%" r="75%"><stop offset="0%" stop-color="rgba(99,91,255,.16)"/><stop offset="55%" stop-color="rgba(40,30,90,.05)"/><stop offset="100%" stop-color="rgba(5,7,20,0)"/></radialGradient>'
+      +'<linearGradient id="egSweepGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="rgba(150,215,255,0)"/><stop offset="50%" stop-color="rgba(185,238,255,.72)"/><stop offset="100%" stop-color="rgba(150,215,255,0)"/></linearGradient>'
+      +'</defs>';
+
+    var stars='';for(var i=0;i<72;i++){var sx=(i*127)%820,sy=(i*193)%300,sr=(i%6===0?1.5:(i%3===0?1.1:0.8));
+      stars+='<circle class="egStar" cx="'+sx+'" cy="'+sy+'" r="'+sr+'" fill="rgba(175,195,255,.55)"'+(anim?' style="animation-delay:'+((i%12)*0.28).toFixed(2)+'s"':'')+'/>';}
+
+    var nodes='',links='',pulses='';
     for(var k=0;k<n;k++){
-      var col=k%Math.ceil(n/2), row=k<Math.ceil(n/2)?0:1;
-      var cols=Math.ceil(n/2);
-      var x=90+(640/(Math.max(cols-1,1)))*col, y=row===0?190:255;
-      var q=res.reqs[k];
-      links+='<line id="egL'+k+'" x1="410" y1="120" x2="'+x+'" y2="'+(y-14)+'" stroke="rgba(160,175,255,.14)" stroke-width="1" stroke-dasharray="3 4" opacity="0"/>';
+      var cols=Math.ceil(n/2), col=k%cols, row=k<cols?0:1;
+      var x=90+(640/(Math.max(cols-1,1)))*col, y=row===0?190:255, cy=y-18, ly=y-14;
+      var q=res.reqs[k], beg=(k*0.14).toFixed(2);
+      links+='<line id="egL'+k+'" class="egLink" x1="410" y1="120" x2="'+x+'" y2="'+ly+'" stroke="rgba(150,170,235,.16)" stroke-width="1.3" stroke-dasharray="4 7" opacity=".5"/>';
+      if(anim)pulses+='<circle id="egP'+k+'" class="egPulse" r="2" fill="rgba(140,205,255,.9)" opacity="0" filter="url(#egGlow)">'
+        +'<animate attributeName="cx" values="410;'+x.toFixed(1)+'" dur="1.9s" begin="'+beg+'s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .6 1"/>'
+        +'<animate attributeName="cy" values="120;'+ly+'" dur="1.9s" begin="'+beg+'s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .6 1"/>'
+        +'<animate attributeName="opacity" values="0;.95;.95;0" keyTimes="0;.12;.82;1" dur="1.9s" begin="'+beg+'s" repeatCount="indefinite"/></circle>';
       var lab=engWrap(q.label,17),tsp='';
       for(var li=0;li<lab.length;li++){tsp+='<tspan x="'+x+'" dy="'+(li===0?0:10.5)+'">'+engEsc(lab[li])+'</tspan>';}
-      nodes+='<g id="egN'+k+'" opacity=".28"><circle cx="'+x+'" cy="'+(y-18)+'" r="8" fill="rgba(160,175,255,.16)" stroke="rgba(160,175,255,.3)" stroke-width="1.4"/>'
+      nodes+='<g id="egN'+k+'" class="egN" opacity=".32">'
+        +'<circle id="egR'+k+'" class="egRipple" cx="'+x+'" cy="'+cy+'" r="8" fill="none" stroke="rgba(150,170,235,.4)" stroke-width="2"/>'
+        +'<circle id="egH'+k+'" class="egHalo" cx="'+x+'" cy="'+cy+'" r="11" fill="rgba(150,170,235,.4)" filter="url(#egBlur)"/>'
+        +'<circle id="egO'+k+'" class="egOrb" cx="'+x+'" cy="'+cy+'" r="7.5" fill="url(#egOrbDim)" stroke="rgba(160,175,255,.35)" stroke-width="1.3"/>'
+        +'<circle cx="'+(x-2)+'" cy="'+(cy-2.6)+'" r="2.1" fill="rgba(255,255,255,.55)"/>'
         +'<text x="'+x+'" y="'+(y+2)+'" text-anchor="middle" font-size="9" font-weight="700" letter-spacing=".03em" fill="#8FA0D8" font-family="Source Sans 3,system-ui,sans-serif">'+tsp+'</text></g>';
     }
-    svg.innerHTML=dots
-      +'<path id="egPath" d="'+d+'" fill="none" stroke="rgba(160,175,255,.22)" stroke-width="1.6" stroke-dasharray="2 8" stroke-linecap="round"/>'
-      +'<circle id="egHub" cx="410" cy="120" r="5" fill="#4CC9F0"><animate attributeName="r" values="4;6;4" dur="2s" repeatCount="indefinite"/></circle>'
-      +links+nodes
-      +'<circle cx="'+A.x+'" cy="'+A.y+'" r="6" fill="#4CC9F0"/><circle cx="'+A.x+'" cy="'+A.y+'" r="11" fill="none" stroke="rgba(76,201,240,.4)"/>'
-      +'<text x="'+A.x+'" y="'+(A.y+24)+'" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing=".14em" fill="#B9C2E8" font-family="Source Sans 3,system-ui,sans-serif">'+CITY[p.residence]+'</text>'
-      +'<circle id="egDestDot" cx="'+B.x+'" cy="'+B.y+'" r="6" fill="#F04E7C"/><circle cx="'+B.x+'" cy="'+B.y+'" r="11" fill="none" stroke="rgba(240,78,124,.4)"/>'
-      +'<text x="'+B.x+'" y="'+(B.y+24)+'" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing=".14em" fill="#B9C2E8" font-family="Source Sans 3,system-ui,sans-serif">'+DCITY[p.dest]+'</text>'
-      +'<path id="egPlane" d="M11 0 L2.4 2 L-3.6 7.6 L-2.2 1.8 L-8.4 1 L-10.8 2.7 L-12.4 2 L-9.9 0 L-12.4 -2 L-10.8 -2.7 L-8.4 -1 L-2.2 -1.8 L-3.6 -7.6 L2.4 -2 Z" fill="#7EF2D4"/>';
+
+    var hub='';
+    hub+='<circle cx="410" cy="120" r="32" fill="url(#egHubAura)">'+(anim?'<animate attributeName="r" values="26;42;26" dur="3.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;.16;.5" dur="3.8s" repeatCount="indefinite"/>':' ')+'</circle>';
+    if(anim)hub+='<circle cx="410" cy="120" r="16" fill="none" stroke="rgba(120,200,255,.4)" stroke-width="1" stroke-dasharray="3 7"><animateTransform attributeName="transform" type="rotate" from="0 410 120" to="360 410 120" dur="13s" repeatCount="indefinite"/></circle>'
+      +'<circle cx="410" cy="120" r="23" fill="none" stroke="rgba(180,150,255,.32)" stroke-width="1" stroke-dasharray="2 6"><animateTransform attributeName="transform" type="rotate" from="360 410 120" to="0 410 120" dur="19s" repeatCount="indefinite"/></circle>';
+    hub+='<circle id="egHub" cx="410" cy="120" r="6" fill="url(#egHubCore)" filter="url(#egGlow)">'+(anim?'<animate attributeName="r" values="5;7.5;5" dur="2s" repeatCount="indefinite"/>':'')+'</circle>';
+
+    var route='<path d="'+d+'" fill="none" stroke="rgba(120,160,255,.1)" stroke-width="5" stroke-linecap="round"/>'
+      +'<path id="egPath" class="egRoute" d="'+d+'" fill="none" stroke="url(#egRoute)" stroke-width="2" stroke-dasharray="4 8" stroke-linecap="round" filter="url(#egGlow)"/>';
+
+    var origin='<circle cx="'+A.x+'" cy="'+A.y+'" r="11" fill="none" stroke="rgba(76,201,240,.5)" stroke-width="1.3">'+(anim?'<animate attributeName="r" values="9;16;9" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".65;0;.65" dur="3s" repeatCount="indefinite"/>':'')+'</circle>'
+      +'<circle cx="'+A.x+'" cy="'+A.y+'" r="6" fill="#4CC9F0" filter="url(#egGlow)"/>'
+      +'<text x="'+A.x+'" y="'+(A.y+24)+'" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing=".14em" fill="#CBD6FF" font-family="Source Sans 3,system-ui,sans-serif">'+CITY[p.residence]+'</text>';
+    var dest='<g>'+(anim?'<animateTransform attributeName="transform" type="rotate" from="0 '+B.x+' '+B.y+'" to="360 '+B.x+' '+B.y+'" dur="24s" repeatCount="indefinite"/>':'')+'<circle cx="'+B.x+'" cy="'+B.y+'" r="13" fill="none" stroke="rgba(240,78,124,.4)" stroke-width="1" stroke-dasharray="2 5"/></g>'
+      +'<circle id="egDestDot" cx="'+B.x+'" cy="'+B.y+'" r="6" fill="#F04E7C" filter="url(#egGlow)"/>'
+      +'<text x="'+B.x+'" y="'+(B.y+24)+'" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing=".14em" fill="#CBD6FF" font-family="Source Sans 3,system-ui,sans-serif">'+DCITY[p.dest]+'</text>';
+    var plane='<g id="egPlane"><path d="M-4 0 L-36 -2.6 L-36 2.6 Z" fill="url(#egTrail)" opacity=".9"/>'
+      +'<path d="M11 0 L2.4 2 L-3.6 7.6 L-2.2 1.8 L-8.4 1 L-10.8 2.7 L-12.4 2 L-9.9 0 L-12.4 -2 L-10.8 -2.7 L-8.4 -1 L-2.2 -1.8 L-3.6 -7.6 L2.4 -2 Z" fill="#C9FBEA" filter="url(#egGlow)"/></g>';
+
+    svg.innerHTML=defs+'<rect x="0" y="0" width="820" height="300" fill="url(#egBg)"/>'+stars
+      +route+links+pulses+hub+nodes+origin+dest+plane;
     return {path:document.getElementById('egPath'),plane:document.getElementById('egPlane')};
   }
   function movePlane(viz,frac){
@@ -802,11 +837,45 @@ return {evaluate:evaluateCase,selfTest:selfTest,PACKS:PACKS,FX:FX,VERSION:VERSIO
       viz.plane.setAttribute('transform','translate('+pt.x+','+pt.y+') rotate('+ang+')');}catch(e){}
   }
   function lightNode(k,state){
-    var g=document.getElementById('egN'+k), l=document.getElementById('egL'+k);
-    if(!g)return; g.setAttribute('opacity','1');
-    var c=g.querySelector('circle'); c.setAttribute('fill',COL[state]); c.setAttribute('stroke',COL[state]);
-    g.querySelector('text').setAttribute('fill','#E9EDFF');
-    if(l){l.setAttribute('opacity','1'); l.setAttribute('stroke',COL[state]); l.setAttribute('stroke-opacity','.45');}
+    var g=document.getElementById('egN'+k); if(!g)return;
+    var col=COL[state];
+    var orb=document.getElementById('egO'+k), halo=document.getElementById('egH'+k),
+        rip=document.getElementById('egR'+k), l=document.getElementById('egL'+k),
+        pulse=document.getElementById('egP'+k), txt=g.querySelector('text');
+    g.setAttribute('opacity','1'); g.classList.add('on');
+    if(orb){orb.setAttribute('fill',col);orb.setAttribute('stroke',col);}
+    if(halo)halo.setAttribute('fill',col);
+    if(rip)rip.setAttribute('stroke',col);
+    if(txt)txt.setAttribute('fill','#EAF1FF');
+    /* this link's analysis is done: lock it SOLID (stop the flowing dash) and end its flow pulse */
+    if(l){l.setAttribute('stroke',col);l.setAttribute('opacity','.95');l.setAttribute('stroke-width','1.8');l.classList.add('egLink--done');}
+    if(pulse)pulse.remove();
+    g.classList.remove('lit'); try{g.getBoundingClientRect();}catch(e){} g.classList.add('lit');
+  }
+  function sweepViz(){
+    if(RM)return;
+    var svg=document.getElementById('engViz'); if(!svg)return;
+    var old=document.getElementById('egSweep'); if(old)old.remove();
+    svg.insertAdjacentHTML('beforeend','<g id="egSweep" transform="translate(-90,0)" opacity="0" style="pointer-events:none">'
+      +'<rect x="-46" y="0" width="92" height="300" fill="url(#egSweepGrad)" filter="url(#egBlur)"/>'
+      +'<rect x="-2" y="0" width="4" height="300" fill="rgba(225,250,255,.98)" filter="url(#egGlow)"/></g>');
+    var g=document.getElementById('egSweep'); if(!g)return;
+    var t0=performance.now();
+    (function f(now){
+      var k=Math.min((now-t0)/1150,1), e=1-Math.pow(1-k,3), x=-90+e*1000;
+      g.setAttribute('transform','translate('+x.toFixed(1)+',0)');
+      g.setAttribute('opacity',(k<0.12?k/0.12:(k>0.88?(1-k)/0.12:1)).toFixed(2));
+      if(k<1)requestAnimationFrame(f); else g.remove();
+    })(t0);
+  }
+  /* freeze the graph to a constant, settled final state once the read is complete */
+  function settleViz(){
+    var svg=document.getElementById('engViz'); if(!svg)return;
+    svg.classList.add('eng-settled');
+    var path=document.getElementById('egPath');
+    if(path){path.classList.remove('egRoute');path.setAttribute('stroke-dasharray','none');path.setAttribute('stroke-width','2.4');path.setAttribute('opacity','.75');}
+    svg.querySelectorAll('.egPulse').forEach(function(p){p.remove();});
+    try{svg.pauseAnimations();}catch(e){}
   }
 
   function countUp(el,to,ms){
@@ -864,6 +933,8 @@ return {evaluate:evaluateCase,selfTest:selfTest,PACKS:PACKS,FX:FX,VERSION:VERSIO
     chain.innerHTML=chainSteps.map(function(s,i){return '<span data-step="'+i+'">'+s+'</span>';}).join('<b>→</b>');
     var viz=buildViz(res,p);
     movePlane(viz,0);
+    /* fresh run: un-freeze the graph if a previous run settled it */
+    var vsvg=document.getElementById('engViz'); if(vsvg){vsvg.classList.remove('eng-settled'); try{vsvg.unpauseAnimations();}catch(e){}}
 
     var lines=[];
     lines.push({t:'WHIZZA '+res.version+' · rule packs '+res.packDate+' · running locally in your browser',c:'dim',status:'Journiq is opening your route…'});
@@ -882,6 +953,11 @@ return {evaluate:evaluateCase,selfTest:selfTest,PACKS:PACKS,FX:FX,VERSION:VERSIO
     function verdict(){
       runBusy(false);
       movePlane(viz,1);
+      if(!RM)setTimeout(sweepViz,120);
+      /* analysis complete: mark every chain step done, then freeze the graph to a constant final state */
+      var chEnd=document.getElementById('engChain');
+      if(chEnd)chEnd.querySelectorAll('span').forEach(function(s){s.classList.remove('on');s.classList.add('done');});
+      if(!RM)setTimeout(settleViz,420);
       renderSummary(res);
       var actionable=res.reqs.filter(function(q){return q.state!=='SUPPORTED';});
       var passed=res.reqs.filter(function(q){return q.state==='SUPPORTED';});
@@ -924,7 +1000,10 @@ return {evaluate:evaluateCase,selfTest:selfTest,PACKS:PACKS,FX:FX,VERSION:VERSIO
     function emit(L){
       if(L.t!=='')con.insertAdjacentHTML('beforeend','<div class="eng-line eng-c-'+L.c+'">'+L.t+'</div>');
       if(L.status)status.textContent=L.status;
-      if(L.step!==undefined){var el=chain.querySelector('[data-step="'+L.step+'"]');if(el){chain.querySelectorAll('span').forEach(function(s){s.classList.remove('on');});el.classList.add('on');}}
+      if(L.step!==undefined){var cur=chain.querySelector('[data-step="'+L.step+'"]');if(cur){
+        /* a step we leave is COMPLETE (solid ✓), not reverted; current step is working */
+        chain.querySelectorAll('span.on').forEach(function(s){if(s!==cur){s.classList.remove('on');s.classList.add('done');}});
+        cur.classList.remove('done');cur.classList.add('on');}}
       if(L.card!==undefined)out.insertAdjacentHTML('beforeend',cardFor(res.reqs[L.card]));
       if(L.node)lightNode(L.node.k,L.node.s);
     }
