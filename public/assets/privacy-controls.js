@@ -8,6 +8,9 @@
 
   function readConsent() {
     try {
+      var match = document.cookie.match(new RegExp('(?:^|; )' + consentKey.replace(/[.$?*|{}()[\]\\/+^]/g, '\\$&') + '=([^;]*)'));
+      if (match) return decodeURIComponent(match[1]);
+      // Retain an existing choice from the earlier local-storage implementation.
       return window.localStorage.getItem(consentKey);
     } catch (error) {
       console.warn('Cookie preference storage is unavailable:', error);
@@ -17,9 +20,21 @@
 
   function saveConsent(value) {
     try {
-      window.localStorage.setItem(consentKey, value);
+      var attributes = '; Path=/; Max-Age=31536000; SameSite=Lax';
+      if (window.location.protocol === 'https:') attributes += '; Secure';
+      document.cookie = consentKey + '=' + encodeURIComponent(value) + attributes;
+      window.localStorage.removeItem(consentKey);
     } catch (error) {
       console.warn('Could not save cookie preference:', error);
+    }
+  }
+
+  function clearConsent() {
+    try {
+      document.cookie = consentKey + '=; Path=/; Max-Age=0; SameSite=Lax';
+      window.localStorage.removeItem(consentKey);
+    } catch (error) {
+      console.warn('Could not clear cookie preference:', error);
     }
   }
 
@@ -45,18 +60,21 @@
   banner.setAttribute('role', 'dialog');
   banner.setAttribute('aria-modal', 'false');
   banner.hidden = true;
-  banner.innerHTML = '<strong>Choose your optional analytics cookies</strong>' +
-    '<p>' + (analyticsConfigured
-      ? 'Whizza uses essential storage for your preference. Analytics is optional and stays off unless you choose to allow it.'
-      : 'Analytics is not configured, so no analytics tracking is currently active. If you allow it, analytics will remain off until a GA4 ID is configured. You can change your choice later.') +
-    ' Read our <a href="/privacy.html">Privacy Policy</a>.</p>' +
-    '<div class="site-cookie-actions"><button type="button" data-cookie-accept>Allow analytics</button>' +
-    '<button type="button" data-cookie-reject>Reject optional</button></div>';
+  banner.innerHTML = analyticsConfigured
+    ? '<strong>Choose your cookie preferences</strong>' +
+      '<p>Whizza uses an essential preference cookie to remember your choice. Optional analytics stays off unless you allow it. ' +
+      'Read our <a href="/privacy.html">Privacy Policy</a>.</p>' +
+      '<div class="site-cookie-actions"><button type="button" data-cookie-accept>Allow analytics</button>' +
+      '<button type="button" data-cookie-reject>Use essential only</button></div>'
+    : '<strong>Cookie preferences</strong>' +
+      '<p>Whizza uses one essential preference cookie to remember your choice. Optional analytics is currently off and no analytics cookies are active. ' +
+      'Read our <a href="/privacy.html">Privacy Policy</a>.</p>' +
+      '<div class="site-cookie-actions"><button type="button" data-cookie-essential>Use essential cookies</button></div>';
   document.body.appendChild(banner);
 
   function showBanner() {
     banner.hidden = false;
-    banner.querySelector('[data-cookie-accept]').focus();
+    banner.querySelector('button').focus();
   }
 
   function applyChoice(value) {
@@ -65,12 +83,18 @@
     if (value === 'accepted') enableAnalytics();
   }
 
-  banner.querySelector('[data-cookie-accept]').addEventListener('click', function () {
-    applyChoice('accepted');
-  });
-  banner.querySelector('[data-cookie-reject]').addEventListener('click', function () {
-    applyChoice('rejected');
-  });
+  if (analyticsConfigured) {
+    banner.querySelector('[data-cookie-accept]').addEventListener('click', function () {
+      applyChoice('accepted');
+    });
+    banner.querySelector('[data-cookie-reject]').addEventListener('click', function () {
+      applyChoice('rejected');
+    });
+  } else {
+    banner.querySelector('[data-cookie-essential]').addEventListener('click', function () {
+      applyChoice('essential');
+    });
+  }
 
   document.querySelectorAll('[data-cookie-settings]').forEach(function (control) {
     control.addEventListener('click', function (event) {
@@ -89,6 +113,6 @@
   }
 
   var consent = readConsent();
-  if (consent === 'accepted') enableAnalytics();
-  if (consent !== 'accepted' && consent !== 'rejected') showBanner();
+  if (consent === 'accepted' && analyticsConfigured) enableAnalytics();
+  if (consent !== 'accepted' && consent !== 'rejected' && consent !== 'essential') showBanner();
 })();

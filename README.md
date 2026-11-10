@@ -12,6 +12,9 @@ The projects share Git history and CI, but keep separate deployment outputs and
 configuration. The public survey posts to the separately deployed core API.
 See `DEPLOY.md`, `core-app/README.md`, and `b2b-saas/README.md` for project
 guidance.
+Use [`LAUNCH-READINESS.md`](LAUNCH-READINESS.md) for the public site's
+production launch plan and [`SECURITY-ARCHITECTURE.md`](SECURITY-ARCHITECTURE.md)
+for the GoDaddy deployment boundary, WAF controls, and future backend design.
 
 Run the syntax checks from the repository root:
 
@@ -40,8 +43,9 @@ served as-is.
 | `assets/api-config.js` | Core API base URL configuration for survey submissions. |
 | `assets/portal-config.js` | B2C customer portal destination; set the URL before launch. |
 | `robots.txt` | Search engine indexing. |
-| `_headers` | Security + cache headers (Netlify / Cloudflare Pages). |
-| Repository-root `netlify.toml`, `vercel.json` | Host configs publish only `public/`, excluding archives and internal files. |
+| `.htaccess` | Security + cache headers for GoDaddy cPanel/Apache hosting. |
+| `_headers` | Equivalent security + cache headers for alternate edge hosts that support this format. |
+| Repository-root `vercel.json` | Vercel configuration that publishes only `public/`, excluding archives and internal files. |
 | `.nojekyll` | Makes GitHub Pages serve files as-is. |
 | `DEPLOY.md` | Deployment and content-update guide. |
 

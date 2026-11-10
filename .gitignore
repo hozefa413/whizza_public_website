@@ -7,4 +7,3 @@ dist/
 build/
 coverage/
 .vercel/
-.netlify/

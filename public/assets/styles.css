@@ -103,8 +103,9 @@ img{max-width:100%}
 .journey{perspective:900px}
 .jstep{transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s,box-shadow .5s}
 .jstep.jfar{opacity:.45}
-.jstep.jnow{transform:translateZ(46px) scale(1.06);box-shadow:0 14px 44px rgba(0,194,168,.25);
-  border-color:rgba(0,194,168,.55)}
+.jstep{position:relative}
+.jstep.jnow{transform:translateZ(28px) scale(1.04);box-shadow:0 14px 44px rgba(0,194,168,.25);
+  border-color:rgba(0,194,168,.55);z-index:2}
 .egraph{transition:transform .3s ease-out;will-change:transform}
 .enode{cursor:pointer}
 .einfo{position:absolute;left:18px;bottom:16px;z-index:5;background:rgba(10,14,28,.85);backdrop-filter:blur(12px);
@@ -259,11 +260,12 @@ img{max-width:100%}
 .step-k{display:block;font-family:var(--disp);font-size:.64rem;letter-spacing:.2em;color:var(--mut);margin:12px 0 4px;text-transform:uppercase}
 
 /* journey strip */
-.journey{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.journey{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
 .jstep{font-family:var(--disp);font-weight:700;font-size:.86rem;letter-spacing:.06em;padding:.7em 1.2em;
   border-radius:12px;border:1px solid var(--line);background:rgba(120,132,200,.08)}
-.jstep.hot{background:var(--aurora);color:#052029;border:none}
-.jarr{color:var(--mut2);font-weight:800}
+.jstep.hot{background:linear-gradient(110deg,#4F46E5,#1C77AD 52%,#0C8068);color:#fff;border:none;
+  text-shadow:0 1px 2px rgba(5,10,40,.35);box-shadow:0 6px 18px rgba(43,121,180,.28)}
+.jarr{color:var(--mut2);font-weight:800;flex:none;z-index:1}
 
 /* evidence graph */
 .egraph{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);
