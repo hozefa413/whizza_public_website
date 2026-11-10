@@ -12,6 +12,36 @@
              jp:'Japan',sg:'Singapore',tr:'Türkiye',nz:'New Zealand',uae:'the UAE'};
   function dn(p){return DESTN[p.dest]||'your destination';}
 
+  /* Specific cities per country of residence and per destination system —
+     so the journey graph shows the real city, not a hardcoded assumption. */
+  var RES_CITY={
+    AE:['Dubai','Abu Dhabi','Sharjah','Al Ain','Ajman','Ras Al Khaimah'],
+    IN:['Mumbai','New Delhi','Bengaluru','Hyderabad','Chennai','Kolkata','Pune','Ahmedabad','Chandigarh','Kochi'],
+    PK:['Karachi','Lahore','Islamabad','Rawalpindi','Faisalabad','Peshawar','Multan'],
+    BD:['Dhaka','Chattogram','Sylhet','Khulna','Rajshahi'],
+    LK:['Colombo','Kandy','Galle','Jaffna','Negombo'],
+    NG:['Lagos','Abuja','Port Harcourt','Kano','Ibadan','Benin City'],
+    EG:['Cairo','Alexandria','Giza','Luxor','Hurghada']
+  };
+  var DEST_CITY={
+    uk:['London','Manchester','Birmingham','Edinburgh','Glasgow','Leeds','Bristol'],
+    schengen:['Paris','Berlin','Rome','Amsterdam','Madrid','Barcelona','Vienna','Munich','Lisbon','Zürich','Brussels','Athens','Prague','Milan'],
+    us:['New York','Los Angeles','San Francisco','Chicago','Boston','Washington, D.C.','Miami','Seattle','Houston','Atlanta'],
+    ca:['Toronto','Vancouver','Montreal','Calgary','Ottawa','Edmonton'],
+    au:['Sydney','Melbourne','Brisbane','Perth','Adelaide','Gold Coast'],
+    jp:['Tokyo','Osaka','Kyoto','Nagoya','Fukuoka','Sapporo'],
+    sg:['Singapore'],
+    tr:['Istanbul','Ankara','Antalya','Izmir','Bodrum'],
+    nz:['Auckland','Wellington','Christchurch','Queenstown'],
+    uae:['Dubai','Abu Dhabi','Sharjah','Ras Al Khaimah']
+  };
+  function cityCtl(id,ask,cities){
+    cities=(cities&&cities.length)?cities:['—'];
+    if(VAL[id]===undefined||cities.indexOf(VAL[id])===-1)VAL[id]=cities[0];
+    return '<label class="eng-q"><span class="eng-ask">'+ask+'</span><select id="'+id+'" class="st-in">'+
+      cities.map(function(c){return '<option'+(VAL[id]===c?' selected':'')+'>'+c+'</option>';}).join('')+'</select></label>';
+  }
+
   /* travel-themed section headers: [title, subtitle] keyed by engine domain */
   var DOMT={
     Route:['Where to?','The shape of your journey'],
@@ -66,6 +96,8 @@
   function profileFromVals(){
     function v(id,d){return VAL[id]!==undefined?VAL[id]:d;}
     return {dest:v('egDest','uk'),nationality:v('egNat','IN'),residence:v('egRes','AE'),
+      residenceCity:v('egResCity',(RES_CITY[v('egRes','AE')]||['Home'])[0]),
+      destCity:v('egDestCity',(DEST_CITY[v('egDest','uk')]||['Destination'])[0]),
       purpose:v('egPurpose','tourism'),supportVisa:v('egSupportVisa','no'),tripDays:num('egDays'),
       salaryMonthly:num('egSalary'),salaryCur:v('egSalaryCur','AED'),
       expensesMonthly:num('egExpenses'),savings:num('egSavings'),savingsCur:v('egSavingsCur','AED'),
@@ -112,6 +144,8 @@
         html+='<label class="eng-q"><span class="eng-ask">'+lab+'</span>'+hintHtml+'<select id="'+q.id+'" class="st-in">'+
           q.opts.map(function(o){return '<option value="'+o[0]+'"'+((val!==undefined?val:o[0])===o[0]&&val!==undefined?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></label>';
         if(val===undefined)VAL[q.id]=q.opts[0][0];
+        if(q.id==='egDest')html+=cityCtl('egDestCity','Which city are you visiting?',DEST_CITY[VAL['egDest']]);
+        if(q.id==='egRes')html+=cityCtl('egResCity','Which city do you live in?',RES_CITY[VAL['egRes']]);
       } else if(q.type==='number'){
         var dv=val!==undefined?val:(q.val!==undefined?q.val:'');
         html+='<label class="eng-q"><span class="eng-ask">'+lab+'</span>'+hintHtml+'<span class="eng-numrow"><input id="'+q.id+'" class="st-in" type="number" min="0" value="'+dv+'">'+

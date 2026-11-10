@@ -770,6 +770,8 @@ return {evaluate:evaluateCase,selfTest:selfTest,PACKS:PACKS,FX:FX,VERSION:VERSIO
     var svg=document.getElementById('engViz');
     var anim=!RM;
     var n=res.reqs.length;
+    var originCity=(p.residenceCity||CITY[p.residence]||'HOME').toUpperCase();
+    var destCity=(p.destCity||DCITY[p.dest]||'DESTINATION').toUpperCase();
     var A={x:70,y:96}, B={x:750,y:70};
     var d='M '+A.x+' '+A.y+' Q 410 -18 '+B.x+' '+B.y;
 
@@ -819,10 +821,10 @@ return {evaluate:evaluateCase,selfTest:selfTest,PACKS:PACKS,FX:FX,VERSION:VERSIO
 
     var origin='<circle cx="'+A.x+'" cy="'+A.y+'" r="11" fill="none" stroke="rgba(76,201,240,.5)" stroke-width="1.3">'+(anim?'<animate attributeName="r" values="9;16;9" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".65;0;.65" dur="3s" repeatCount="indefinite"/>':'')+'</circle>'
       +'<circle cx="'+A.x+'" cy="'+A.y+'" r="6" fill="#4CC9F0" filter="url(#egGlow)"/>'
-      +'<text x="'+A.x+'" y="'+(A.y+24)+'" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing=".14em" fill="#CBD6FF" font-family="Source Sans 3,system-ui,sans-serif">'+CITY[p.residence]+'</text>';
+      +'<text x="'+A.x+'" y="'+(A.y+24)+'" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing=".14em" fill="#CBD6FF" font-family="Source Sans 3,system-ui,sans-serif">'+originCity+'</text>';
     var dest='<g>'+(anim?'<animateTransform attributeName="transform" type="rotate" from="0 '+B.x+' '+B.y+'" to="360 '+B.x+' '+B.y+'" dur="24s" repeatCount="indefinite"/>':'')+'<circle cx="'+B.x+'" cy="'+B.y+'" r="13" fill="none" stroke="rgba(240,78,124,.4)" stroke-width="1" stroke-dasharray="2 5"/></g>'
       +'<circle id="egDestDot" cx="'+B.x+'" cy="'+B.y+'" r="6" fill="#F04E7C" filter="url(#egGlow)"/>'
-      +'<text x="'+B.x+'" y="'+(B.y+24)+'" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing=".14em" fill="#CBD6FF" font-family="Source Sans 3,system-ui,sans-serif">'+DCITY[p.dest]+'</text>';
+      +'<text x="'+B.x+'" y="'+(B.y+24)+'" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing=".14em" fill="#CBD6FF" font-family="Source Sans 3,system-ui,sans-serif">'+destCity+'</text>';
     var plane='<g id="egPlane"><path d="M-4 0 L-36 -2.6 L-36 2.6 Z" fill="url(#egTrail)" opacity=".9"/>'
       +'<path d="M11 0 L2.4 2 L-3.6 7.6 L-2.2 1.8 L-8.4 1 L-10.8 2.7 L-12.4 2 L-9.9 0 L-12.4 -2 L-10.8 -2.7 L-8.4 -1 L-2.2 -1.8 L-3.6 -7.6 L2.4 -2 Z" fill="#C9FBEA" filter="url(#egGlow)"/></g>';
 

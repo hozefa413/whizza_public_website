@@ -34,7 +34,9 @@ served as-is.
 | `index.html` | **The marketing website.** One self-contained file — all CSS, JS and graphics are inline. |
 | `portal.html` | Redirects to the configured B2C customer portal; shows an unavailable notice until its URL is set. |
 | `survey.html` | The product survey page, linked from the website. |
-| `thank-you.html` | Confirmation page shown after a successful survey submission. |
+| `waitlist.html` | Lightweight early-access waitlist sign-up page (`/waitlist`). |
+| `assets/waitlist.js` | Waitlist behaviour: validation and submission (`type=waitlist`). |
+| `thank-you.html` | Confirmation page shown after a successful survey or waitlist submission. |
 | `privacy.html`, `terms.html` | Public privacy and terms drafts. |
 | `404.html` | Friendly "page not found". |
 | `assets/styles.css` | Shared design system (also used by the survey page). |
@@ -134,6 +136,59 @@ imported into PostgreSQL.
 Set `window.WHIZZA_B2C_PORTAL_URL` in `assets/portal-config.js` to the deployed
 B2C portal's HTTPS URL before production. Until then, product links land on a
 notice page rather than opening the retained prototype.
+
+---
+
+## The waitlist
+
+`waitlist.html` (`/waitlist`) is a short, low-friction early-access sign-up — the
+"Join the waitlist" call-to-action from the homepage stress-test points here. It
+reuses the survey's shared styles (`styles.css` + `survey.css`) and the same core
+API, storing rows under a separate `waitlist` submission type.
+
+### Fields (`#waitlistForm`, in `assets/waitlist.js`)
+
+| Field name | Type | Required | Notes |
+|---|---|---|---|
+| `email` | email | yes | Format-validated client and server side |
+| `fullname` | text | no | Sent to the API as `name` |
+| `segment` | select | no | `traveller` / `agency` / `other` |
+| `destination` | text | no | Free text — where/which visa |
+| `notes` | textarea | no | Free text |
+| `consent` | checkbox | no | Permission to contact them |
+| `company` | text | — | **Honeypot.** Hidden; if filled, the submission is silently dropped as a bot. |
+
+### Where the answers go
+
+```text
+waitlist.html form
+  → POST (URL-encoded, type=waitlist) → Whizza core API → PostgreSQL
+```
+
+Same endpoint and configuration as the survey: `POST /api/public/submissions`,
+URL from `window.WHIZZA_CORE_API_BASE_URL`. Rows land in
+`whizza.public_site_submissions` with `submission_type = 'waitlist'`; all answers
+are kept in the JSONB `payload`. The core-app migration
+`apps/api/db/0010_public_site_waitlist.sql` widens the table's type constraint to
+accept `waitlist`, and the API's `handleWaitlistSubmission` validates and
+rate-limits it exactly like the survey (5 submissions / 10 min per client).
+
+### Going live
+
+Both the survey and the waitlist are gated by the same flag. In
+`assets/api-config.js` set `window.WHIZZA_SURVEY_ENABLED = true` and point
+`window.WHIZZA_CORE_API_BASE_URL` at the core API origin, after the migration has
+run and the API allows the site's origin in `CORS_ALLOWED_ORIGINS`. Until then the
+waitlist shows "The waitlist is not open yet." and the button is disabled.
+
+**Read the sign-ups:**
+
+```sql
+SELECT created_at, email, consent, payload
+FROM whizza.public_site_submissions
+WHERE submission_type = 'waitlist'
+ORDER BY created_at DESC;
+```
 
 ---
 

@@ -22,7 +22,8 @@
    ============================================================ */
 var WHIZZA_KB=(function(){
 'use strict';
-var KB_DATE='Aug 2026';
+/* single source of truth: window.KB_VERIFIED (set in home-ui.js) */
+var KB_DATE=(typeof window!=='undefined'&&window.KB_VERIFIED)||'Nov 2026';
 var E=[
  {id:'what-is',k:['what is whizza','about whizza','who are you','what do you do','how does whizza work'],
   a:'Whizza reads a visa case the way an officer will, all your evidence as one story, and tells you what’s supported, what needs attention, and exactly how to fix it. Free stress test now; Journiq deep review on your real documents at launch.',
