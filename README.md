@@ -5,12 +5,12 @@ This repository contains three separately deployable Whizza projects:
 | Path | Responsibility |
 |---|---|
 | Repository root | Public marketing website, SEO/legal pages, and survey client. Static assets are under `public/`. |
-| `core-app/` | PostgreSQL API, migrations, B2C prototypes, shared packages, and infrastructure. |
-| `b2b-saas/` | Subscription-based B2B workspace frontend and its internal documentation. |
+| `core-api/` | PostgreSQL API, migrations, B2C prototypes, shared packages, and infrastructure. |
+| `b2b-app/` | Subscription-based B2B workspace frontend and its internal documentation. |
 
 The projects share Git history and CI, but keep separate deployment outputs and
 configuration. The public survey posts to the separately deployed core API.
-See `DEPLOY.md`, `core-app/README.md`, and `b2b-saas/README.md` for project
+See `DEPLOY.md`, `core-api/README.md`, and `b2b-app/README.md` for project
 guidance.
 Use [`LAUNCH-READINESS.md`](LAUNCH-READINESS.md) for the public site's
 production launch plan and [`SECURITY-ARCHITECTURE.md`](SECURITY-ARCHITECTURE.md)
@@ -20,8 +20,8 @@ Run the syntax checks from the repository root:
 
 ```sh
 npm run check
-npm --prefix core-app run check
-npm --prefix b2b-saas run check
+npm --prefix core-api run check
+npm --prefix b2b-app run check
 ```
 
 The public website has **no build step or framework**. Its static files are
