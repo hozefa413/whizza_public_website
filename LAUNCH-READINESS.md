@@ -73,7 +73,7 @@ submission and writes it to `whizza.public_site_submissions`; migration `0007`
 creates that table, rate-limit storage, and the restricted insert policy.
 
 1. Provision the production PostgreSQL database and core API deployment using
-   the steps in [`core-app/apps/api/README.md`](../core-app/apps/api/README.md).
+   the steps in [`core-api/apps/api/README.md`](../core-api/apps/api/README.md).
    Keep migration/admin and runtime credentials server-side.
 2. Set production `CORS_ALLOWED_ORIGINS` to the exact public site origin. Do
    not use wildcard origins. Configure HTTPS and the API's production security
@@ -82,13 +82,13 @@ creates that table, rate-limit storage, and the restricted insert policy.
    connection:
 
    ```sh
-   npm --prefix core-app run db:migrate
+   npm --prefix core-api run db:migrate
    ```
 
 4. Provision or refresh the restricted runtime role and survey insert policy:
 
    ```sh
-   npm --prefix core-app/apps/api run create-app-role
+   npm --prefix core-api/apps/api run create-app-role
    ```
 
 5. Set `window.WHIZZA_CORE_API_BASE_URL` in
@@ -209,6 +209,6 @@ that requires consent may run before consent.
 ## References
 
 - [Public site deployment guide](DEPLOY.md)
-- [Core API setup and survey endpoint](../core-app/apps/api/README.md)
-- [Local development and API CORS setup](../core-app/docs/operations/local-dev.md)
-- [Survey database migration `0007`](../core-app/apps/api/db/0007_public_site_submissions.sql)
+- [Core API setup and survey endpoint](../core-api/apps/api/README.md)
+- [Local development and API CORS setup](../core-api/docs/operations/local-dev.md)
+- [Survey database migration `0007`](../core-api/apps/api/db/0007_public_site_submissions.sql)

@@ -43,13 +43,13 @@ integration. Historical spreadsheet responses, if any, have not been imported.
    the monorepo root to apply any pending migrations, including `0007`:
 
    ```sh
-   npm --prefix core-app run db:migrate
+   npm --prefix core-api run db:migrate
    ```
 
 3. Ensure the restricted runtime role has the survey insert policy and grants:
 
    ```sh
-   npm --prefix core-app/apps/api run create-app-role
+   npm --prefix core-api/apps/api run create-app-role
    ```
 
 4. Set `window.WHIZZA_CORE_API_BASE_URL` in
