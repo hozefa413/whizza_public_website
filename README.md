@@ -1,17 +1,20 @@
 # Whizza monorepo
 
-This repository contains three separately deployable Whizza projects:
+This repository groups the Whizza project's separately deployable modules:
 
 | Path | Responsibility |
 |---|---|
-| Repository root | Public marketing website, SEO/legal pages, and survey client. Static assets are under `public/`. |
-| `core-api/` | PostgreSQL API, migrations, B2C prototypes, shared packages, and infrastructure. |
-| `b2b-app/` | Subscription-based B2B workspace frontend and its internal documentation. |
+| `public-website/` (repository root here) | Public marketing website, SEO/legal pages, and survey client. Static assets are under `public/`. Its `portal.html` is the consumer entry point that redirects to the deployed B2C portal. |
+| `core-api/` | Shared PostgreSQL API, migrations, shared packages, and infrastructure. Consumed by both channel apps; serves no frontend itself. |
+| `b2c-app/` | B2C self-serve **customer journey portal** (frontend); the consumer-facing counterpart of the B2B app, reached from the public site via `portal.html`. |
+| `b2b-app/` | Subscription-based B2B agency workspace frontend and its internal documentation. |
+| `whizza-engine/` | Channel-agnostic AI readiness engine (rules + ML + LLM) consumed by both B2C and B2B. |
 
-The projects share Git history and CI, but keep separate deployment outputs and
-configuration. The public survey posts to the separately deployed core API.
-See `DEPLOY.md`, `core-api/README.md`, and `b2b-app/README.md` for project
-guidance.
+The modules share Git history and CI, but keep separate deployment outputs and
+configuration. The public survey posts to the separately deployed core API, and
+the public site links consumers to the B2C portal rather than hosting it.
+See `DEPLOY.md`, `core-api/README.md`, `b2c-app/README.md`, and
+`b2b-app/README.md` for per-module guidance.
 Use [`LAUNCH-READINESS.md`](LAUNCH-READINESS.md) for the public site's
 production launch plan and [`SECURITY-ARCHITECTURE.md`](SECURITY-ARCHITECTURE.md)
 for the GoDaddy deployment boundary, WAF controls, and future backend design.

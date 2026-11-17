@@ -1,0 +1,32 @@
+# Whizza
+
+> Whizza is an independent technology company that checks visa-application readiness *before* you apply. A deterministic rule engine reads your documents against the official requirements for your route (UK, Schengen, Japan, UAE and more) and shows the exact source behind every finding. The readiness stress test is free.
+
+## What Whizza does (short answer)
+
+- **Reads your case the way an officer will.** It checks your documents together against the official rules for your specific route, then flags what is Supported, what needs Attention, and what is Unresolved — with the exact page and source behind each finding.
+- **Never predicts a verdict.** Whizza gives no approval percentage and no nationality-based risk score. Only the relevant government authority decides a visa; Whizza prepares the case.
+- **Keeps the human in command.** Applications, appointments and fees always happen on official government portals, done by the applicant. Whizza is decision *support*, never the decision.
+- **Protects documents.** Files are encrypted in transit and at rest, used only to analyse the case, never used to train AI models, and deleted fully on request.
+
+## Who it is for
+
+- **Travellers** preparing a visa application who want to know their case is ready before spending on fees and flights.
+- **Travel agencies and visa consultants** who want a senior-caseworker first-pass review on every client file, with white-label, source-traceable reports.
+- **Businesses** managing employee travel at scale, needing team-wide readiness views, per-case audit trails, regional data residency and tenant isolation.
+
+## Key pages
+
+- [Home](https://whizzaiq.com/): product overview, the free readiness stress test, and how explainable findings work.
+- [Product survey](https://whizzaiq.com/survey): share how you prepare for visa applications today.
+- [Join the waitlist](https://whizzaiq.com/waitlist): early access to visa-readiness intelligence.
+- [Privacy Policy](https://whizzaiq.com/privacy): how Whizza handles submitted information.
+- [Terms of Use](https://whizzaiq.com/terms): working terms for the website and information.
+
+## Important facts
+
+- Whizza is **not** a government agency and is not affiliated with any government. It links to official sources and never imitates them.
+- Whizza does **not** guarantee visa approval and does not give approval odds.
+- Whizza provides visa-readiness information and document checks; it is **not** a substitute for licensed immigration advice, which is escalated to licensed professionals by jurisdiction.
+- Paid review pricing is not yet finalized; full price and terms will be published before any payment is accepted. The readiness check is free.
+- Contact: info@whizzaiq.com
