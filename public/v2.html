@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Whizza — Global Visa Intelligence Infrastructure</title>
+  <meta name="description" content="Whizza is the intelligence layer behind the world's visa and immigration journeys — connecting immigration knowledge, document intelligence, evidence analysis and AI reasoning into one global ecosystem.">
+  <meta name="theme-color" content="#05070F">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Whizza — Global Visa Intelligence Infrastructure">
+  <meta property="og:description" content="Making Global Mobility More Intelligent. The intelligence layer behind the world's visa and immigration journeys.">
+  <meta property="og:image" content="assets/og-whizza.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      /* Brand tokens (aligned to the Whizza dark palette) */
+      --bg:#04060E; --bg2:#070B18; --bg3:#0A0F22;
+      --panel:rgba(16,22,46,.55); --panel-2:rgba(22,30,60,.65);
+      --line:rgba(150,170,255,.14); --line-2:rgba(150,170,255,.28);
+      --ink:#EAF0FF; --ink-2:#C2CCF0; --mut:#8591BE; --mut-2:#5C6796;
+      --indigo:#6C63FF; --violet:#8A7BFF; --sky:#36C9F5; --cyan:#22D3EE; --teal:#00D7B8; --amber:#FFC24B; --coral:#FF5C8A;
+      --aurora:linear-gradient(110deg,#6C63FF 0%,#2BB3EC 52%,#00D7B8 100%);
+      --aurora-soft:linear-gradient(120deg,rgba(108,99,255,.22),rgba(43,179,236,.16) 55%,rgba(0,215,184,.18));
+      --glow-sky:0 0 0 1px rgba(54,201,245,.25), 0 24px 60px -20px rgba(43,179,236,.45);
+      --head:'Archivo',system-ui,-apple-system,sans-serif;
+      --body:'Source Sans 3',system-ui,-apple-system,sans-serif;
+      --maxw:1200px; --gutter:clamp(18px,5vw,56px);
+      --r:18px; --r-lg:26px;
+      --ease:cubic-bezier(.22,.61,.36,1);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    body{
+      margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);
+      font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    }
+    body::before{
+      content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+      background:
+        radial-gradient(1200px 680px at 78% -8%, rgba(43,179,236,.16), transparent 60%),
+        radial-gradient(1000px 620px at 8% 10%, rgba(108,99,255,.16), transparent 58%),
+        radial-gradient(900px 700px at 92% 88%, rgba(0,215,184,.12), transparent 60%),
+        var(--bg);
+    }
+    body::after{
+      content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.5;
+      background-image:linear-gradient(rgba(150,170,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(150,170,255,.05) 1px,transparent 1px);
+      background-size:64px 64px;
+      -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000,transparent 75%);
+      mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000,transparent 75%);
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    h1,h2,h3,h4{font-family:var(--head);line-height:1.06;letter-spacing:-.02em;margin:0;font-weight:800}
+    p{margin:0}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter)}
+    .grad-text{background:var(--aurora);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--head);font-weight:700;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sky)}
+    .eyebrow::before{content:"";width:26px;height:2px;border-radius:2px;background:var(--aurora)}
+    .lead{color:var(--ink-2);font-size:1.12rem;max-width:62ch}
+    .mut{color:var(--mut)}
+    .btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--head);font-weight:700;font-size:.95rem;border-radius:999px;padding:14px 26px;border:1px solid transparent;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s,border-color .25s;will-change:transform}
+    .btn-p{background:var(--aurora);color:#05070F;box-shadow:0 14px 40px -12px rgba(43,179,236,.6)}
+    .btn-p:hover{transform:translateY(-2px);box-shadow:0 22px 54px -12px rgba(43,179,236,.8)}
+    .btn-g{background:rgba(150,170,255,.06);color:var(--ink);border-color:var(--line-2)}
+    .btn-g:hover{transform:translateY(-2px);border-color:var(--sky);background:rgba(54,201,245,.08)}
+    .btn svg{width:16px;height:16px}
+
+    /* ---------- NAV ---------- */
+    header.nav{position:sticky;top:0;z-index:60;transition:background .3s,border-color .3s,backdrop-filter .3s}
+    header.nav.stuck{background:rgba(5,8,18,.72);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav-in{display:flex;align-items:center;gap:24px;height:72px}
+    .brand{display:flex;align-items:center;gap:11px;font-family:var(--head);font-weight:800;font-size:1.18rem;letter-spacing:-.02em}
+    .brand .mk{width:34px;height:34px;border-radius:10px;flex:none;box-shadow:0 8px 22px -8px rgba(43,179,236,.7)}
+    .nav-links{display:flex;gap:4px;margin-left:8px}
+    .nav-links a{font-family:var(--head);font-weight:600;font-size:.9rem;color:var(--ink-2);padding:9px 14px;border-radius:10px;transition:color .2s,background .2s}
+    .nav-links a:hover{color:var(--ink);background:rgba(150,170,255,.07)}
+    .nav-cta{margin-left:auto;display:flex;align-items:center;gap:10px}
+    .nav-cta .btn{padding:11px 20px;font-size:.9rem}
+    .burger{display:none;margin-left:auto;background:none;border:1px solid var(--line-2);border-radius:10px;width:44px;height:44px;color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
+    .burger svg{width:22px;height:22px}
+    .mobile{display:none;padding:12px var(--gutter) 22px;border-bottom:1px solid var(--line);background:rgba(5,8,18,.96);backdrop-filter:blur(16px)}
+    .mobile.open{display:block}
+    .mobile a{display:block;font-family:var(--head);font-weight:600;padding:12px 6px;border-bottom:1px solid var(--line);color:var(--ink-2)}
+    .mobile .btn{width:100%;justify-content:center;margin-top:14px}
+
+    /* ---------- HERO ---------- */
+    .hero{position:relative;padding:clamp(56px,10vw,120px) 0 clamp(48px,7vw,86px);overflow:hidden}
+    #net{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.55;pointer-events:none}
+    .hero-in{position:relative;z-index:2;max-width:920px}
+    .pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;border:1px solid var(--line-2);background:rgba(150,170,255,.05);font-family:var(--head);font-weight:600;font-size:.82rem;color:var(--ink-2);margin-bottom:26px}
+    .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(0,215,184,.18);animation:pulse 2.6s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+    h1.hero-h{font-size:clamp(2.7rem,7vw,5.4rem);font-weight:900;letter-spacing:-.035em}
+    .hero-sub{font-family:var(--head);font-weight:700;font-size:clamp(1.15rem,2.4vw,1.7rem);color:var(--ink-2);margin-top:16px}
+    .hero-body{margin-top:24px;max-width:60ch;color:var(--mut);font-size:1.08rem}
+    .hero-body b{color:var(--ink-2);font-weight:600}
+    .promise{margin-top:26px;font-family:var(--head);font-weight:700;font-size:1.05rem}
+    .promise span{color:var(--sky)}
+    .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+    .trust-strip{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:46px;padding-top:28px;border-top:1px solid var(--line)}
+    .trust-strip .ti{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:.9rem;font-family:var(--head);font-weight:600}
+    .trust-strip .ti svg{width:18px;height:18px;color:var(--teal)}
+
+    /* ---------- SECTION SHELL ---------- */
+    section{position:relative;padding:clamp(64px,9vw,120px) 0}
+    .sec-head{max-width:760px;margin-bottom:clamp(36px,5vw,58px)}
+    .sec-head h2{font-size:clamp(2rem,4.4vw,3.3rem);margin-top:16px;font-weight:900}
+    .sec-head p{margin-top:18px}
+    .divider{height:1px;background:linear-gradient(90deg,transparent,var(--line-2),transparent)}
+
+    /* reveal */
+    .rv{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+    .rv.in{opacity:1;transform:none}
+    .rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+    @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+    /* cards */
+    .grid{display:grid;gap:20px}
+    .card{position:relative;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);backdrop-filter:blur(14px);padding:28px;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s;overflow:hidden}
+    .card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--aurora-soft);opacity:0;transition:opacity .35s;pointer-events:none}
+    .card:hover{transform:translateY(-6px);border-color:var(--line-2);box-shadow:0 30px 70px -40px rgba(43,179,236,.6)}
+    .card:hover::after{opacity:.5}
+    .card>*{position:relative;z-index:1}
+    .card h3{font-size:1.24rem;margin-bottom:10px}
+    .card p{color:var(--mut);font-size:.98rem}
+    .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+    .tag{font-family:var(--head);font-weight:600;font-size:.72rem;letter-spacing:.02em;color:var(--sky);padding:5px 10px;border-radius:999px;border:1px solid rgba(54,201,245,.25);background:rgba(54,201,245,.06)}
+
+    /* problem */
+    .cols-3{grid-template-columns:repeat(3,1fr)}
+    .cols-2{grid-template-columns:repeat(2,1fr)}
+    .ic{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;margin-bottom:18px;background:rgba(54,201,245,.1);border:1px solid rgba(54,201,245,.22);color:var(--sky)}
+    .ic svg{width:24px;height:24px}
+    .opportunity{margin-top:30px;border-radius:var(--r-lg);padding:clamp(28px,4vw,46px);border:1px solid var(--line-2);background:linear-gradient(120deg,rgba(108,99,255,.12),rgba(0,215,184,.08));text-align:center}
+    .opportunity h3{font-size:clamp(1.4rem,3vw,2.1rem);max-width:22ch;margin:0 auto}
+    .opportunity h3 .grad-text{display:inline}
+
+    /* ecosystem */
+    .eco{grid-template-columns:repeat(6,1fr)}
+    .eco .card{grid-column:span 2}
+    .eco .card:nth-child(4){grid-column:span 3}
+    .eco .card:nth-child(5){grid-column:span 3}
+    .num{font-family:var(--head);font-weight:900;font-size:2.1rem;line-height:1;background:var(--aurora);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:14px;display:block}
+
+    /* vision list */
+    .vlist{display:grid;gap:14px;margin-top:8px}
+    .vlist li{list-style:none;display:flex;gap:14px;align-items:flex-start;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+    .vlist li svg{width:22px;height:22px;color:var(--teal);flex:none;margin-top:2px}
+    .vision-tag{margin-top:34px;font-family:var(--head);font-weight:800;font-size:clamp(1.2rem,2.6vw,1.9rem)}
+
+    /* journiq split */
+    .split{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center}
+    .scanner{position:relative;border:1px solid var(--line-2);border-radius:var(--r-lg);background:linear-gradient(160deg,rgba(16,22,46,.9),rgba(10,15,34,.9));padding:26px;overflow:hidden;min-height:380px}
+    .scanner::before{content:"";position:absolute;left:0;right:0;height:46px;top:0;background:linear-gradient(180deg,rgba(54,201,245,.5),transparent);filter:blur(6px);animation:scan 3.4s var(--ease) infinite}
+    @keyframes scan{0%{transform:translateY(-10px)}50%{transform:translateY(300px)}100%{transform:translateY(-10px)}}
+    @media (prefers-reduced-motion:reduce){.scanner::before{animation:none}}
+    .doc-row{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:rgba(10,15,34,.6);margin-bottom:10px}
+    .doc-row .chip{margin-left:auto;font-family:var(--head);font-weight:700;font-size:.72rem;padding:4px 10px;border-radius:999px}
+    .chip.ok{color:var(--teal);background:rgba(0,215,184,.12)}
+    .chip.warn{color:var(--amber);background:rgba(255,194,75,.12)}
+    .chip.flag{color:var(--coral);background:rgba(255,92,138,.12)}
+    .doc-row .d-ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:rgba(54,201,245,.1);color:var(--sky)}
+    .doc-row .d-ic svg{width:16px;height:16px}
+    .doc-row .d-t{font-size:.9rem;font-weight:600}
+    .doc-row .d-s{font-size:.76rem;color:var(--mut)}
+    .checklist{display:grid;gap:11px;margin-top:10px}
+    .checklist li{list-style:none;display:flex;gap:12px;align-items:flex-start;color:var(--ink-2);font-size:.98rem}
+    .checklist li svg{width:20px;height:20px;color:var(--sky);flex:none;margin-top:3px}
+    .note{margin-top:22px;padding:16px 18px;border-left:3px solid var(--teal);background:rgba(0,215,184,.06);border-radius:0 12px 12px 0;color:var(--ink-2);font-size:.94rem}
+
+    /* audiences */
+    .aud .card{padding:26px}
+    .aud .ic{background:rgba(108,99,255,.12);border-color:rgba(108,99,255,.26);color:var(--violet)}
+
+    /* expansion timeline */
+    .phases{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+    .phase{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);padding:26px;position:relative}
+    .phase .pnum{font-family:var(--head);font-weight:800;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+    .phase h3{font-size:1.16rem;margin:12px 0 10px}
+    .phase p{color:var(--mut);font-size:.92rem}
+    .phase .bar{height:4px;border-radius:4px;background:var(--aurora);margin-bottom:18px;opacity:.9}
+    .phase:nth-child(1) .bar{width:28%}.phase:nth-child(2) .bar{width:52%}.phase:nth-child(3) .bar{width:76%}.phase:nth-child(4) .bar{width:100%}
+    .expand-tag{margin-top:34px;text-align:center;font-family:var(--head);font-weight:700;font-size:clamp(1.1rem,2.4vw,1.6rem);color:var(--ink-2);max-width:40ch;margin-inline:auto}
+
+    /* comparison */
+    .cmp{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--panel)}
+    .cmp-head,.cmp-row{display:grid;grid-template-columns:1fr 1fr}
+    .cmp-head{background:rgba(10,15,34,.6);font-family:var(--head);font-weight:800;font-size:.84rem;letter-spacing:.1em;text-transform:uppercase}
+    .cmp-head div{padding:18px 24px}
+    .cmp-head div:last-child{color:var(--sky)}
+    .cmp-row div{padding:16px 24px;border-top:1px solid var(--line);font-size:.98rem}
+    .cmp-row div:first-child{color:var(--mut)}
+    .cmp-row div:last-child{color:var(--ink);font-weight:600;background:rgba(54,201,245,.04)}
+    .cmp-row:hover div{background:rgba(54,201,245,.07)}
+    .cmp-row:hover div:first-child{color:var(--ink-2)}
+
+    /* trust */
+    .principles{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+    .principles .p{display:flex;align-items:center;gap:10px;padding:13px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-family:var(--head);font-weight:600;font-size:.92rem;color:var(--ink-2)}
+    .principles .p svg{width:18px;height:18px;color:var(--teal)}
+
+    /* partner / cta band */
+    .band{position:relative;border-radius:var(--r-lg);padding:clamp(40px,6vw,74px);overflow:hidden;border:1px solid var(--line-2);background:linear-gradient(130deg,rgba(108,99,255,.2),rgba(43,179,236,.14) 55%,rgba(0,215,184,.18))}
+    .band::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(54,201,245,.25),transparent 30%);animation:spin 16s linear infinite;z-index:0}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media (prefers-reduced-motion:reduce){.band::before{animation:none}}
+    .band>*{position:relative;z-index:1}
+    .band h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:900;max-width:18ch}
+    .band .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+    .audience-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+    .audience-mini .m{padding:20px;border:1px solid var(--line);border-radius:16px;background:rgba(5,8,18,.4)}
+    .audience-mini .m .t{font-family:var(--head);font-weight:800;color:var(--sky);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+    .audience-mini .m p{margin-top:8px;color:var(--ink-2);font-size:.94rem}
+
+    /* footer */
+    footer{border-top:1px solid var(--line);padding:clamp(48px,7vw,80px) 0 40px;margin-top:20px}
+    .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px}
+    .foot-grid h4{font-family:var(--head);font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+    .foot-grid a{display:block;color:var(--ink-2);padding:6px 0;font-size:.94rem}
+    .foot-grid a:hover{color:var(--sky)}
+    .foot-brand p{color:var(--mut);max-width:34ch;margin-top:14px;font-size:.92rem}
+    .foot-bottom{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-top:44px;padding-top:24px;border-top:1px solid var(--line);color:var(--mut-2);font-size:.84rem}
+    .disclaimer{max-width:var(--maxw);margin:22px auto 0;color:var(--mut-2);font-size:.82rem;line-height:1.6}
+
+    /* responsive */
+    @media (max-width:1000px){
+      .eco{grid-template-columns:repeat(2,1fr)}
+      .eco .card,.eco .card:nth-child(4),.eco .card:nth-child(5){grid-column:span 1}
+      .phases{grid-template-columns:repeat(2,1fr)}
+      .split{grid-template-columns:1fr;gap:30px}
+      .foot-grid{grid-template-columns:1fr 1fr}
+      .audience-mini{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:760px){
+      .nav-links{display:none}
+      .nav-cta .btn-g{display:none}
+      .burger{display:inline-flex}
+      .cols-3,.cols-2,.eco,.aud .grid{grid-template-columns:1fr}
+      .cmp-head div:first-child,.cmp-row div:first-child{font-size:.9rem}
+      .audience-mini{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="#top" aria-label="Whizza home">
+        <svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="w" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6C63FF"/><stop offset="0.55" stop-color="#2BB3EC"/><stop offset="1" stop-color="#00D7B8"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#w)"/><path d="M15 19 L23.5 45 L32 28 L40.5 45 L49 19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Whizza
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="#platform">Platform</a>
+        <a href="#journiq">Journiq AI</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#coverage">Global Coverage</a>
+        <a href="#developers">Developers</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-g" href="index.html">Explore the Platform</a>
+        <a class="btn btn-p" href="waitlist.html">Book a Demo</a>
+      </div>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <div class="mobile" id="mobile">
+      <a href="index.html">Home</a>
+      <a href="#platform">Platform</a>
+      <a href="#journiq">Journiq AI</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#coverage">Global Coverage</a>
+      <a href="#developers">Developers</a>
+      <a href="#about">About</a>
+      <a class="btn btn-p" href="waitlist.html">Book a Demo</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="wrap hero-in">
+      <span class="pill"><span class="dot"></span> Global Visa Intelligence Infrastructure</span>
+      <h1 class="hero-h">Making Global Mobility <span class="grad-text">More Intelligent.</span></h1>
+      <p class="hero-sub">The intelligence layer behind the world's visa and immigration journeys.</p>
+      <p class="hero-body">Every international journey begins with a decision. Every visa application carries a story, a set of requirements and a body of evidence — yet navigating global immigration remains fragmented, complex and heavily dependent on manual processes.</p>
+      <p class="hero-body"><b>Whizza</b> is building an intelligent global infrastructure that connects immigration knowledge, document intelligence, evidence analysis and AI-powered reasoning into one unified ecosystem — for applicants, travel agencies, immigration consultancies and enterprise platforms alike.</p>
+      <p class="promise"><span>Understand</span> the requirements. <span>Validate</span> the evidence. <span>Strengthen</span> the application.</p>
+      <div class="hero-cta">
+        <a class="btn btn-p" href="#platform">Explore Whizza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-g" href="#partner">Partner With Us</a>
+      </div>
+      <div class="trust-strip">
+        <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7z"/></svg> Privacy-first by design</span>
+        <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/><circle cx="12" cy="12" r="9"/></svg> Jurisdiction-aware intelligence</span>
+        <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7l8-4 8 4-8 4-8-4zm0 5l8 4 8-4M4 17l8 4 8-4"/></svg> Explainable, evidence-driven</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">The problem we are solving</span>
+        <h2>Global mobility has evolved. <span class="grad-text">Visa preparation has not.</span></h2>
+        <p class="lead">International travel connects people, businesses and economies across borders. But the infrastructure supporting visa preparation remains fragmented — scattered across government portals, documents, checklists and disconnected systems.</p>
+      </div>
+      <div class="grid cols-3">
+        <div class="card rv">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h12"/></svg></div>
+          <h3>Fragmented immigration knowledge</h3>
+          <p>Visa requirements differ across countries, nationalities, visa categories and individual circumstances — with exceptions at every turn.</p>
+        </div>
+        <div class="card rv d1">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+          <h3>Manual document assessment</h3>
+          <p>Reviewing bank statements, employment records, travel history and supporting documents demands significant time and attention.</p>
+        </div>
+        <div class="card rv d2">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.7 7.7l3 8M16.3 7.7l-3 8"/></svg></div>
+          <h3>Disconnected evidence</h3>
+          <p>Information across applications, financial statements and supporting documents is rarely analysed as one connected evidence system.</p>
+        </div>
+        <div class="card rv">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h9"/></svg></div>
+          <h3>Limited application intelligence</h3>
+          <p>Traditional checklists flag missing documents but miss deeper inconsistencies, unsupported claims and potential concerns.</p>
+        </div>
+        <div class="card rv d1">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="15" width="7" height="5" rx="1.5"/><path d="M14 17h7"/></svg></div>
+          <h3>Disconnected technology</h3>
+          <p>Agencies and consultancies lack a unified intelligence platform to manage and assess cases at scale.</p>
+        </div>
+        <div class="opportunity card rv d2" style="grid-column:span 1;display:grid;place-items:center;background:linear-gradient(130deg,rgba(108,99,255,.16),rgba(0,215,184,.1))">
+          <h3>The world doesn't need another digital checklist. It needs an <span class="grad-text">intelligence infrastructure.</span></h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="divider"></div></div>
+
+  <!-- VISION -->
+  <section>
+    <div class="wrap split">
+      <div class="rv">
+        <span class="eyebrow">Our vision</span>
+        <h2 style="font-size:clamp(2rem,4.4vw,3.3rem);margin-top:16px;font-weight:900">Building the intelligence infrastructure for <span class="grad-text">global mobility.</span></h2>
+        <p class="lead" style="margin-top:18px">We envision a world where visa preparation is no longer fragmented across documents, disconnected systems and manual processes. Whizza aims to become a unified intelligence layer connecting:</p>
+        <p class="vision-tag"><span class="grad-text">One intelligence infrastructure.</span><br>Multiple jurisdictions. A connected global ecosystem.</p>
+      </div>
+      <ul class="vlist rv d1">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Global immigration rules and requirements</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Applicants and their supporting evidence</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Travel agencies and immigration professionals</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Enterprise mobility platforms</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Digital visa services and authorised institutional ecosystems</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ECOSYSTEM -->
+  <section id="platform">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">The Whizza intelligence ecosystem</span>
+        <h2>Five intelligence layers. <span class="grad-text">One connected platform.</span></h2>
+        <p class="lead">This is where Whizza departs from ordinary visa-management software — immigration knowledge, evidence relationships, document intelligence and explainable reasoning, working as one system.</p>
+      </div>
+      <div class="grid eco">
+        <div class="card rv">
+          <span class="num">01</span>
+          <h3>Document Intelligence</h3>
+          <p>Extract, classify and structure information from passports, bank statements, employment letters, travel records and supporting documents.</p>
+          <div class="tags"><span class="tag">Document understanding</span><span class="tag">OCR</span><span class="tag">Structured extraction</span><span class="tag">Cross-document validation</span></div>
+        </div>
+        <div class="card rv d1">
+          <span class="num">02</span>
+          <h3>Global Immigration Knowledge Engine</h3>
+          <p>A continuously governed knowledge foundation representing rules, eligibility requirements, evidence expectations, exceptions and jurisdiction-specific guidance.</p>
+          <div class="tags"><span class="tag">Rule intelligence</span><span class="tag">Version management</span><span class="tag">Ontology</span><span class="tag">Hybrid RAG</span></div>
+        </div>
+        <div class="card rv d2">
+          <span class="num">03</span>
+          <h3>Financial & Evidence Intelligence</h3>
+          <p>Understand financial patterns, salary consistency, savings, unusual transactions and the relationships between applicant claims and supporting documents.</p>
+          <div class="tags"><span class="tag">Financial analysis</span><span class="tag">Evidence mapping</span><span class="tag">Consistency intelligence</span></div>
+        </div>
+        <div class="card rv d1">
+          <span class="num">04</span>
+          <h3>Journiq AI — Application Intelligence</h3>
+          <p>Specialist AI reasoning evaluates application evidence, identifies weaknesses, investigates contradictions and produces explainable readiness assessments.</p>
+          <div class="tags"><span class="tag">Adversarial review</span><span class="tag">Risk identification</span><span class="tag">AI reasoning</span><span class="tag">Recommendations</span></div>
+        </div>
+        <div class="card rv d2">
+          <span class="num">05</span>
+          <h3>Global Visa Intelligence API</h3>
+          <p>Make Whizza's intelligence accessible to third-party platforms, travel companies, relocation providers and authorised enterprise ecosystems.</p>
+          <div class="tags"><span class="tag">API-first</span><span class="tag">Enterprise integration</span><span class="tag">Workflow interoperability</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNIQ -->
+  <section id="journiq">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Introducing Journiq AI · Powered by Whizza</span>
+        <h2>More than an assistant. <span class="grad-text">An intelligent application review system.</span></h2>
+        <p class="lead">Traditional visa preparation focuses on collecting documents. Journiq AI focuses on understanding what those documents actually establish — the relationships between applicant information, financial records, travel plans, evidence and applicable immigration requirements.</p>
+      </div>
+      <div class="split">
+        <div class="rv">
+          <h3 style="font-size:1.4rem;margin-bottom:16px">See your application through an evidence-driven intelligence lens</h3>
+          <ul class="checklist">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Understands the applicant's profile and intended journey</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Analyses supporting documents and extracts relevant information</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Maps applicant claims against documentary evidence</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Identifies inconsistencies across documents</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Evaluates financial patterns and supporting explanations</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Reviews previous refusal concerns against current evidence</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Conducts adversarial application stress testing</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Recommends relevant evidence improvements and clarifications</li>
+          </ul>
+          <div class="note"><b>Beyond document checklists.</b> Journiq AI doesn't just check whether a document exists — it examines whether the available evidence meaningfully supports the claims made. Because having the right documents is not the same as having a well-supported application.</div>
+        </div>
+        <div class="scanner rv d1" aria-hidden="true">
+          <div style="font-family:var(--head);font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:16px">Journiq AI · Evidence review</div>
+          <div class="doc-row"><span class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5"/></svg></span><div><div class="d-t">Bank statement · 6 months</div><div class="d-s">Salary credits consistent</div></div><span class="chip ok">Supported</span></div>
+          <div class="doc-row"><span class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5"/></svg></span><div><div class="d-t">Employment letter</div><div class="d-s">Role matches declared profile</div></div><span class="chip ok">Supported</span></div>
+          <div class="doc-row"><span class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5"/></svg></span><div><div class="d-t">Large deposit · last month</div><div class="d-s">Source not yet explained</div></div><span class="chip warn">Clarify</span></div>
+          <div class="doc-row"><span class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5"/></svg></span><div><div class="d-t">Travel history vs. itinerary</div><div class="d-s">Date overlap detected</div></div><span class="chip flag">Inconsistency</span></div>
+          <div style="margin-top:18px;padding:16px;border:1px solid var(--line-2);border-radius:14px;background:rgba(0,215,184,.06)">
+            <div style="display:flex;align-items:center;gap:10px"><span style="font-family:var(--head);font-weight:800;font-size:1.6rem" class="grad-text">78</span><div><div style="font-family:var(--head);font-weight:700;font-size:.92rem">Readiness assessment</div><div style="font-size:.78rem;color:var(--mut)">Explainable · 2 items to strengthen</div></div></div>
+          </div>
+        </div>
+      </div>
+      <p class="disclaimer" style="margin-top:26px;text-align:left;padding-left:0">Journiq AI provides explainable readiness insights — not guaranteed visa decisions or approval predictions.</p>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="divider"></div></div>
+
+  <!-- SOLUTIONS / AUDIENCES -->
+  <section id="solutions" class="aud">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Who we empower</span>
+        <h2>One intelligence platform. <span class="grad-text">Multiple possibilities.</span></h2>
+      </div>
+      <div class="grid cols-3">
+        <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V9l9-6 9 6v12M9 21v-6h6v6"/></svg></div><h3>Travel agencies</h3><p>Transform traditional visa-processing operations into intelligent, structured workflows — applicants, documents, assessments and progress in one platform.</p></div>
+        <div class="card rv d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4v5c0 5-4 8-8 9-4-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Immigration consultancies</h3><p>Bring deeper evidence analysis and application stress testing into professional visa preparation workflows.</p></div>
+        <div class="card rv d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><h3>Applicants</h3><p>Understand applicable requirements, organise supporting documents and identify potential weaknesses before submission.</p></div>
+        <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg></div><h3>Universities & education consultants</h3><p>Support student mobility with structured document intelligence and destination-specific requirement mapping.</p></div>
+        <div class="card rv d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></div><h3>Corporate mobility providers</h3><p>Manage complex employee mobility journeys with centralised case intelligence and enterprise workflows.</p></div>
+        <div class="card rv d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3H5a2 2 0 00-2 2v3M16 3h3a2 2 0 012 2v3M8 21H5a2 2 0 01-2-2v-3M16 21h3a2 2 0 002-2v-3"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Technology & enterprise platforms</h3><p>Integrate Whizza's immigration intelligence capabilities through APIs and connected workflows.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLOBAL EXPANSION -->
+  <section id="coverage">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Global expansion vision</span>
+        <h2>Designed for a world <span class="grad-text">without borders in mobility.</span></h2>
+        <p class="lead">Immigration rules are jurisdiction-specific. Intelligence should not be. Whizza is built around a reusable global knowledge architecture spanning countries, visa categories and applicant circumstances.</p>
+      </div>
+      <div class="phases">
+        <div class="phase rv"><div class="bar"></div><div class="pnum">Phase 1 · Foundation</div><h3>UK · Schengen · Canada · Australia</h3><p>Establish the core immigration knowledge, evidence intelligence and application-readiness capabilities.</p></div>
+        <div class="phase rv d1"><div class="bar"></div><div class="pnum">Phase 2 · Global expansion</div><h3>United States · New Zealand & more</h3><p>Expand jurisdiction-specific intelligence and agency distribution networks across high-demand markets.</p></div>
+        <div class="phase rv d2"><div class="bar"></div><div class="pnum">Phase 3 · Emerging markets</div><h3>South Asia · SE Asia · Gulf · Africa</h3><p>Build local partnerships, multilingual experiences and regional agency ecosystems.</p></div>
+        <div class="phase rv d3"><div class="bar"></div><div class="pnum">Phase 4 · Global infrastructure</div><h3>A common intelligence layer</h3><p>Connect agencies, consultancies, relocation companies, technology platforms and authorised institutional partners.</p></div>
+      </div>
+      <p class="expand-tag rv">Our ambition is not simply to support more countries — it is to create a consistent intelligence foundation that understands the differences between them.</p>
+    </div>
+  </section>
+
+  <!-- WHY DIFFERENT -->
+  <section id="developers">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Why Whizza is different</span>
+        <h2>Beyond traditional <span class="grad-text">visa management software.</span></h2>
+      </div>
+      <div class="cmp rv">
+        <div class="cmp-head"><div>Traditional visa software</div><div>Whizza</div></div>
+        <div class="cmp-row"><div>Document collection</div><div>Document intelligence</div></div>
+        <div class="cmp-row"><div>Static checklists</div><div>Contextual requirement intelligence</div></div>
+        <div class="cmp-row"><div>Manual review</div><div>AI-assisted evidence assessment</div></div>
+        <div class="cmp-row"><div>Isolated documents</div><div>Connected evidence graphs</div></div>
+        <div class="cmp-row"><div>Basic validation</div><div>Cross-document consistency analysis</div></div>
+        <div class="cmp-row"><div>Generic assistance</div><div>Jurisdiction-aware AI reasoning</div></div>
+        <div class="cmp-row"><div>Disconnected workflows</div><div>Integrated intelligence ecosystem</div></div>
+        <div class="cmp-row"><div>Individual integrations</div><div>Global intelligence API vision</div></div>
+      </div>
+      <p class="lead rv" style="margin-top:28px">The objective is not to replace immigration professionals or government decision-makers — it is to equip the people preparing and managing applications with better intelligence.</p>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="divider"></div></div>
+
+  <!-- TRUST -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Trust, security & responsible AI</span>
+        <h2>Intelligence built <span class="grad-text">on trust.</span></h2>
+        <p class="lead">Visa applications contain some of the most sensitive personal information an individual can share. Intelligent immigration technology must be built with privacy, security, transparency and accountability at its foundation.</p>
+      </div>
+      <div class="principles rv">
+        <span class="p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7z"/></svg>Privacy-first document processing</span>
+        <span class="p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Secure storage & transmission</span>
+        <span class="p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3"/><path d="M5 20c0-3 3-5 7-5s7 2 7 5"/></svg>Role-based access & tenant isolation</span>
+        <span class="p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5a2 2 0 012-2h12a2 2 0 012 2v2M4 7h16v12a2 2 0 01-2 2H6a2 2 0 01-2-2zM9 12h6"/></svg>Controlled data retention & deletion</span>
+        <span class="p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>Traceable evidence & reasoning</span>
+        <span class="p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>Versioned immigration knowledge</span>
+        <span class="p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3"/><path d="M5 20c0-3 3-5 7-5s7 2 7 5"/></svg>Human review & professional escalation</span>
+        <span class="p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>Responsible AI with defined limitations</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNER -->
+  <section id="partner">
+    <div class="wrap">
+      <div class="band rv">
+        <span class="eyebrow" style="color:#eaf0ff">Partnership & integration</span>
+        <h2 style="margin-top:14px">Build the future of global mobility with us.</h2>
+        <p class="lead" style="color:#eaf0ff;opacity:.9;margin-top:16px">The future of immigration technology will be shaped by connected ecosystems, shared intelligence and interoperable platforms. Whizza welcomes collaboration with organisations building the next generation of global mobility services.</p>
+        <div class="audience-mini">
+          <div class="m"><div class="t">Agencies & consultancies</div><p>Bring intelligent assessment and case management into your operations.</p></div>
+          <div class="m"><div class="t">Technology & integration</div><p>Connect your platforms to Whizza's immigration intelligence capabilities.</p></div>
+          <div class="m"><div class="t">Enterprise & corporate mobility</div><p>Explore intelligent workflows for international workforce mobility.</p></div>
+          <div class="m"><div class="t">Institutional & government</div><p>Explore authorised technology integration and knowledge exchange.</p></div>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-p" href="waitlist.html">Become a Partner</a>
+          <a class="btn btn-g" href="survey.html" style="background:rgba(5,8,18,.35);border-color:rgba(255,255,255,.3);color:#fff">Explore Enterprise Integrations</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section id="cta">
+    <div class="wrap" style="text-align:center;max-width:860px">
+      <span class="eyebrow rv" style="justify-content:center">The future of global mobility starts with intelligence</span>
+      <h2 class="rv" style="font-size:clamp(2.2rem,5vw,3.8rem);margin-top:18px;font-weight:900">Let's build a <span class="grad-text">more connected world.</span></h2>
+      <p class="lead rv d1" style="margin:20px auto 0">Whether you're preparing a visa application, managing hundreds of cases or building the next generation of mobility technology, Whizza is building the intelligence infrastructure to help move the world forward.</p>
+      <p class="promise rv d1" style="margin-top:22px;font-size:1.15rem">Whizza. <span>Making Global Mobility More Intelligent.</span></p>
+      <div class="hero-cta rv d2" style="justify-content:center;margin-top:30px">
+        <a class="btn btn-p" href="waitlist.html">Get Started</a>
+        <a class="btn btn-g" href="index.html">Explore the Live Product</a>
+        <a class="btn btn-g" href="survey.html">Contact Our Team</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="#top" style="font-size:1.3rem">
+            <svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="url(#w)"/><path d="M15 19 L23.5 45 L32 28 L40.5 45 L49 19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Whizza
+          </a>
+          <p>Global Visa Intelligence Infrastructure. The intelligence layer behind the world's visa and immigration journeys.</p>
+        </div>
+        <div><h4>Platform</h4><a href="#platform">Intelligence ecosystem</a><a href="#journiq">Journiq AI</a><a href="#developers">Why Whizza</a><a href="#coverage">Global coverage</a></div>
+        <div><h4>Solutions</h4><a href="#solutions">Travel agencies</a><a href="#solutions">Immigration consultancies</a><a href="#solutions">Applicants</a><a href="#solutions">Enterprise & mobility</a></div>
+        <div><h4>Company</h4><a href="#about">About us</a><a href="#partner">Partnerships</a><a href="#developers">Developers & API</a><a href="survey.html">Contact</a><a href="index.html">Live product</a></div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span id="yr">2026</span> Whizza. All rights reserved. · <a href="privacy.html" style="color:inherit">Privacy</a> · <a href="terms.html" style="color:inherit">Terms</a></span>
+        <span>Understand requirements · Validate evidence · Strengthen applications</span>
+      </div>
+      <p class="disclaimer">Whizza is designed to assist application preparation and assessment. It does not represent government authorities, guarantee visa outcomes or replace authorised legal and immigration advice. Journiq AI provides explainable readiness insights, not guaranteed decisions or approval predictions.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Year
+    (function () {
+      var y = document.getElementById('yr');
+      if (y) y.textContent = String(new Date().getFullYear());
+    })();
+
+    // Sticky nav state + mobile menu
+    (function () {
+      var nav = document.getElementById('nav');
+      var burger = document.getElementById('burger');
+      var mobile = document.getElementById('mobile');
+      var onScroll = function () {
+        if (!nav) return;
+        if (window.scrollY > 12) nav.classList.add('stuck');
+        else nav.classList.remove('stuck');
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      if (burger && mobile) {
+        burger.addEventListener('click', function () {
+          var open = mobile.classList.toggle('open');
+          burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        mobile.addEventListener('click', function (e) {
+          if (e.target && e.target.tagName === 'A') {
+            mobile.classList.remove('open');
+            burger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+
+    // Scroll reveal
+    (function () {
+      var items = document.querySelectorAll('.rv');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      items.forEach(function (el) { io.observe(el); });
+    })();
+
+    // Hero network canvas
+    (function () {
+      var canvas = document.getElementById('net');
+      if (!canvas || !canvas.getContext) return;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var ctx = canvas.getContext('2d');
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var w = 0, h = 0, pts = [], raf = null;
+      function size() {
+        var r = canvas.getBoundingClientRect();
+        w = r.width; h = r.height;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var count = Math.max(26, Math.min(70, Math.floor(w / 26)));
+        pts = [];
+        for (var i = 0; i < count; i++) {
+          pts.push({
+            x: Math.random() * w, y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.28, vy: (Math.random() - 0.5) * 0.28
+          });
+        }
+      }
+      function frame() {
+        ctx.clearRect(0, 0, w, h);
+        for (var i = 0; i < pts.length; i++) {
+          var p = pts[i];
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+          for (var j = i + 1; j < pts.length; j++) {
+            var q = pts[j];
+            var dx = p.x - q.x, dy = p.y - q.y;
+            var dist = dx * dx + dy * dy;
+            if (dist < 15000) {
+              var a = (1 - dist / 15000) * 0.5;
+              ctx.strokeStyle = 'rgba(54,201,245,' + a.toFixed(3) + ')';
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.stroke();
+            }
+          }
+          ctx.fillStyle = 'rgba(0,215,184,0.8)';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        raf = window.requestAnimationFrame(frame);
+      }
+      size();
+      window.addEventListener('resize', function () {
+        if (raf) window.cancelAnimationFrame(raf);
+        size();
+        if (!reduce) frame();
+        else drawStatic();
+      });
+      function drawStatic() {
+        ctx.clearRect(0, 0, w, h);
+        for (var i = 0; i < pts.length; i++) {
+          var p = pts[i];
+          ctx.fillStyle = 'rgba(0,215,184,0.7)';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      if (reduce) drawStatic(); else frame();
+    })();
+  </script>
+</body>
+</html>

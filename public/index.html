@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whizza — AI Travel Companion</title>
+<meta name="description" content="Whizza — AI travel companion for visa readiness. A deterministic rule engine reads your case the way an officer will: UK, Schengen, Japan, UAE. Free stress test.">
+<link rel="canonical" href="https://whizzaiq.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Whizza">
+<meta property="og:title" content="Whizza, Visa readiness, before you apply">
+<meta property="og:description" content="Know where your visa case stands before you apply. Free visa-readiness stress test.">
+<meta property="og:url" content="https://whizzaiq.com/">
+<meta property="og:image" content="https://whizzaiq.com/assets/og-whizza.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Whizza: know your visa case before you apply.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111631">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site-readiness.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/home.css?v=20261130a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://whizzaiq.com/#organization",
+      "name": "Whizza",
+      "url": "https://whizzaiq.com/",
+      "logo": "https://whizzaiq.com/assets/icon-192.png",
+      "description": "Whizza is an independent technology company that checks visa-application readiness before you apply, using a deterministic rule engine that reads your case the way an immigration officer will.",
+      "slogan": "Visa readiness, before you apply.",
+      "email": "info@whizzaiq.com",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "info@whizzaiq.com",
+        "contactType": "customer support"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://whizzaiq.com/#website",
+      "url": "https://whizzaiq.com/",
+      "name": "Whizza",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://whizzaiq.com/#organization" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Whizza",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "url": "https://whizzaiq.com/",
+      "publisher": { "@id": "https://whizzaiq.com/#organization" },
+      "description": "AI visa-readiness companion. Whizza reads your documents against the official rules for your route (UK, Schengen, Japan, UAE and more) and shows the exact source behind every finding. Free readiness stress test.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Free visa-readiness stress test."
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://whizzaiq.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can Whizza actually get me the visa?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No, and nobody can. Only the government decides, and anyone promising otherwise is selling you hope. What Whizza does is make sure your application is genuinely ready, with every question answered and every document consistent, before you spend money on fees, flights and plans." }
+        },
+        {
+          "@type": "Question",
+          "name": "How is Whizza different from just asking ChatGPT?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A general AI gives general answers from the internet. Whizza reads your documents together, checks them against the official rules for your route, and shows the exact page behind every finding. It is the difference between advice about people like you and analysis of you." }
+        },
+        {
+          "@type": "Question",
+          "name": "What are my chances of approval as a percentage?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Whizza never gives a percentage, on purpose. A score like 72 percent cannot be explained or defended, and it quietly judges your passport instead of your case. Instead Whizza shows which parts of your file are Supported, which need Attention, and which are Unresolved, and exactly how to fix each one." }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to my passport and bank statements?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Your documents are encrypted in transit and at rest, used only to analyse your case, never used to train AI models, and deleted fully when you ask." }
+        },
+        {
+          "@type": "Question",
+          "name": "I was refused a visa before. Is it over for me?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No, but ignoring it would be. A past refusal cannot be deleted, but it can be answered. Whizza maps the refusal reason to what has changed in your life since, and helps you say it clearly, with evidence, so history reads as growth rather than a red flag." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Whizza book my appointment or pay my visa fee?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Applications, appointments and fees happen on the official government portals, by you, which is the safest way and the only one Whizza recommends. Whizza prepares you, hands you off at the right moment, and picks you back up after the decision." }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does a paid review cost?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The rule-based stress test is always free. A full AI review (Pro) is $25 per application; Advanced, which adds a human expert review, is $60. Family plans cover up to four applicants on one shared case at a lower per-person rate. No subscription — you pay once, per application. Government visa fees are separate and paid directly to the authority." }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Whizza fit into a travel agency's workflow?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Your team gets a case queue where every client file is reviewed like a senior caseworker did the first pass, with readiness at a glance and white-label reports your clients can read. You keep the relationship and the revenue; Whizza is the engine behind your brand." }
+        },
+        {
+          "@type": "Question",
+          "name": "Where does our data live, and who can see it?",
+          "acceptedAnswer": { "@type": "Answer", "text": "In-region data residency, strict tenant isolation, purpose-bound access that is logged every time, and customer data that is never used to train models. Deletion is real deletion, covering files, extractions and derived data." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Whizza connected to any government?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Whizza is an independent technology company. It links to official sources but never imitates them, and every visa decision is made solely by the relevant immigration authority." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <linearGradient id="gic" x1="0" y1="1" x2="1" y2="0">
+    <stop offset="0" stop-color="#4CC9F0"/><stop offset="1" stop-color="#00C2A8"/></linearGradient>
+  <linearGradient id="gic2" x1="0" y1="1" x2="1" y2="0">
+    <stop offset="0" stop-color="#FF5C8A"/><stop offset="1" stop-color="#FFB547"/></linearGradient>
+</defs>
+<symbol id="i-plane" viewBox="-16 -12 32 24"><path d="M14 0 L3 2.6 L-4.5 9.5 L-2.8 2.2 L-10.5 1.2 L-13.5 3.4 L-15.5 2.6 L-12.4 0 L-15.5 -2.6 L-13.5 -3.4 L-10.5 -1.2 L-2.8 -2.2 L-4.5 -9.5 L3 -2.6 Z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2 C13 8 16 11 22 12 C16 13 13 16 12 22 C11 16 8 13 2 12 C8 11 11 8 12 2 Z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 7 L12 12 L15.5 14" fill="none"/><path d="M4.5 5.5 L4.5 9 L8 9" fill="none"/><path d="M4.6 9 A9 9 0 1 1 3 12" fill="none"/></symbol>
+<symbol id="i-burst" viewBox="0 0 24 24"><path d="M12 3 V7 M12 17 V21 M3 12 H7 M17 12 H21 M5.6 5.6 L8.4 8.4 M15.6 15.6 L18.4 18.4 M18.4 5.6 L15.6 8.4 M8.4 15.6 L5.6 18.4" fill="none"/><circle cx="12" cy="12" r="2.6" fill="none"/></symbol>
+<symbol id="i-gov" viewBox="0 0 24 24"><path d="M3 9 L12 3.5 L21 9 M5 9.5 V18 M9.7 9.5 V18 M14.3 9.5 V18 M19 9.5 V18 M3.5 18.5 H20.5 M3 21 H21" fill="none"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4 V19 M8.5 19 H15.5 M5 7 H19 M5 7 L2.6 12.4 A3.2 3.2 0 0 0 7.4 12.4 Z M19 7 L16.6 12.4 A3.2 3.2 0 0 0 21.4 12.4 Z" fill="none"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M9.5 14.5 L14.5 9.5 M8 12 L5.5 14.5 A3.5 3.5 0 0 0 10.5 19.5 L13 17 M16 12 L18.5 9.5 A3.5 3.5 0 0 0 13.5 4.5 L11 7" fill="none"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4" fill="none"/><path d="M8 10.5 V8 A4 4 0 0 1 16 8 V10.5 M12 14.4 V16.6" fill="none"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.5 3 H14 L18.5 7.5 V21 H6.5 Z M14 3 V7.5 H18.5 M9.5 12 H15.5 M9.5 15.5 H15.5" fill="none"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.2 C10 4.4 7 4 4 4.6 V19 C7 18.4 10 18.8 12 20.4 C14 18.8 17 18.4 20 19 V4.6 C17 4 14 4.4 12 6.2 Z M12 6.2 V20.4" fill="none"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21 V5.5 L13 3 V21 M13 8 L20 10 V21 M3 21 H21 M7 8 H9.5 M7 12 H9.5 M7 16 H9.5 M15.8 13 H17.4 M15.8 17 H17.4" fill="none"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5 L12 4.5 L20 11.5 M6.5 10 V19.5 H17.5 V10 M10.2 19.5 V14.3 H13.8 V19.5" fill="none"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" fill="none"/><ellipse cx="12" cy="12" rx="3.8" ry="8.4" fill="none"/><path d="M4 9.4 H20 M4 14.6 H20" fill="none"/></symbol>
+<symbol id="i-case" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="12" rx="2.6" fill="none"/><path d="M9 8 V6 A2 2 0 0 1 11 4.5 H13 A2 2 0 0 1 15 6 V8 M3.5 13 H20.5" fill="none"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.8" fill="none"/><path d="M4.6 20 C5.8 15.9 8.6 14.4 12 14.4 C15.4 14.4 18.2 15.9 19.4 20" fill="none"/></symbol>
+</svg>
+<div class="aurora"></div>
+<!-- travel skyscape: scenic animated ambient (SVG line-art only, no glyph icons) -->
+<div class="skyscape" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+  <g class="cloudA" stroke="none" fill="rgba(43,179,236,.11)">
+    <ellipse cx="220" cy="130" rx="120" ry="26"/><ellipse cx="300" cy="112" rx="70" ry="20"/><ellipse cx="150" cy="115" rx="55" ry="16"/>
+    <ellipse cx="1080" cy="620" rx="140" ry="28"/><ellipse cx="1170" cy="600" rx="75" ry="20"/>
+  </g>
+  <g class="cloudB" stroke="none" fill="rgba(99,91,255,.08)">
+    <ellipse cx="900" cy="210" rx="130" ry="24"/><ellipse cx="980" cy="192" rx="66" ry="17"/>
+    <ellipse cx="380" cy="700" rx="120" ry="24"/><ellipse cx="450" cy="682" rx="60" ry="16"/>
+  </g>
+  <!-- three journeys in the sky -->
+  <path id="flightArc" d="M -80 640 C 320 380 780 300 1520 180" fill="none"
+    stroke="rgba(91,83,245,.20)" stroke-width="1.6" stroke-dasharray="2 9" stroke-linecap="round"/>
+  <path id="flightArc2" d="M 1520 560 C 1050 700 480 720 -80 520" fill="none"
+    stroke="rgba(0,163,141,.16)" stroke-width="1.4" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <path id="flightArc3" d="M -60 220 C 420 120 980 110 1500 260" fill="none"
+    stroke="rgba(240,78,124,.14)" stroke-width="1.3" stroke-dasharray="2 11" stroke-linecap="round"/>
+  <g fill="rgba(91,83,245,.40)">
+    <path d="M14 0 L3 2.6 L-4.5 9.5 L-2.8 2.2 L-10.5 1.2 L-13.5 3.4 L-15.5 2.6 L-12.4 0 L-15.5 -2.6 L-13.5 -3.4 L-10.5 -1.2 L-2.8 -2.2 L-4.5 -9.5 L3 -2.6 Z">
+      <animateMotion dur="58s" repeatCount="indefinite" rotate="auto"><mpath href="#flightArc"/></animateMotion>
+    </path>
+  </g>
+  <g fill="rgba(0,163,141,.34)" transform="scale(.8)">
+    <path d="M14 0 L3 2.6 L-4.5 9.5 L-2.8 2.2 L-10.5 1.2 L-13.5 3.4 L-15.5 2.6 L-12.4 0 L-15.5 -2.6 L-13.5 -3.4 L-10.5 -1.2 L-2.8 -2.2 L-4.5 -9.5 L3 -2.6 Z">
+      <animateMotion dur="74s" begin="-30s" repeatCount="indefinite" rotate="auto"><mpath href="#flightArc2"/></animateMotion>
+    </path>
+  </g>
+  <g fill="rgba(240,78,124,.30)" transform="scale(.62)">
+    <path d="M14 0 L3 2.6 L-4.5 9.5 L-2.8 2.2 L-10.5 1.2 L-13.5 3.4 L-15.5 2.6 L-12.4 0 L-15.5 -2.6 L-13.5 -3.4 L-10.5 -1.2 L-2.8 -2.2 L-4.5 -9.5 L3 -2.6 Z">
+      <animateMotion dur="47s" begin="-12s" repeatCount="indefinite" rotate="auto"><mpath href="#flightArc3"/></animateMotion>
+    </path>
+  </g>
+  <!-- passport stamps that thunk in and fade -->
+  <g class="stamp s1" transform="translate(170,300) rotate(-11)" fill="none" stroke="rgba(0,163,141,.55)" stroke-width="1.7">
+    <circle cx="0" cy="0" r="34" stroke-dasharray="5 4"/><circle cx="0" cy="0" r="26"/>
+    <path d="M0 -8 L1.8 -1.8 L8 0 L1.8 1.8 L0 8 L-1.8 1.8 L-8 0 L-1.8 -1.8 Z" fill="rgba(0,163,141,.5)" stroke="none"/>
+  </g>
+  <g class="stamp s2" transform="translate(1268,268) rotate(8)" fill="none" stroke="rgba(91,83,245,.5)" stroke-width="1.7">
+    <rect x="-46" y="-22" width="92" height="44" rx="7" stroke-dasharray="6 4"/>
+    <path d="M0 -8 L1.8 -1.8 L8 0 L1.8 1.8 L0 8 L-1.8 1.8 L-8 0 L-1.8 -1.8 Z" fill="rgba(91,83,245,.45)" stroke="none"/>
+  </g>
+  <g class="stamp s3" transform="translate(1180,690) rotate(-7)" fill="none" stroke="rgba(240,78,124,.5)" stroke-width="1.7">
+    <circle cx="0" cy="0" r="34" stroke-dasharray="5 4"/><circle cx="0" cy="0" r="26"/>
+    <path d="M0 -8 L1.8 -1.8 L8 0 L1.8 1.8 L0 8 L-1.8 1.8 L-8 0 L-1.8 -1.8 Z" fill="rgba(240,78,124,.45)" stroke="none"/>
+  </g>
+  <!-- two balloons -->
+  <g transform="translate(1310,520)"><g class="balloonG" fill="none" stroke="rgba(240,78,124,.30)" stroke-width="1.6">
+    <circle cx="0" cy="0" r="26"/><path d="M-26 0 C-26 -34 26 -34 26 0"/><path d="M-9 24 L-6 36 M9 24 L6 36 M0 26 L0 36"/>
+    <rect x="-8" y="36" width="16" height="12" rx="3"/><path d="M-9 -25 C-9 8 -9 12 -6 24 M9 -25 C9 8 9 12 6 24"/>
+  </g></g>
+  <g transform="translate(105,430) scale(.62)"><g class="balloonH" fill="none" stroke="rgba(232,146,12,.32)" stroke-width="1.8">
+    <circle cx="0" cy="0" r="26"/><path d="M-26 0 C-26 -34 26 -34 26 0"/><path d="M-9 24 L-6 36 M9 24 L6 36 M0 26 L0 36"/>
+    <rect x="-8" y="36" width="16" height="12" rx="3"/><path d="M-9 -25 C-9 8 -9 12 -6 24 M9 -25 C9 8 9 12 6 24"/>
+  </g></g>
+  <!-- landmark skyline along the bottom: pyramid · torii · Eiffel · Big Ben · skyline · Burj-style spire -->
+  <g fill="none" stroke="rgba(61,70,110,.15)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M60 880 L110 812 L160 880 M85 880 L110 845 L135 880"/>
+    <path d="M255 880 V824 M305 880 V824 M240 824 H320 M236 812 C260 804 300 804 324 812 M255 838 H305"/>
+    <path d="M470 880 L498 768 L526 880 M478 848 H518 M485 820 H511 M498 768 V750 M462 880 C480 866 516 866 534 880"/>
+    <path d="M660 880 V790 H700 V880 M660 810 H700 M672 790 L680 762 L688 790 M680 762 V748 M668 826 A12 12 0 0 1 692 826"/>
+    <path d="M830 880 V830 H862 V880 M862 848 H894 V880 M894 880 V810 H926 V880 M910 810 V796"/>
+    <path d="M1060 880 L1076 700 L1092 880 M1066 820 H1086 M1070 770 H1082 M1076 700 V676"/>
+    <path d="M1250 880 V844 H1282 V880 M1282 856 H1310 V880 M1230 880 H1330"/>
+  </g>
+</svg></div>
+
+<!-- NAV -->
+<header class="nav" id="topnav">
+  <div class="nav-in">
+    <a class="brand" href="/"><span class="bw"><span class="bWmark">W<span class="bWorbit" aria-hidden="true"><span class="bWspin"><svg class="bWjet2" viewBox="0 0 24 24"><path d="M12 1 L17 13 L12 10 L7 13 Z" fill="#5B53F5"/></svg></span></span></span>hi<span class="bz">zz</span>a</span><sup class="brand-iq">IQ</sup></a>
+    <nav class="nav-links">
+      <a href="/">Home</a>
+      <a href="#explore">Explore</a>
+      <div class="topnav-group" id="tgLearn">
+        <button class="topnav-parent">Learn <span class="tn-chev">&#8964;</span></button>
+        <div class="topnav-flyout">
+          <a href="#why" style="animation-delay:0ms">Why Whizza</a>
+          <a href="#market" style="animation-delay:35ms">Market &amp; positioning</a>
+          <a href="#how" style="animation-delay:70ms">How it works</a>
+        </div>
+      </div>
+      <div class="topnav-group" id="tgProduct">
+        <button class="topnav-parent">Product <span class="tn-chev">&#8964;</span></button>
+        <div class="topnav-flyout">
+          <a href="#stress" style="animation-delay:0ms">Live stress-test</a>
+          <a href="#journiq" style="animation-delay:35ms">Journiq AI</a>
+        </div>
+      </div>
+      <div class="topnav-group" id="tgSolutions">
+        <button class="topnav-parent">Solutions <span class="tn-chev">&#8964;</span></button>
+        <div class="topnav-flyout">
+          <a href="#travellers" style="animation-delay:0ms">Travellers</a>
+          <a href="#agencies" style="animation-delay:35ms">Agencies</a>
+          <a href="#corporate" style="animation-delay:70ms">Business</a>
+          <a class="soon-badge nav-off" role="link" aria-disabled="true" tabindex="0" style="animation-delay:105ms">Government &amp; API</a>
+        </div>
+      </div>
+      <a href="#pricing">Pricing</a>
+      <div class="topnav-group" id="tgCompany">
+        <button class="topnav-parent">Company <span class="tn-chev">&#8964;</span></button>
+        <div class="topnav-flyout">
+          <a href="#contact" style="animation-delay:0ms">Contact</a>
+          <a href="#faq" style="animation-delay:35ms">FAQ</a>
+          <a href="#trust" style="animation-delay:70ms">Trust &amp; security</a>
+          <a href="#governance" style="animation-delay:105ms">Governance</a>
+          <a href="#about" style="animation-delay:140ms">About us</a>
+          <a href="v2.html" style="animation-delay:175ms">Our vision →</a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-utils">
+      <a class="btn btn-hero" href="#stress">Free readiness check →</a>
+      <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="width:22px;height:22px;display:block"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Mobile menu">
+  <a href="/">Home</a><a href="#explore">Explore</a>
+  <a href="#why">Why Whizza</a><a href="#market">Market</a>
+  <a href="#how">How it works</a><a href="#stress">Stress-test</a>
+  <a href="#journiq">Journiq AI</a><a href="#travellers">Travellers</a>
+  <a href="#agencies">Agencies</a><a href="#corporate">Business</a>
+  <a href="#pricing">Pricing</a><a href="#contact">Contact</a>
+  <a href="#faq">FAQ</a><a href="#trust">Trust</a>
+  <a href="#governance">Governance</a><a href="#about">About us</a>
+  <a href="v2.html">Our vision →</a>
+  <a class="mnav-cta" href="#stress">Free readiness check →</a>
+</nav>
+
+<!-- 01 HERO -->
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-globe" id="heroGlobe" aria-hidden="true"><canvas id="globeCanvas"></canvas><div class="gcard" id="gcard"></div></div>
+<div class="zoomveil" id="zoomveil"></div>
+  <div class="hero-content wrap">
+    <div class="hero-fn">Visa readiness intelligence — know before you apply</div>
+    <h1 class="h-xl">THE WORLD IS OPEN<br><span class="grad">LET’S MAKE SURE YOU’RE READY</span></h1>
+    <span class="pill" style="margin-top:20px"><span class="conf g"></span> Official sources · human decisions stay human</span>
+    <p class="lead" style="margin-left:auto;margin-right:auto">Know exactly where your visa case stands — before you apply.</p>
+    <div class="hero-cta">
+      <a class="btn btn-hero" href="#stress">Check my visa readiness — free</a>
+      <a class="btn btn-ghost" href="#explore">Explore a destination</a>
+    </div>
+    <!-- 02 AI COMMAND BAR -->
+    <div class="cmdbar glass">
+      <svg class="ic ic-fill" style="width:19px;height:19px"><use href="#i-spark"/></svg>
+      <input id="cmdIn" placeholder="Where do you want to go?" aria-label="Ask Journiq">
+      <button class="btn btn-hero" type="button" style="padding:.7em 1.3em" data-action="ask-cmd">Ask</button>
+    </div>
+    <div class="cmd-answer glass" id="cmdOut"></div>
+    <div class="hero-trust">Free readiness check · no account, no card · nothing you type leaves your browser</div>
+    <div class="proof-strip"><span>Straight from the official rulebook</span><span>No guessing. Not once.</span><span>Receipts on every answer</span></div>
+  </div>
+</section>
+
+<!-- 03 EXPLORE -->
+<section class="sec" id="explore">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Explore the world</span>
+      <h2 class="h-lg" style="margin-top:14px">WHERE WILL YOU GO NEXT?</h2>
+      <p class="lead">Tell us where you’re going. We’ll show you the official path, and what it takes to be ready for it.</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start;margin-bottom:22px" id="destFilters">
+    </div>
+    <div class="grid dest-grid" id="destGrid"></div>
+  </div>
+</section>
+
+
+<!-- INSPIRATION -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-bottom:34px">
+      <span class="eyebrow">Inspiration</span>
+      <h2 class="h-lg" style="margin-top:14px">PLACES THAT PULL YOU.</h2>
+      <p class="lead">The paperwork is our job. The daydreaming is yours.</p>
+    </div>
+  </div>
+  <div class="mq reveal"><div class="mq-track" id="mqTrack"></div></div>
+</section>
+
+<!-- 04/05 PROBLEM → SOLUTION -->
+<section class="sec" style="padding-top:40px">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start" id="probsol">
+    <div class="glass reveal" style="padding:34px">
+      <span class="eyebrow" style="background:var(--sunset);-webkit-background-clip:text">The problem</span>
+      <h3 class="h-lg" style="margin:14px 0">Visa information is fragmented.</h3>
+      <p class="lead" style="font-size:.98rem">Government portals, embassy pages, agent blogs, forum folklore, all
+        disagreeing with each other. Refusals are a global tax on hope: in 2025 the Schengen area alone refused
+        <b class="grad2">~1.75 million</b> short-stay applications (14.6%), and rejected Schengen fees cost applicants
+        around <b class="grad2">€145M</b>, with the UK collecting a further <b class="grad2">£50.7M</b> on refused
+        visas, and the US, Canada and Australia adding hundreds of millions more. Fees are only the visible cost, before
+        flights, hotels, insurance, consultants and lost time. Most refusals begin the same way: an application whose
+        evidence was never checked as one story.</p>
+    </div>
+    <div class="glass reveal" style="padding:34px">
+      <span class="eyebrow">The solution</span>
+      <h3 class="h-lg" style="margin:14px 0">One intelligent travel companion.</h3>
+      <p class="lead" style="font-size:.98rem">Whizza doesn’t replace the official process, it makes you brilliant
+        at it. Know before you go. Know before you submit. Know what to do next. One companion from
+        <b>dream to departure</b>, with every important answer traced to its official source.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">
+        <span class="pill">Know before you go</span><span class="pill">Know before you submit</span><span class="pill">Know what to do next</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05b DIFFERENTIATION -->
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The difference</span>
+      <h2 class="h-lg" style="margin-top:14px">EVERYONE CHECKS DOCUMENTS.<br><span class="grad">WE UNDERSTAND YOUR CASE.</span></h2>
+      <p class="lead">Most tools read your files one at a time and hand you a checklist, or they speed up the paperwork.
+        Whizza connects everything into one picture and looks at how the pieces fit, the way an experienced reviewer
+        would. That&rsquo;s how we catch what actually causes refusals: a deposit with no source, dates that don&rsquo;t
+        line up, a past refusal you haven&rsquo;t answered.</p>
+    </div>
+    <div class="cmp reveal">
+      <table>
+        <thead><tr><th></th><th>Checklist tools</th><th>Processing tools</th><th style="color:var(--sky)">Whizza</th></tr></thead>
+        <tbody>
+          <tr><td>Reads each document</td><td>&#10003;</td><td>&#10003;</td><td style="color:var(--sky);font-weight:800">&#10003;</td></tr>
+          <tr><td>Reasons across documents</td><td>Partial</td><td><span style="color:var(--ink2);opacity:.55;font-weight:700">&#10007;</span></td><td style="color:var(--sky);font-weight:800">&#10003; Core</td></tr>
+          <tr><td>Connected model of the whole case</td><td><span style="color:var(--ink2);opacity:.55;font-weight:700">&#10007;</span></td><td><span style="color:var(--ink2);opacity:.55;font-weight:700">&#10007;</span></td><td style="color:var(--sky);font-weight:800">&#10003; Evidence graph</td></tr>
+          <tr><td>Explains why a concern matters</td><td>Partial</td><td><span style="color:var(--ink2);opacity:.55;font-weight:700">&#10007;</span></td><td style="color:var(--sky);font-weight:800">&#10003; Every finding</td></tr>
+          <tr><td>Addresses previous refusal reasons</td><td>Basic</td><td><span style="color:var(--ink2);opacity:.55;font-weight:700">&#10007;</span></td><td style="color:var(--sky);font-weight:800">&#10003; Core</td></tr>
+          <tr><td>Traceable to the exact page</td><td>Rarely</td><td><span style="color:var(--ink2);opacity:.55;font-weight:700">&#10007;</span></td><td style="color:var(--sky);font-weight:800">&#10003; Provenance</td></tr>
+          <tr><td>Improves from expert corrections</td><td><span style="color:var(--ink2);opacity:.55;font-weight:700">&#10007;</span></td><td><span style="color:var(--ink2);opacity:.55;font-weight:700">&#10007;</span></td><td style="color:var(--sky);font-weight:800">&#10003; Learning loop</td></tr>
+          <tr><td>Honest: confidence, not a &ldquo;prediction&rdquo;</td><td>Mixed</td><td>Mixed (&ldquo;calculators&rdquo;)</td><td style="color:var(--sky);font-weight:800">&#10003; Always</td></tr>
+          <tr><td>&ldquo;Approval probability&rdquo; scores</td><td>Some</td><td>&#10003; (black box)</td><td style="color:var(--sky);font-weight:800">Never, by design</td></tr>
+          <tr><td>Reads your case like an officer would</td><td><span style="color:var(--ink2);opacity:.55;font-weight:700">&#10007;</span></td><td><span style="color:var(--ink2);opacity:.55;font-weight:700">&#10007;</span></td><td style="color:var(--sky);font-weight:800">&#10003; Officer Lens</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px" id="diffcards">
+      <div class="glass reveal" style="padding:24px">
+        <span class="eyebrow">01</span>
+        <h3 style="font-size:1.08rem;margin:10px 0 6px">We read between the documents.</h3>
+        <p style="color:var(--ink2);font-size:.9rem;line-height:1.6">A refusal is rarely one missing paper, it&rsquo;s
+          usually a contradiction between papers. Checklists look at each file alone and miss these. We connect them
+          and catch what falls in the gaps.</p>
+      </div>
+      <div class="glass reveal" style="padding:24px">
+        <span class="eyebrow">02</span>
+        <h3 style="font-size:1.08rem;margin:10px 0 6px">We explain the why, not just the what.</h3>
+        <p style="color:var(--ink2);font-size:.9rem;line-height:1.6">Other tools flag. We reason. Every finding tells
+          you what we noticed, why an officer would care, and exactly how to strengthen it, traceable to the page.</p>
+      </div>
+      <div class="glass reveal" style="padding:24px">
+        <span class="eyebrow">03</span>
+        <h3 style="font-size:1.08rem;margin:10px 0 6px">We get smarter, copycats can&rsquo;t.</h3>
+        <p style="color:var(--ink2);font-size:.9rem;line-height:1.6">Our model of how visa cases actually work is built
+          with immigration experts and improves with every expert review. A weekend clone can wrap an LLM around a
+          checklist; it can&rsquo;t reproduce that.</p>
+      </div>
+    </div>
+    <p class="lead reveal" style="text-align:center;margin:26px auto 0;font-style:italic">&ldquo;A checklist sees files.
+      We see the story your application tells.&rdquo;</p>
+  </div>
+</section>
+
+<!-- 05c MARKET GAP -->
+<section class="sec" id="market">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" style="background:var(--sunset);-webkit-background-clip:text">The market</span>
+      <h2 class="h-lg" style="margin-top:14px"><span style="display:block">EVERYONE IS RACING TO SUBMIT.</span><span class="grad" style="display:block">NOBODY IS BUILDING THE OFFICER&rsquo;S MIND.</span></h2>
+      <p class="lead">The market is crowded with speed — fulfilment apps, appointment hunters, corner-shop agents, probability calculators. Each solves a piece of logistics. None answers the one question that decides your application: <b>how does this case read to the officer who reviews it?</b></p>
+      <p class="lead" style="font-size:.92em;opacity:.8;margin-top:10px">Our doctrine: <b>we replicate the officer&rsquo;s questions, never the officer&rsquo;s verdict.</b></p>
+    </div>
+    
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px" id="marketgrid">
+      <div class="glass reveal" style="padding:22px">
+        <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M3.3 7 12 12l8.7-5"/><path d="M12 22V12"/><path d="m7.5 4.27 9 5.15"/></svg></div>
+        <h3 style="font-size:1rem;margin:10px 0 4px">Fulfilment apps</h3>
+        <p style="color:var(--ink2);font-size:.84rem;line-height:1.55">&ldquo;Visas on time to 120+ destinations.&rdquo;
+          Brilliant logistics: apply in-app, they process and deliver.</p>
+        <p style="font-size:.8rem;line-height:1.5;margin-top:10px;color:#C2325F"><b>What they miss:</b> they submit your
+          story fast, whether or not it holds together. Their &ldquo;AI probability scores&rdquo; can&rsquo;t explain
+          themselves, and a model trained on past outcomes quietly learns your passport, not your case.</p>
+      </div>
+      <div class="glass reveal" style="padding:22px">
+        <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><circle cx="17.5" cy="17.5" r="4.5"/><path d="M17.5 15.6V17.5l1.3 1.3"/></svg></div>
+        <h3 style="font-size:1rem;margin:10px 0 4px">Slot &amp; appointment services</h3>
+        <p style="color:var(--ink2);font-size:.84rem;line-height:1.55">They fight the queue for you, appointment alerts,
+          biometrics slots, urgent bookings.</p>
+        <p style="font-size:.8rem;line-height:1.5;margin-top:10px;color:#C2325F"><b>What they miss:</b> an appointment
+          for an unready case is just a faster route to a refusal. The queue was never the real problem.</p>
+      </div>
+      <div class="glass reveal" style="padding:22px">
+        <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></div>
+        <h3 style="font-size:1rem;margin:10px 0 4px">The traditional visa agent</h3>
+        <p style="color:var(--ink2);font-size:.84rem;line-height:1.55">Real human experience, they&rsquo;ve seen a
+          thousand cases and knows the unwritten rules.</p>
+        <p style="font-size:.8rem;line-height:1.5;margin-top:10px;color:#C2325F"><b>What they miss:</b> one person&rsquo;s
+          memory, zero provenance, wildly variable quality, and you never learn <i>why</i>. When they&rsquo;re wrong,
+          you pay the fee and carry the refusal on your record.</p>
+      </div>
+      <div class="glass reveal" style="padding:22px">
+        <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></div>
+        <h3 style="font-size:1rem;margin:10px 0 4px">Probability calculators</h3>
+        <p style="color:var(--ink2);font-size:.84rem;line-height:1.55">&ldquo;Your approval chance: 72%.&rdquo; A single
+          number, trained on other people&rsquo;s history.</p>
+        <p style="font-size:.8rem;line-height:1.5;margin-top:10px;color:#C2325F"><b>What they miss:</b> a 72% tells you
+          nothing you can act on, can&rsquo;t be defended when questioned, and no government could ever allow one near
+          its process.</p>
+      </div>
+    </div>
+
+    <div class="glass reveal" style="padding:34px;margin-top:18px;border:1px solid rgba(124,140,255,.35)" id="gapcard">
+      <span class="eyebrow">The gap nobody is building</span>
+      <h3 class="h-lg" style="margin:14px 0">Your case, read the way an officer reads it, <span class="grad">before an officer does.</span></h3>
+      <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start" id="gapgrid">
+        <div>
+          <p style="color:var(--ink2);font-size:.95rem;line-height:1.7">Every other tool looks at your documents one by one.
+            Whizza&rsquo;s <b>Virtual Visa Officer</b> reads them <b>together</b>, the way a real reviewer does, and
+            tells you, in plain words, <b>every question your file will raise and how to answer it before you submit.</b></p>
+          <p style="color:var(--ink2);font-size:.95rem;line-height:1.7;margin-top:12px">No guesses based on other
+            people&rsquo;s applications. No mystery scores. Just findings from <b>your own papers</b>, each one
+            showing what we noticed, why it matters, how to fix it, and the exact page and official rule behind it.
+            The result is something no checklist ever gave you: <b>clarity</b>. You walk in already knowing every question
+            your file raises, and every answer it contains.</p>
+          <p style="font-size:.8rem;color:var(--ink2);opacity:.75;margin-top:14px;font-style:italic">Not a government
+            officer. Not a decision. Never a &ldquo;% chance&rdquo;. A rehearsal of the review your case will face,
+            with proof behind every finding.</p>
+        </div>
+        <div style="font-size:.86rem;line-height:1.7;color:var(--ink2);background:rgba(124,140,255,.06);border:1px solid var(--line);border-radius:16px;padding:22px">
+          <div style="color:var(--sky);font-weight:800;letter-spacing:.08em;font-size:.68rem">WHAT A FINDING LOOKS LIKE</div>
+          <div style="margin-top:10px"><b style="color:var(--sky)">We noticed &rarr;</b> your salary letter and your bank statement tell two different stories.</div>
+          <div style="margin-top:6px"><b style="color:#8F590A">An officer will ask &rarr;</b> &ldquo;which one is true?&rdquo;</div>
+          <div style="margin-top:6px"><b style="color:var(--teal)">Fix it before they ask &rarr;</b> attach one document. About 10 minutes.</div>
+          <div style="margin-top:6px"><b style="color:var(--mut2)">The proof &rarr;</b> bank statement, page 4 &middot; official rule linked.</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+        <a class="btn btn-primary" href="#stress">See your case through the Officer Lens &rarr;</a>
+        <span class="pill">Reads everything together</span><span class="pill">Plain-words findings</span><span class="pill">Proof on every finding</span><span class="pill">No mystery scores</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 SOURCE OF TRUTH -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Source of truth</span>
+      <h2 class="h-lg" style="margin-top:14px">EVERY IMPORTANT ANSWER<br>HAS A SOURCE.</h2>
+      <p class="lead">We don’t want you to trust us blindly. We want you to know where the answer came from.
+        We never pretend to be the government, we point you straight at it.</p>
+    </div>
+    <div class="sot-grid">
+      <div class="glass reveal" style="padding:24px 26px">
+        <div style="font-weight:700;font-size:1.02rem">“What documents do I need for a UK visit?”</div>
+        <p style="color:var(--ink2);font-size:.92rem;margin-top:10px;line-height:1.6">A valid passport, evidence you can
+          fund the trip, where you’ll stay, and reasons you’ll return home. Your exact list depends on your circumstances.</p>
+        <div class="sot">
+          <div class="sot-k">SOURCE OF TRUTH</div>
+          <div class="sot-row"><span class="conf g"></span> 🇬🇧 UK Government · official immigration guidance
+            <span class="sot-verified" data-dest="United Kingdom" style="color:var(--mut);font-weight:600">· verified …</span>
+            <a class="src-link" href="https://www.gov.uk/standard-visitor" target="_blank" rel="noopener">Open official source ↗</a></div>
+        </div>
+      </div>
+      <div class="glass reveal" style="padding:24px 26px">
+        <div style="font-weight:700;font-size:1.02rem">“How much money is ‘enough’ for a Schengen trip?”</div>
+        <p style="color:var(--ink2);font-size:.92rem;margin-top:10px;line-height:1.6">There is an actual published number,
+          most applicants never see it. France, for example, sets daily reference amounts that <b>change with your accommodation</b>:
+          hotel booked, hosted by family, or neither. Whizza runs your trip against the figure that applies to you.</p>
+        <div class="sot">
+          <div class="sot-k">SOURCE OF TRUTH</div>
+          <div class="sot-row"><span class="conf g"></span> 🇫🇷 France-Visas · official means-of-subsistence amounts
+            <span class="sot-verified" data-dest="France" style="color:var(--mut);font-weight:600">· verified …</span>
+            <a class="src-link" href="https://france-visas.gouv.fr" target="_blank" rel="noopener">Open official source ↗</a></div>
+        </div>
+      </div>
+      <div class="glass reveal" style="padding:24px 26px">
+        <div style="font-weight:700;font-size:1.02rem">“Doesn’t every country need six months on my passport?”</div>
+        <p style="color:var(--ink2);font-size:.92rem;margin-top:10px;line-height:1.6">No, that’s folklore applied
+          everywhere because it’s true somewhere. Japan asks that your passport simply cover your stay; Schengen counts
+          three months <b>beyond departure</b>; others do want six. The rule belongs to the destination, not the internet.</p>
+        <div class="sot">
+          <div class="sot-k">SOURCE OF TRUTH</div>
+          <div class="sot-row"><span class="conf g"></span> 🇯🇵 Ministry of Foreign Affairs of Japan · visa guidance
+            <span class="sot-verified" data-dest="Japan" style="color:var(--mut);font-weight:600">· verified …</span>
+            <a class="src-link" href="https://www.mofa.go.jp/j_info/visit/visa/" target="_blank" rel="noopener">Open official source ↗</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="glass reveal" style="max-width:1080px;margin:18px auto 0;padding:16px 26px">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--mut);font-weight:600">
+        <span><span class="conf g"></span> Official government</span>
+        <span><span class="conf y"></span> Embassy / government-linked</span>
+        <span><span class="conf b"></span> Trusted operational</span>
+        <span><span class="conf w"></span> General guidance</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 HOW IT WORKS -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2 class="h-lg" style="margin-top:14px">FROM DREAM TO DEPARTURE.</h2>
+    </div>
+    <div class="journey reveal">
+      <span class="jstep">DREAM</span><span class="jarr">→</span>
+      <span class="jstep">RESEARCH</span><span class="jarr">→</span>
+      <span class="jstep">PREPARE</span><span class="jarr">→</span>
+      <span class="jstep hot">STRESS-TEST</span><span class="jarr">→</span>
+      <span class="jstep hot">JOURNIQ REVIEW</span><span class="jarr">→</span>
+      <span class="jstep">SUBMIT</span><span class="jarr">→</span>
+      <span class="jstep">DECIDE</span><span class="jarr">→</span>
+      <span class="jstep">TRAVEL</span>
+    </div>
+    <p class="lead reveal" style="text-align:center;margin:26px auto 0">Most tools stop at “prepare”. Ours begins where they stop, the free stress-test finds the gaps,
+      Journiq verifies your real documents before you submit, and we stay with you after the decision.</p>
+  </div>
+</section>
+
+<!-- 08 EVIDENCE GRAPH -->
+<section class="sec dark-sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The evidence graph</span>
+      <h2 class="h-lg" style="margin-top:14px">DON’T JUST CHECK YOUR DOCUMENTS.<br><span class="grad">UNDERSTAND YOUR APPLICATION.</span></h2>
+      <p class="lead">Your visa application isn’t a folder of PDFs. It’s a story. Journiq reads your evidence as one
+        connected case, and shows you whether the story is complete, consistent and ready.</p>
+    </div>
+    <div class="egraph reveal" id="egraph"><div class="einfo" id="einfo"></div></div>
+  </div>
+</section>
+
+<!-- 09 STRESS TEST -->
+<section class="sec" id="stress">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" style="background:var(--sunset);-webkit-background-clip:text">Free · live rule engine</span>
+      <h2 class="h-lg" style="margin-top:14px">STRESS-TEST<br><span class="grad">MY APPLICATION.</span></h2>
+      <p class="lead">A real, deterministic rule engine, UK, Schengen, Japan and the UAE, running entirely in your
+        browser. It checks what consulates actually check, passport validity, funding source, home ties, purpose evidence, compliance history, every calculation in the open.
+        No score. No guess. No data leaves this page.</p>
+      <p style="font-size:.76rem;color:var(--mut);margin-top:10px">Rule packs <span class="pack-date">Nov 2026</span> · Indian, Pakistani, Bangladeshi, Sri Lankan, Nigerian &amp; Egyptian passports · indicative FX pinned · your nationality selects <b>which rules apply</b>, never your risk.</p>
+    </div>
+    <div class="glass reveal" style="padding:28px" id="engPanel">
+      <div style="font-family:var(--disp);letter-spacing:.2em;font-size:.7rem;color:var(--mut)">YOUR SITUATION · QUESTIONS ADAPT TO YOUR ROUTE · NOTHING IS ASSUMED</div>
+      <p style="font-size:.78rem;color:var(--mut);margin:8px 0 0">Not sure about a number? <b>Leave it blank</b>, the engine will tell you exactly what&rsquo;s missing rather than guess for you.</p>
+      <div id="engCtxBar" style="margin:12px 0 4px;font-size:.78rem;font-weight:700;color:var(--indigo)"></div>
+      <div id="engForm" style="margin-top:10px"></div>
+      <button class="btn btn-hero" id="egRun" style="justify-content:center;width:100%;margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px;margin-right:8px"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>Run the rule engine on my answers</button>
+      <button class="btn btn-ghost" id="egReset" type="button" style="justify-content:center;width:100%;margin-top:8px">↺ Reset calculator</button>
+      <p style="font-size:.72rem;color:var(--mut);margin-top:10px">Deterministic and fully local, same answers, same result, every time. The paid deep review verifies your actual documents.</p>
+      </div>
+    </div>
+    <div id="engStage" style="display:none;margin-top:18px">
+      <div class="jq-stage glass-dark">
+        <div class="jq-head"><i></i> JOURNIQ · READING YOUR JOURNEY <span class="jq-ver">rule engine · packs <span class="pack-date">Nov 2026</span> · local</span></div>
+        <div id="engStatus" class="jq-status" role="status" aria-live="polite">&nbsp;</div>
+        <svg id="engViz" viewBox="0 0 820 300" preserveAspectRatio="xMidYMid meet"></svg>
+        <div id="engChain" class="eng-chain"></div>
+      </div>
+      <div id="engSummary" class="eng-summary" aria-live="polite"></div>
+      <details class="eng-logwrap"><summary>See every calculation (full log)</summary>
+        <div id="engConsole" class="eng-console"></div>
+      </details>
+      <div id="engReqs" style="display:grid;gap:10px;margin-top:14px"></div>
+      <div id="engVerdict" role="status" aria-live="polite" style="margin-top:14px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 POST-DECISION -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">After the decision</span>
+      <h2 class="h-lg" style="margin-top:14px">THE JOURNEY DOESN’T END<br>WITH THE DECISION.</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px" id="postgrid">
+      <div class="glass reveal" style="padding:30px">
+        <div class="icb"><svg class="ic ic-lg ic-warm"><use href="#i-burst"/></svg></div>
+        <h3 style="font-size:1.25rem;margin:10px 0">Approved → Travel Mode</h3>
+        <p style="color:var(--ink2);font-size:.94rem;line-height:1.65">Whizza becomes your travel companion:
+          visa validity, allowed stay, entry conditions, arrival guidance, document checklist and expiry reminders,
+          all in one place, all sourced.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+          <span class="pill">✓ Validity</span><span class="pill">✓ Entry conditions</span><span class="pill">✓ Reminders</span>
+        </div>
+      </div>
+      <div class="glass reveal" style="padding:30px">
+        <div class="icb"><svg class="ic ic-lg"><use href="#i-clock"/></svg></div>
+        <h3 style="font-size:1.25rem;margin:10px 0">Refused → Don’t panic. Understand.</h3>
+        <p style="color:var(--ink2);font-size:.94rem;line-height:1.65">Upload the refusal letter. Whizza extracts the
+          stated reason, maps it to the evidence that was considered, identifies the concern, and shows the official
+          guidance for what’s possible next, without pushing you to reapply unless the official process supports it.</p>
+        <div class="journey" style="justify-content:flex-start;margin-top:14px">
+          <span class="jstep" style="font-size:.7rem;padding:.5em .8em">UNDERSTAND</span><span class="jarr">→</span>
+          <span class="jstep" style="font-size:.7rem;padding:.5em .8em">ANALYZE</span><span class="jarr">→</span>
+          <span class="jstep" style="font-size:.7rem;padding:.5em .8em">RESPOND</span><span class="jarr">→</span>
+          <span class="jstep" style="font-size:.7rem;padding:.5em .8em">PLAN NEXT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 JOURNIQ -->
+<section class="sec dark-sec" id="journiq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Meet Journiq</span>
+      <h2 class="h-lg" style="margin-top:14px">YOUR PERSONAL<br><span class="grad">TRAVEL INTELLIGENCE.</span></h2>
+      <p class="lead">Not a chatbot bubble. A persistent companion that knows your trips, your documents, your history,
+        with privacy controls you own.</p>
+    </div>
+    <div class="journiq glass reveal">
+      <div class="jhead" style="align-items:center"><canvas class="orbc" id="orbCanvas"></canvas> JOURNIQ · LIVE</div>
+      <div class="jmsg" id="jmsg"></div>
+      <div class="jitems" id="jitems" style="display:none">
+        Two things need attention:<br>• Financial evidence, one deposit needs a source<br>• Previous refusal, not yet answered
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-hero" style="padding:.7em 1.3em;font-size:.88rem" href="#stress">Fix these →</a>
+        <a class="btn btn-ghost" style="padding:.7em 1.3em;font-size:.88rem" href="#stress">Show me why</a>
+      </div>
+    </div>
+    <div class="glass reveal" style="padding:26px 30px;margin-top:18px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center" id="humanhandoff">
+      <div>
+        <span class="eyebrow">AI first</span>
+        <p style="font-weight:700;margin-top:8px">&ldquo;Journiq has identified something worth reviewing.&rdquo;</p>
+        <p style="color:var(--mut);font-size:.86rem;margin-top:6px">Continue with the AI, or ask a human to look.</p>
+      </div>
+      <div class="hh-arrow" style="font-size:1.4rem;color:var(--mut2)">&rarr;</div>
+      <div>
+        <span class="eyebrow">Human when it matters</span>
+        <p style="font-weight:700;margin-top:8px">&ldquo;I&rsquo;ve reviewed the issue you flagged. Here&rsquo;s what I&rsquo;d
+          check before submission&hellip;&rdquo;</p>
+        <p style="color:var(--mut);font-size:.86rem;margin-top:6px">, illustrative reviewer note, shown with context already attached. No re-explaining your case.</p>
+      </div>
+    </div>
+    <!-- 13 travel identity + 12 family -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px" id="idgrid">
+      <div class="glass reveal" style="padding:28px">
+        <span class="eyebrow">My travel identity</span>
+        <h3 style="font-size:1.2rem;margin:12px 0 8px">Tell Whizza once.</h3>
+        <p style="color:var(--ink2);font-size:.92rem;line-height:1.6">Passport, nationality, residence, travel and visa
+          history, verified once, reused across every future journey. Sensitive data is masked by default, revealed
+          only with purpose, and never stored unnecessarily.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+          <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:13px;height:13px;margin-right:5px;vertical-align:-2px"><rect width="18" height="14" x="3" y="5" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M12 15a3.5 3.5 0 0 0-7 0"/><path d="M14 9h4"/><path d="M14 13h3"/></svg>A•••n K•••••i</span><span class="pill">🇮🇳 Indian passport</span><span class="pill">🇦🇪 UAE resident</span>
+        </div>
+        <div class="dna">
+          <div style="font-family:var(--disp);font-size:.66rem;letter-spacing:.2em;color:var(--mut);margin-bottom:8px">YOUR TRAVEL DNA</div>
+          <svg viewBox="0 0 520 96">
+            <path d="M20 70 C110 20 190 84 260 44 C330 8 410 72 500 30" fill="none" stroke="rgba(0,194,168,.5)" stroke-width="1.6" stroke-dasharray="3 6"/>
+            <circle cx="20" cy="70" r="5" fill="#00C2A8"/><circle cx="20" cy="70" r="9" fill="#00C2A8" opacity=".2"/><text x="20" y="92" text-anchor="middle" font-size="9.5" font-weight="700" fill="rgba(200,210,255,.8)" font-family="Source Sans 3">Indian passport</text><circle cx="118" cy="42" r="5" fill="#00C2A8"/><circle cx="118" cy="42" r="9" fill="#00C2A8" opacity=".2"/><text x="118" y="64" text-anchor="middle" font-size="9.5" font-weight="700" fill="rgba(200,210,255,.8)" font-family="Source Sans 3">UAE resident</text><circle cx="260" cy="44" r="5" fill="#00C2A8"/><circle cx="260" cy="44" r="9" fill="#00C2A8" opacity=".2"/><text x="260" y="66" text-anchor="middle" font-size="9.5" font-weight="700" fill="rgba(200,210,255,.8)" font-family="Source Sans 3">United Kingdom</text><circle cx="352" cy="32" r="5" fill="#00C2A8"/><circle cx="352" cy="32" r="9" fill="#00C2A8" opacity=".2"/><text x="352" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="rgba(200,210,255,.8)" font-family="Source Sans 3">Visitor</text><circle cx="430" cy="56" r="5" fill="#00C2A8"/><circle cx="430" cy="56" r="9" fill="#00C2A8" opacity=".2"/><text x="430" y="78" text-anchor="middle" font-size="9.5" font-weight="700" fill="rgba(200,210,255,.8)" font-family="Source Sans 3">10 days</text><circle cx="500" cy="30" r="5" fill="#00C2A8"/><circle cx="500" cy="30" r="9" fill="#00C2A8" opacity=".2"/><text x="500" y="52" text-anchor="middle" font-size="9.5" font-weight="700" fill="rgba(200,210,255,.8)" font-family="Source Sans 3">Journey</text>
+          </svg>
+        </div>
+        <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)">
+          <div style="font-family:var(--disp);font-size:.66rem;letter-spacing:.2em;color:var(--mut);margin-bottom:8px">ALERTS AT EVERY MILESTONE</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span class="pill" style="border-color:rgba(0,194,168,.5)">✓ WhatsApp</span>
+            <span class="pill" style="border-color:rgba(0,194,168,.5)">✓ Email</span>
+            <span class="pill">SMS</span>
+          </div>
+          <p style="font-size:.74rem;color:var(--mut);margin-top:8px">Case changes, rule changes, appointment and visa-expiry reminders, you choose the channel.</p>
+        </div>
+      </div>
+      <div class="glass reveal" style="padding:28px">
+        <span class="eyebrow">Traveling together?</span>
+        <h3 style="font-size:1.2rem;margin:12px 0 8px">One trip. Everyone ready.</h3>
+        <div class="fam" style="margin-top:14px">
+          <div class="fam-c glass" style="border-radius:16px"><div class="fa">A</div><b>Ayaan</b><div style="color:var(--good);font-size:.8rem;font-weight:700">✓ Ready</div></div>
+          <div class="fam-c glass" style="border-radius:16px"><div class="fa">S</div><b>Spouse</b><div style="color:var(--good);font-size:.8rem;font-weight:700">✓ Ready</div></div>
+          <div class="fam-c glass" style="border-radius:16px"><div class="fa">Z</div><b>Child</b><div style="color:var(--amber);font-size:.8rem;font-weight:700">⚠ School letter</div></div>
+        </div>
+        <p style="color:var(--mut);font-size:.8rem;margin-top:12px">Shared evidence, hotel, flights, itinerary, is
+          detected once and applied to everyone.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR TRAVEL AGENCIES -->
+<!-- 08c FOR TRAVELLERS -->
+<section class="sec" id="travellers">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">For travellers &amp; families</span>
+      <h2 class="h-lg" style="margin-top:14px">KNOW YOU&rsquo;RE READY<br><span class="grad">BEFORE YOU APPLY.</span></h2>
+      <p class="lead">Millions of careful, honest travellers walk into a visa decision unsure. Whizza reads your whole
+        case the way a reviewer will, in plain words, before you submit, so you apply with clarity, not hope.</p>
+      <div class="hero-cta" style="margin-top:22px">
+        <a class="btn btn-hero" href="#stress">Run my free readiness check &rarr;</a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+    </div>
+    <div id="tvgrid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px">
+      <div class="glass reveal" style="padding:24px">
+        <h3 style="font-size:1.02rem;margin-bottom:8px">See your case the way an officer will.</h3>
+        <p style="color:var(--ink2);font-size:.9rem;line-height:1.6">Whizza reads all your documents together and shows
+          every question your file raises, and the answer it already contains, before you submit.</p>
+      </div>
+      <div class="glass reveal" style="padding:24px">
+        <h3 style="font-size:1.02rem;margin-bottom:8px">Catch what actually causes refusals.</h3>
+        <p style="color:var(--ink2);font-size:.9rem;line-height:1.6">A deposit with no source, dates that don&rsquo;t
+          line up, a past refusal you haven&rsquo;t answered, found and fixed before an officer finds them.</p>
+      </div>
+      <div class="glass reveal" style="padding:24px">
+        <h3 style="font-size:1.02rem;margin-bottom:8px">Every answer from an official source.</h3>
+        <p style="color:var(--ink2);font-size:.9rem;line-height:1.6">No forum folklore. Requirements, fees and steps
+          traced to the government&rsquo;s own pages, so you act on what&rsquo;s actually true today.</p>
+      </div>
+      <div class="glass reveal" style="padding:24px">
+        <h3 style="font-size:1.02rem;margin-bottom:8px">One companion, dream to departure.</h3>
+        <p style="color:var(--ink2);font-size:.9rem;line-height:1.6">Before you go, before you submit, and after the
+          decision, including refusal-letter analysis and the official next step, whatever the outcome.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="agencies">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">For travel agencies</span>
+      <h2 class="h-lg" style="margin-top:14px">TURN VISA PREP INTO<br><span class="grad">YOUR COMPETITIVE EDGE.</span></h2>
+      <p class="lead">Whizza gives your agency an intelligence layer that reviews every client&rsquo;s application like
+        a senior caseworker, so you send stronger applications, field fewer refusals, and win more repeat business.
+        You keep the relationship; we&rsquo;re the engine behind your brand.</p>
+      <div class="hero-cta" style="margin-top:22px">
+        <a class="btn btn-hero" href="#contact">Partner with Whizza &rarr;</a>
+        <a class="btn btn-ghost" href="#stress">See a sample client report</a>
+      </div>
+    </div>
+    <div id="agrid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px">
+      <div class="glass reveal" style="padding:24px">
+        <h3 style="font-size:1.02rem;margin-bottom:8px">Fewer refusals, better reputation.</h3>
+        <p style="color:var(--ink2);font-size:.9rem;line-height:1.6">A refused client blames the agency. We catch the
+          weak spots, unexplained funds, thin ties, unanswered past refusals, before submission.</p>
+      </div>
+      <div class="glass reveal" style="padding:24px">
+        <h3 style="font-size:1.02rem;margin-bottom:8px">Handle more clients, same headcount.</h3>
+        <p style="color:var(--ink2);font-size:.9rem;line-height:1.6">One reviewer can oversee many cases when the
+          first pass is done for them. Readiness dashboards show who&rsquo;s ready, who needs a nudge, who needs a human.</p>
+      </div>
+      <div class="glass reveal" style="padding:24px">
+        <h3 style="font-size:1.02rem;margin-bottom:8px">A premium service you can charge for.</h3>
+        <p style="color:var(--ink2);font-size:.9rem;line-height:1.6">&ldquo;Every application checked by Whizza
+          intelligence&rdquo; is a service upgrade for your price list, not a cost you absorb.</p>
+      </div>
+      <div class="glass reveal" style="padding:24px">
+        <h3 style="font-size:1.02rem;margin-bottom:8px">You keep the client relationship.</h3>
+        <p style="color:var(--ink2);font-size:.9rem;line-height:1.6">We&rsquo;re the intelligence behind your agency,
+          not a competitor for your customer. White-label the reports if you want.</p>
+      </div>
+    </div>
+    <div class="trust-lines" style="margin-top:20px">
+      <div class="glass reveal"><svg class="ic"><use href="#i-scale"/></svg><span>We never guarantee a visa, and we say so. That honesty protects you from over-promising to a client.</span></div>
+      <div class="glass reveal"><svg class="ic"><use href="#i-link"/></svg><span>Every finding is explainable and traceable, when a client asks &ldquo;why?&rdquo;, your team has a real answer.</span></div>
+      <div class="glass reveal"><svg class="ic"><use href="#i-lock"/></svg><span>Encryption in transit and at rest, data minimisation, regional residency, tenant isolation, full audit trail.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR CORPORATE / MOBILITY -->
+<section class="sec" id="corporate">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">For corporate &amp; mobility teams</span>
+      <h2 class="h-lg" style="margin-top:14px">BUSINESS TRAVEL SHOULDN&rsquo;T<br><span class="grad">BE A COMPLIANCE RISK.</span></h2>
+      <p class="lead">Whizza gives your mobility team portfolio-level intelligence over every employee visa case,
+        catching problems early, keeping travel on schedule, and keeping sensitive data under control.</p>
+      <div class="hero-cta" style="margin-top:22px">
+        <a class="btn btn-hero" href="#contact">Talk to our team &rarr;</a>
+        <a class="btn btn-ghost" href="#trust">Request the security overview</a>
+      </div>
+    </div>
+    <div class="trust-lines">
+      <div class="glass reveal"><svg class="ic"><use href="#i-lock"/></svg><span><b>Compliance-grade by design:</b> aligned to the UAE PDPL and India’s DPDP Act, GDPR-aware, DPO role, DPIAs for high-risk processing, ISO 27001/27701 track.</span></div>
+      <div class="glass reveal"><svg class="ic"><use href="#i-gov"/></svg><span><b>Your data stays where it should:</b> encryption in transit &amp; at rest, data minimisation, regional residency by jurisdiction, strict tenant isolation, full audit trail.</span></div>
+      <div class="glass reveal"><svg class="ic"><use href="#i-link"/></svg><span><b>Explainable, defensible findings:</b> every risk sourced to the evidence and reasoned in plain language, not a black-box score.</span></div>
+      <div class="glass reveal"><svg class="ic ic-fill"><use href="#i-spark"/></svg><span><b>Honest by policy:</b> we assess readiness and consistency, never a government decision, keeping your organisation clear of over-promising.</span></div>
+    </div>
+    <div id="cgrid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px">
+      <div class="glass reveal" style="padding:24px">
+        <span class="eyebrow">Portfolio dashboard</span>
+        <p style="color:var(--ink2);font-size:.9rem;margin-top:8px;line-height:1.6">Employees, active cases, countries,
+          upcoming travel and at-risk cases, at a glance.</p>
+      </div>
+      <div class="glass reveal" style="padding:24px">
+        <span class="eyebrow">Hierarchical access</span>
+        <p style="color:var(--ink2);font-size:.9rem;margin-top:8px;line-height:1.6">Admins see the portfolio; mobility
+          teams see assigned cases; employees see only their own.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 COMPARISON -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Where should we go?</span>
+      <h2 class="h-lg" style="margin-top:14px">COMPARE DESTINATIONS.</h2>
+      <p class="lead">Same traveller, four dream cities, the official path for each, side by side.
+        Every fact carries its source and verification date; nothing is invented.</p>
+    </div>
+    <div class="cmp reveal">
+      <table>
+        <thead><tr><th></th><th>🇬🇧 London</th><th>🇫🇷 Paris</th><th>🇯🇵 Tokyo</th><th>🇸🇬 Singapore</th></tr></thead>
+        <tbody>
+          <tr><td>Visa (Indian passport)</td><td>Visitor visa required</td><td>Schengen C required</td><td>Visa required · eVisa available</td><td>Visa required</td></tr>
+          <tr><td>Application route</td><td>Online + biometrics</td><td>Visa centre / consulate + biometrics</td><td>eVisa / consulate</td><td>Via authorised channels</td></tr>
+          <tr><td>Biometrics</td><td>Required</td><td>Required (59-month reuse)</td><td>Not typically</td><td>Not typically</td></tr>
+          <tr><td>Processing guidance</td><td colspan="4" style="text-align:center;color:var(--mut)">See each official source, we never invent timelines</td></tr>
+          <tr><td>Official portal</td>
+            <td><a class="src-link" href="https://www.gov.uk/standard-visitor" target="_blank" rel="noopener">GOV.UK ↗</a></td>
+            <td><a class="src-link" href="https://france-visas.gouv.fr" target="_blank" rel="noopener">France-Visas ↗</a></td>
+            <td><a class="src-link" href="https://www.mofa.go.jp/j_info/visit/visa/" target="_blank" rel="noopener">MOFA Japan ↗</a></td>
+            <td><a class="src-link" href="https://www.ica.gov.sg" target="_blank" rel="noopener">ICA ↗</a></td></tr>
+          <tr><td>Source status</td><td><span class="conf g"></span> Verified <span class="kb-verified-date">10 Nov 2026</span></td><td><span class="conf g"></span> Verified <span class="kb-verified-date">10 Nov 2026</span></td><td><span class="conf g"></span> Verified <span class="kb-verified-date">10 Nov 2026</span></td><td><span class="conf g"></span> Verified <span class="kb-verified-date">10 Nov 2026</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 16 KNOWLEDGE ENGINE + 14 TRUST -->
+<!-- 18 PRICING -->
+<style>
+#pricing .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px;align-items:stretch}
+#pricing .tier{display:flex;flex-direction:column;padding:28px 24px;position:relative}
+#pricing .tier.best{border:1.5px solid rgba(91,83,245,.5);box-shadow:0 24px 60px rgba(91,83,245,.18);transform:translateY(-8px)}
+#pricing .tier-flag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--aurora);color:#052029;font-weight:800;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:.5em 1.1em;border-radius:999px;white-space:nowrap;box-shadow:0 10px 24px rgba(14,147,214,.3)}
+#pricing .tier-name{font-family:var(--head);font-weight:800;font-size:1.18rem;letter-spacing:-.01em}
+#pricing .tier-tag{color:var(--ink2);font-size:.86rem;line-height:1.5;margin-top:6px;min-height:2.6em}
+#pricing .tier-price{display:flex;align-items:baseline;gap:.3em;margin:18px 0 2px}
+#pricing .tier-price .cur{font-size:1.5rem;font-weight:700;color:var(--ink)}
+#pricing .tier-price .amt{font-size:3.4rem;font-weight:800;line-height:1;letter-spacing:-.03em;font-family:var(--head);color:var(--ink)}
+#pricing .tier-price .unit{font-size:.85rem;color:var(--mut);font-weight:600}
+#pricing .tier-sub{font-size:.8rem;color:var(--mut);min-height:1.4em}
+#pricing .tier-save{display:inline-block;font-size:.72rem;font-weight:800;color:var(--good);background:rgba(13,127,71,.1);border:1px solid rgba(13,127,71,.25);border-radius:999px;padding:.25em .7em;margin-top:8px;visibility:hidden}
+#pricing .tier .btn{margin-top:18px;width:100%;justify-content:center}
+#pricing .feat{list-style:none;margin:20px 0 0;display:grid;gap:11px;font-size:.88rem;line-height:1.45}
+#pricing .feat li{display:flex;gap:10px;align-items:flex-start;color:var(--ink2)}
+#pricing .feat li .ic{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:900;margin-top:1px}
+#pricing .feat li.y .ic{background:rgba(13,127,71,.14);color:var(--good)}
+#pricing .feat li.n{color:var(--mut)}
+#pricing .feat li.n .ic{background:rgba(120,132,160,.14);color:var(--mut)}
+#pricing .feat li.y b{color:var(--ink)}
+#pricing .feat-head{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:20px 0 -4px}
+#pricing .bill-toggle{display:inline-flex;background:rgba(120,132,200,.1);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin:4px auto 0}
+#pricing .bill-toggle button{padding:.55em 1.3em;border-radius:999px;font-weight:700;font-size:.88rem;color:var(--ink2);transition:all .18s}
+#pricing .bill-toggle button.on{background:var(--aurora);color:#052029;box-shadow:0 8px 20px rgba(14,147,214,.22)}
+#pricing .reassure{display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:center;margin-top:30px;font-size:.85rem;color:var(--ink2)}
+#pricing .reassure span{display:inline-flex;gap:7px;align-items:center}
+#pricing .reassure b{color:var(--good);font-weight:900}
+#pricing{padding-top:clamp(40px,4.5vw,64px)}
+#pricing .sec-head{max-width:720px;margin:0 auto}
+#pricing .sec-head h2{margin-top:10px}
+#pricing .sec-head .lead{margin:8px auto 0;max-width:56ch;font-size:1rem}
+@media(max-width:900px){#pricing .price-grid{grid-template-columns:1fr;max-width:460px;margin-inline:auto}#pricing .tier.best{transform:none}}
+</style>
+<section class="sec" id="pricing">
+  <div class="wrap">
+    <div class="sec-head reveal" style="text-align:center">
+      <span class="eyebrow">Pricing</span>
+      <h2 class="h-lg">Start free. Pay only when you want the full read.</h2>
+      <p class="lead">The rule-based stress test is free for everyone. Unlock the AI engine &mdash; Officer Lens, cross-document reasoning, the evidence graph &mdash; when you&rsquo;re ready to submit.</p>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:16px">
+        <div class="bill-toggle" role="tablist" aria-label="Billing scope">
+          <button id="bt-ind" class="on" aria-selected="true" onclick="setBilling('ind')">Individual</button>
+          <button id="bt-fam" aria-selected="false" onclick="setBilling('fam')">Family &middot; up to 4</button>
+        </div>
+        <div style="font-size:.8rem;color:var(--mut)">One-off per application &middot; no subscription, no auto-renew</div>
+      </div>
+    </div>
+
+    <div class="price-grid reveal">
+      <!-- FREE -->
+      <div class="tier glass">
+        <div class="tier-name">Free &mdash; Know Where You Stand</div>
+        <div class="tier-tag">Get a clear picture of your visa requirements and application readiness before you apply.</div>
+        <div class="tier-price"><span class="cur">$</span><span class="amt" data-p-ind="0" data-p-fam="0">0</span></div>
+        <div class="tier-sub">Always free</div>
+        <span class="tier-save" data-save-ind="" data-save-fam=""></span>
+        <a class="btn btn-ghost" href="#stress">Try it free</a>
+        <div class="feat-head">What&rsquo;s included</div>
+        <ul class="feat">
+          <li class="y"><span class="ic">&#10003;</span><span><b>Personalised Visa Requirements</b> &mdash; Tailored to your nationality, destination and visa type.</span></li>
+          <li class="y"><span class="ic">&#10003;</span><span><b>Smart Applicant Questionnaire</b> &mdash; Understand your profile and travel circumstances.</span></li>
+          <li class="y"><span class="ic">&#10003;</span><span><b>Document Checklist</b> &mdash; Know exactly what documents you need.</span></li>
+          <li class="y"><span class="ic">&#10003;</span><span><b>Missing Document Alerts</b> &mdash; Spot missing documents with official rule references.</span></li>
+          <li class="y"><span class="ic">&#10003;</span><span><b>Basic Visa Readiness Check</b> &mdash; Get an initial rule-based application assessment.</span></li>
+        </ul>
+      </div>
+
+      <!-- PRO -->
+      <div class="tier glass best">
+        <div class="tier-flag">Most chosen &middot; best value</div>
+        <div class="tier-name">Pro &mdash; Your Complete AI Visa Review</div>
+        <div class="tier-tag">One applicant. One destination. Complete AI-powered application intelligence. Journiq AI examines your documents, finances, travel plans and supporting evidence together to uncover potential weaknesses before submission.</div>
+        <div class="tier-price"><span class="cur">$</span><span class="amt" data-p-ind="25" data-p-fam="69">25</span><span class="unit" id="pro-unit">/ application</span></div>
+        <div class="tier-sub" id="pro-sub">One applicant, one full review</div>
+        <span class="tier-save" data-save-ind="" data-save-fam="Save $31 vs 4 individuals">Save $31 vs 4 individuals</span>
+        <a class="btn btn-hero" href="#stress">Get my full AI review</a>
+        <div class="feat-head">Everything in Free, plus</div>
+        <ul class="feat">
+          <li class="y"><span class="ic">&#10003;</span><span><b>AI Document Intelligence</b> &mdash; Automatically reads, extracts and understands your documents.</span></li>
+          <li class="y"><span class="ic">&#10003;</span><span><b>Officer Lens&trade;</b> &mdash; See your application through the lens of common immigration assessment considerations.</span></li>
+          <li class="y"><span class="ic">&#10003;</span><span><b>360&deg; Cross-Document Intelligence</b> &mdash; Connects your passport, finances, employment and supporting evidence.</span></li>
+          <li class="y"><span class="ic">&#10003;</span><span><b>Financial Intelligence</b> &mdash; Analyse income, savings, transactions and travel affordability.</span></li>
+          <li class="y"><span class="ic">&#10003;</span><span><b>Previous Refusal Intelligence</b> &mdash; Identify unresolved concerns from previous visa refusals.</span></li>
+          <li class="y"><span class="ic">&#10003;</span><span><b>AI Application Risk Assessment</b> &mdash; Detect inconsistencies, weak evidence and potential red flags.</span></li>
+          <li class="y"><span class="ic">&#10003;</span><span><b>Smart Evidence Mapping</b> &mdash; Match your documents against official visa requirements.</span></li>
+          <li class="y"><span class="ic">&#10003;</span><span><b>Personalised Improvement Plan</b> &mdash; Know what to fix, why it matters and how to address it.</span></li>
+          <li class="y"><span class="ic">&#10003;</span><span><b>Explainable AI Report</b> &mdash; Get detailed findings with document and page-level references.</span></li>
+          <li class="y"><span class="ic">&#10003;</span><span><b>Application Reassessment</b> &mdash; Recheck updated documents and track resolved issues.</span></li>
+        </ul>
+      </div>
+
+      <!-- ADVANCED -->
+      <div class="tier glass">
+        <div class="tier-name">Advanced &mdash; Expert Concierge</div>
+        <div class="tier-tag">AI intelligence meets human expertise. Get the complete Journiq AI review, enhanced with personalised guidance from a qualified visa specialist.</div>
+        <div class="tier-price"><span class="cur">$</span><span class="amt" data-p-ind="60" data-p-fam="169">60</span><span class="unit" id="adv-unit">/ application</span></div>
+        <div class="tier-sub" id="adv-sub">One applicant, with expert support</div>
+        <span class="tier-save" data-save-ind="" data-save-fam="Save $71 vs 4 individuals">Save $71 vs 4 individuals</span>
+        <a class="btn btn-ghost" href="#contact">Speak to an expert</a>
+        <div class="feat-head">Everything in Pro, plus</div>
+        <ul class="feat">
+          <li class="y"><span class="ic">&#10003;</span><span><b>Expert-Led Review</b> &mdash; Human specialist validation of your AI assessment.</span></li>
+          <li class="y"><span class="ic">&#10003;</span><span><b>One-to-One Guidance</b> &mdash; Personalised help addressing application weaknesses.</span></li>
+          <li class="y"><span class="ic">&#10003;</span><span><b>AI + Human Validation</b> &mdash; Expert review of key findings and concerns.</span></li>
+          <li class="y"><span class="ic">&#10003;</span><span><b>Complimentary Re-Assessment</b> &mdash; Recheck your application after making improvements.</span></li>
+          <li class="y"><span class="ic">&#10003;</span><span><b>Priority Support</b> &mdash; Faster access to expert feedback.</span></li>
+          <li class="y"><span class="ic">&#10003;</span><span><b>Family Evidence Intelligence</b> &mdash; Review shared sponsorship and financial evidence across family applications.</span></li>
+          <li class="y"><span class="ic">&#10003;</span><span><b>Case Closure Guidance</b> &mdash; Understand which concerns have been resolved and what still needs attention.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reassure reveal">
+      <span><b>&#10003;</b> No subscription &mdash; pay per application</span>
+      <span><b>&#10003;</b> Government visa fees paid directly to the authority, never to us</span>
+      <span><b>&#10003;</b> Your documents deleted on request, never used to train AI</span>
+      <span><b>&#10003;</b> We prepare you &mdash; we never promise an outcome only the government can give</span>
+    </div>
+    <p class="reveal" style="text-align:center;margin-top:18px;font-size:.85rem;color:var(--mut)">
+      Launch pricing, shown in USD. Running an agency or moving a team? <a class="src-link" href="#contact">See business plans &rarr;</a>
+    </p>
+  </div>
+</section>
+<script>
+function setBilling(mode){
+  var ind=mode==='ind';
+  document.getElementById('bt-ind').classList.toggle('on',ind);
+  document.getElementById('bt-fam').classList.toggle('on',!ind);
+  document.getElementById('bt-ind').setAttribute('aria-selected',ind);
+  document.getElementById('bt-fam').setAttribute('aria-selected',!ind);
+  document.querySelectorAll('#pricing .amt').forEach(function(el){
+    el.textContent=el.getAttribute(ind?'data-p-ind':'data-p-fam');
+  });
+  ['pro','adv'].forEach(function(t){
+    var u=document.getElementById(t+'-unit'); if(u) u.textContent=ind?'/ application':'/ family';
+    var s=document.getElementById(t+'-sub');
+    if(s) s.textContent = ind
+      ? (t==='pro'?'One applicant, one full review':'One applicant, with expert support')
+      : 'Up to 4 applicants — one shared case';
+  });
+  document.querySelectorAll('#pricing .tier-save').forEach(function(el){
+    var txt=el.getAttribute(ind?'data-save-ind':'data-save-fam')||'';
+    el.textContent=txt; el.style.visibility=txt?'visible':'hidden';
+  });
+}
+</script>
+
+<!-- 19 CONTACT -->
+<section class="sec" id="contact" style="padding-top:40px">
+  <div class="wrap" style="max-width:860px">
+    <div class="sec-head reveal" style="margin-bottom:30px">
+      <span class="eyebrow">Work with us</span>
+      <h2 class="h-lg" style="margin-top:14px">BRING WHIZZA<br><span class="grad">TO YOUR CLIENTS.</span></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="glass reveal" style="padding:26px">
+        <h3 style="font-size:1.05rem;margin-bottom:6px">Travel agencies &amp; consultants</h3>
+        <p style="color:var(--ink2);font-size:.9rem;line-height:1.6;margin-bottom:14px">A case-intelligence workspace behind your brand:
+          stronger applications, fewer refusals, reports your clients can actually read.</p>
+        <a class="btn btn-hero" href="mailto:partners@whizzaiq.com?subject=Whizza%20for%20our%20agency">partners@whizzaiq.com &rarr;</a>
+      </div>
+      <div class="glass reveal" style="padding:26px">
+        <h3 style="font-size:1.05rem;margin-bottom:6px">Corporate &amp; enterprise mobility</h3>
+        <p style="color:var(--ink2);font-size:.9rem;line-height:1.6;margin-bottom:14px">Employee travel and relocation readiness with the
+          audit trail, data residency and oversight your compliance team will ask about first.</p>
+        <a class="btn btn-hero" href="mailto:enterprise@whizzaiq.com?subject=Whizza%20for%20our%20team">enterprise@whizzaiq.com &rarr;</a>
+      </div>
+    </div>
+    <p class="reveal" style="text-align:center;margin-top:18px;font-size:.9rem;color:var(--ink2)">
+      Just travelling and need a human? <a class="src-link" href="mailto:info@whizzaiq.com">info@whizzaiq.com</a>, we answer people, not tickets.</p>
+    <div class="roadmap-strip reveal">
+      <span>Government &amp; embassy decision-support: in development, designed with high-risk AI requirements in mind</span>
+      <span>Whizza API for platforms: in development</span>
+    </div>
+  </div>
+</section>
+
+<!-- 20 FAQ -->
+<section class="sec" id="faq" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="h-lg" style="margin-top:14px">ASKED WITHOUT FILTER.<br><span class="grad">ANSWERED WITHOUT SPIN.</span></h2>
+    </div>
+    <div class="faq-wrap reveal">
+      <details class="faq glass"><summary><span><span class="faq-k">Travellers</span>Real talk, can you actually get me the visa?</span></summary>
+        <div class="fa-b">No, and nobody can. Only the government decides, and anyone promising otherwise is selling you hope.
+        What we do: make sure your application is genuinely ready, every question answered, every document consistent, <i>before</i> you spend money on fees, flights and plans.</div></details>
+      <details class="faq glass"><summary><span><span class="faq-k">Travellers</span>How is this different from just asking ChatGPT?</span></summary>
+        <div class="fa-b">A general AI gives general answers from the internet. Whizza reads <b>your</b> documents together, checks them against the official rules for <b>your</b> route, and shows the exact page behind every finding. It&rsquo;s the difference between advice about &ldquo;people like you&rdquo; and analysis of <b>you</b>.</div></details>
+      <details class="faq glass"><summary><span><span class="faq-k">Travellers</span>So what are my chances? Give me a %.</span></summary>
+        <div class="fa-b">Never, on purpose. A &ldquo;72% chance&rdquo; can&rsquo;t be explained, can&rsquo;t be defended, and quietly judges your passport instead of your case. We tell you something more useful: which parts of your file are <b>Supported</b>, which need <b>Attention</b>, and which are <b>Unresolved</b>, and exactly how to fix each one. Be suspicious of anyone selling you odds.</div></details>
+      <details class="faq glass"><summary><span><span class="faq-k">Travellers</span>What happens to my passport and bank statements?</span></summary>
+        <div class="fa-b">Encrypted in transit and at rest, used only to analyse your case, never used to train AI models, and deleted, fully, when you ask. Your documents are your story; we borrow them to read it, we don&rsquo;t keep them to sell it.</div></details>
+      <details class="faq glass"><summary><span><span class="faq-k">Travellers</span>I got refused before. Is it over for me?</span></summary>
+        <div class="fa-b">No, but ignoring it would be. A past refusal can&rsquo;t be deleted; it <b>can</b> be answered. Whizza maps the refusal reason to what&rsquo;s changed in your life since, and helps you say it clearly, with evidence, so history reads as growth, not as a red flag left hanging.</div></details>
+      <details class="faq glass"><summary><span><span class="faq-k">Travellers</span>Do you book my appointment or pay my visa fee?</span></summary>
+        <div class="fa-b">No. Applications, appointments and fees happen on the <b>official government portals</b>, by you, that&rsquo;s the safest way and the only one we&rsquo;ll ever recommend. We prepare you, hand you off at the right moment, and pick you back up after the decision.</div></details>
+      <details class="faq glass"><summary><span><span class="faq-k">Travellers</span>How much does a paid review cost?</span></summary>
+        <div class="fa-b">The rule-based stress test is always free. A full AI review (Pro) is <b>$25 per application</b>; Advanced, which adds a human expert reviewing your case, is <b>$60</b>. Family plans cover up to four applicants on one shared case at a lower per-person rate. No subscription &mdash; you pay once, per application. Government visa fees are separate and paid directly to the authority.</div></details>
+      <details class="faq glass"><summary><span><span class="faq-k">Agencies</span>How does Whizza fit into my agency&rsquo;s workflow?</span></summary>
+        <div class="fa-b">Your team gets a case queue: every client&rsquo;s file reviewed like a senior caseworker did the first pass, readiness at a glance, and white-label reports your clients can actually read. You keep the relationship and the revenue, we&rsquo;re the engine behind your brand.</div></details>
+      <details class="faq glass"><summary><span><span class="faq-k">Agencies</span>If a client is refused, who&rsquo;s responsible?</span></summary>
+        <div class="fa-b">The decision always belongs to the government, we never claim otherwise, which protects you from ever over-promising. What Whizza changes: every recommendation your team made is traceable to a document, a page and an official rule. When a client asks &ldquo;why?&rdquo;, you have receipts.</div></details>
+      <details class="faq glass"><summary><span><span class="faq-k">Business</span>Can this handle our employees&rsquo; travel at scale?</span></summary>
+        <div class="fa-b">That&rsquo;s the corporate build: team-wide readiness views, per-case audit trails, regional data residency and tenant isolation, the things your compliance team asks about before anyone asks about features. Talk to us and we&rsquo;ll walk you through it against your actual travel volume.</div></details>
+      <details class="faq glass"><summary><span><span class="faq-k">Business</span>Where does our data live, and who can see it?</span></summary>
+        <div class="fa-b">In-region residency, strict tenant isolation, purpose-bound access that&rsquo;s logged every time, and customer data is never used to train models. Deletion is real deletion, files, extractions and derived data.</div></details>
+      <details class="faq glass"><summary><span><span class="faq-k">Everyone</span>Is Whizza connected to any government?</span></summary>
+        <div class="fa-b">No. Whizza is an independent technology company. We link to official sources, we never imitate them, and every visa decision is made solely by the relevant immigration authority. If a website ever makes you feel like it <i>is</i> the government, close it.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="trust">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">One world · one intelligence layer</span>
+      <h2 class="h-lg" style="margin-top:14px">RULES CHANGE.<br>WE KEEP THE MAP CURRENT.</h2>
+      <p class="lead">Requirements change. Forms change. Fees change. Every answer is pinned to an authoritative
+        source and re-verified on a monitored schedule, built for global coverage, rolled out route by route, each new destination added with the same rigour.</p>
+    </div>
+    <div class="glass reveal" style="padding:24px 28px;max-width:640px;margin:0 auto 22px;text-align:left">
+      <span class="eyebrow">Shown, not claimed</span>
+      <p style="font-weight:700;margin:8px 0 10px">A real sample finding, this is what &ldquo;explainable&rdquo; looks like:</p>
+      <div style="display:grid;gap:8px;font-size:.88rem;color:var(--ink2);line-height:1.55">
+        <div><b style="color:var(--sky)">What we noticed &rarr;</b> An AED 24,000 deposit landed 6 days before this application.</div>
+        <div><b style="color:var(--amber)">Why it matters &rarr;</b> An officer may ask where the funds came from.</div>
+        <div><b style="color:var(--good)">How to fix &rarr;</b> Add a short note and evidence for the source.</div>
+        <div><b style="color:var(--mut2)">Source &rarr;</b> Bank statement, page 4 &middot; traced, not asserted.</div>
+      </div>
+    </div>
+    <div class="trust-lines">
+      <div class="glass reveal"><svg class="ic"><use href="#i-gov"/></svg><span>Whizza is an independent technology platform, <b>not</b> a government agency.</span></div>
+      <div class="glass reveal"><svg class="ic"><use href="#i-scale"/></svg><span>Visa decisions are made by the relevant government authority. Always.</span></div>
+      <div class="glass reveal"><svg class="ic"><use href="#i-link"/></svg><span>Requirements can change, verify critical information through the official source we link on every answer.</span></div>
+      <div class="glass reveal"><svg class="ic"><use href="#i-lock"/></svg><span>Privacy by design: masked PII, purpose-bound access, nothing stored unnecessarily.</span></div>
+      <div class="glass reveal"><svg class="ic"><use href="#i-doc"/></svg><span><b>Our promise covers what we control:</b> every finding traced to a document and official source, and a defined turnaround for your deep review (full terms published at launch). Nobody can guarantee a visa; we won&rsquo;t pretend to.</span></div>
+      <div class="glass reveal"><svg class="ic ic-fill"><use href="#i-spark"/></svg><span><b>How readiness is computed:</b> evidence coverage per requirement + cross-document consistency + gaps still open. It measures preparation, never the probability of approval.</span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 17 GOVERNANCE, compliance commitments as product behaviour -->
+<section class="sec" id="governance">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Governance</span>
+      <h2 class="h-lg" style="margin-top:14px">POWERFUL ENOUGH TO NEED RULES.<br><span class="grad">BUILT WITH THEM FROM DAY ONE.</span></h2>
+      <p class="lead">An AI that reads visa cases must clear a higher bar than a travel app. These aren&rsquo;t policy
+        PDFs, they are commitments engineered into how Whizza behaves, for travellers, professionals and
+        government deployments alike.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px" id="govgrid">
+      <div class="glass reveal" style="padding:22px">
+        <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></div>
+        <h3 style="font-size:.98rem;margin:10px 0 5px">Decision support. Never decisions.</h3>
+        <p style="color:var(--ink2);font-size:.84rem;line-height:1.55">Whizza organises evidence and surfaces questions.
+          Only a human, you, your consultant, or a government officer, ever decides anything.</p>
+      </div>
+      <div class="glass reveal" style="padding:22px">
+        <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
+        <h3 style="font-size:.98rem;margin:10px 0 5px">Not immigration advice.</h3>
+        <p style="color:var(--ink2);font-size:.84rem;line-height:1.55">We organise your documents and cite official rules,
+          verbatim and source-linked. Strategy and advice-level judgment are escalated to licensed professionals,
+          jurisdiction by jurisdiction.</p>
+      </div>
+      <div class="glass reveal" style="padding:22px">
+        <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg></div>
+        <h3 style="font-size:.98rem;margin:10px 0 5px">No nationality-based risk. Ever.</h3>
+        <p style="color:var(--ink2);font-size:.84rem;line-height:1.55">Your nationality selects <i>which rules apply</i>,
+          it is never a risk signal. No group-based prediction, no &ldquo;people like you&rdquo;, by architecture.</p>
+      </div>
+      <div class="glass reveal" style="padding:22px">
+        <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></div>
+        <h3 style="font-size:.98rem;margin:10px 0 5px">Fairness, tested, not promised.</h3>
+        <p style="color:var(--ink2);font-size:.84rem;line-height:1.55">Findings are tested to behave identically across
+          applicant cohorts with equivalent evidence, with independent audits of the method, because the systems
+          that skipped this are the ones courts shut down.</p>
+      </div>
+      <div class="glass reveal" style="padding:22px">
+        <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+        <h3 style="font-size:.98rem;margin:10px 0 5px">You can contest everything.</h3>
+        <p style="color:var(--ink2);font-size:.84rem;line-height:1.55">Every extracted fact is visible and correctable,
+          and corrections re-run the analysis. A misread number never fossilises into a finding.</p>
+      </div>
+      <div class="glass reveal" style="padding:22px">
+        <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3 style="font-size:.98rem;margin:10px 0 5px">Oversight that means something.</h3>
+        <p style="color:var(--ink2);font-size:.84rem;line-height:1.55">In professional and government deployments,
+          reviewers must open the underlying evidence before recording a conclusion, and rubber-stamping is
+          monitored as a defect, not celebrated as efficiency.</p>
+      </div>
+      <div class="glass reveal" style="padding:22px">
+        <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></div>
+        <h3 style="font-size:.98rem;margin:10px 0 5px">Reproducible, even for appeal.</h3>
+        <p style="color:var(--ink2);font-size:.84rem;line-height:1.55">Same case + same pinned rule pack = same findings,
+          years later. Every material conclusion traces to document &middot; page &middot; fact &middot; rule,
+          deterministic checks decide; AI only narrates.</p>
+      </div>
+      <div class="glass reveal" style="padding:22px">
+        <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3 style="font-size:.98rem;margin:10px 0 5px">Data protection first.</h3>
+        <p style="color:var(--ink2);font-size:.84rem;line-height:1.55">Personal identifiers are redacted before any AI
+          model sees your text. In-jurisdiction residency under the UAE PDPL and India&rsquo;s DPDP Act, full deletion on request, and your data never trains
+          models by default.</p>
+      </div>
+    </div>
+    <div class="glass reveal" style="padding:20px 26px;margin-top:16px">
+      <p style="color:var(--ink2);font-size:.86rem;line-height:1.65"><b>For government deployments:</b> case-intelligence
+        systems used by authorities are classified high-risk under the EU AI Act, Whizza is engineered to that bar
+        (risk management, logging, human oversight, technical documentation, registration) and to equivalent frameworks
+        elsewhere, with a data-protection &amp; algorithmic impact assessment per deployment. The accountable decision-maker
+        is always the human officer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT US -->
+<section class="sec" id="about" style="padding-top:40px">
+  <div class="wrap" style="max-width:860px">
+    <div class="sec-head reveal" style="margin-bottom:30px">
+      <span class="eyebrow">About us</span>
+      <h2 class="h-lg" style="margin-top:14px">A SMALL TEAM WITH<br>ONE STUBBORN BELIEF.</h2>
+    </div>
+    <div class="glass reveal" style="padding:34px">
+      <p class="lead" style="font-size:1rem;max-width:none">Whizza is an independent, founder-led travel-technology company built in India and the UAE, with its reasoning model authored alongside experienced immigration practitioners.
+        We started with a simple observation: millions of careful, honest travellers walk into visa decisions blind,
+        not because the rules are secret, but because nobody reads their evidence the way an officer will.
+        So we built the intelligence layer between the traveller and the official process:
+        an engine that understands applications as connected stories, and <b>Journiq</b>, the companion that
+        walks every journey with you, before you go, before you submit, and after the decision.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:20px">
+        <span class="pill"><svg class="ic" style="width:15px;height:15px"><use href="#i-gov"/></svg> Official-source first</span>
+        <span class="pill"><svg class="ic" style="width:15px;height:15px"><use href="#i-lock"/></svg> Privacy by design</span>
+        <span class="pill"><svg class="ic" style="width:15px;height:15px"><use href="#i-scale"/></svg> Human decisions stay human</span>
+        <span class="pill"><svg class="ic ic-fill" style="width:15px;height:15px"><use href="#i-spark"/></svg> Journiq inside</span>
+      </div>
+      <p style="font-size:.82rem;color:var(--mut);margin-top:18px">Whizza (مشوار), “the journey you set out on.” That’s the product, and the promise.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 26 FINAL CTA -->
+<section class="final">
+  <div class="earthline"></div>
+  <div class="wrap" style="position:relative;z-index:3">
+    <h2 class="h-xl reveal">THE WORLD<br><span class="grad">IS WAITING.</span></h2>
+    <p class="lead reveal" style="margin:20px auto 0">Wherever you’re going next, Whizza helps you understand the journey.</p>
+    <div class="hero-cta reveal">
+      <a class="btn btn-hero" href="#stress">Start exploring →</a>
+      <button class="btn btn-ghost" type="button" data-action="focus-cmd-top">Ask Journiq</button>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="foot-in" style="flex-direction:column;align-items:flex-start;gap:10px">
+    <div style="display:flex;gap:16px;flex-wrap:wrap">
+      <span><b>Whizza</b> · a visa-readiness intelligence platform · independent technology company, not a government authority. Visa decisions are made solely by the relevant immigration authority.
+      Whizza provides document organisation and information traced to official sources, it is <b>not</b> immigration, legal or financial advice, and never predicts or influences any government decision.</span>
+    </div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem">
+      <a class="src-link" href="mailto:info@whizzaiq.com">info@whizzaiq.com</a><a class="src-link" href="/survey">Product survey</a><a class="src-link" href="#pricing">Pricing</a><a class="src-link" href="#faq">FAQ</a><a class="src-link" href="#governance">Governance</a>
+      <a class="src-link" href="/privacy">Privacy Policy (draft)</a><a class="src-link" href="/terms">Terms (draft)</a>
+      <a class="src-link" href="#trust">Security</a><a class="src-link" href="mailto:info@whizzaiq.com?subject=Data%20deletion%20request">Data deletion request</a>
+      <span style="color:var(--mut2)">Prototype, policy drafts require legal review and confirmation of the operating entity.</span>
+    </div>
+  </div>
+  <div class="foot-in" style="margin-top:14px">
+    <span>Whizza, your intelligent travel companion, from dream to departure.</span>
+    <span>Today: visa readiness, route by route. Next: every journey.</span>
+    <a class="src-link" href="#stress">Check your visa readiness →</a>
+  </div>
+  <div class="foot-in site-legal-links">
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/terms">Terms</a>
+    <a href="#" data-cookie-settings>Cookie settings</a>
+    <a href="mailto:info@whizzaiq.com">info@whizzaiq.com</a>
+  </div>
+</footer>
+
+<!-- mobile bottom nav -->
+<nav class="bnav glass">
+  <a href="/"><svg class="ic"><use href="#i-home"/></svg>Home</a>
+  <a href="#explore"><svg class="ic"><use href="#i-globe"/></svg>Explore</a>
+  <button type="button" class="bnav-journiq" data-action="journiq-open" aria-controls="jqPanel"><svg class="ic ic-fill"><use href="#i-spark"/></svg>Journiq</button>
+  <a href="#stress"><svg class="ic"><use href="#i-case"/></svg>Readiness</a>
+  <a href="#faq"><svg class="ic"><use href="#i-user"/></svg>FAQ</a>
+</nav>
+<a class="mobile-sticky-cta" href="#stress">Try the free visa readiness check</a>
+
+<!-- Journiq side-panel chatbot (coming soon) -->
+<button class="jq-fab" id="jqFab" type="button" aria-haspopup="dialog" aria-controls="jqPanel" aria-expanded="false">
+  <span class="jq-fab-ic" aria-hidden="true">✦</span>
+  <span class="jq-fab-label">Ask Journiq</span>
+  <span class="jq-bubble" id="jqBubble" role="status">Coming soon</span>
+</button>
+<div class="jq-scrim" id="jqScrim" hidden></div>
+<aside class="jq-panel" id="jqPanel" role="dialog" aria-modal="false" aria-label="Ask Journiq" aria-hidden="true">
+  <header class="jq-head">
+    <span class="jq-brand"><span class="jq-dot" aria-hidden="true">✦</span> Journiq</span>
+    <span class="jq-pill">Coming soon</span>
+    <button class="jq-close" id="jqClose" type="button" aria-label="Close Journiq">✕</button>
+  </header>
+  <div class="jq-body">
+    <div class="jq-msg jq-bot">Hi, I’m <b>Journiq</b> — your visa &amp; travel copilot.</div>
+    <div class="jq-soon-card">
+      <div class="jq-soon-badge">✦ Coming soon</div>
+      <p>Live chat with Journiq isn’t switched on yet. In the meantime, run the free visa readiness check — it’s live now.</p>
+      <a class="btn btn-hero jq-soon-cta" href="#stress" data-action="journiq-close">Check my visa readiness →</a>
+    </div>
+  </div>
+  <div class="jq-compose">
+    <input class="jq-input" type="text" placeholder="Ask Journiq anything… (coming soon)" disabled aria-disabled="true" aria-label="Ask Journiq (coming soon)">
+    <button class="jq-send" type="button" disabled aria-disabled="true" aria-label="Send (coming soon)">➤</button>
+  </div>
+</aside>
+
+<!-- destination page overlay -->
+<div class="dpage" id="dpage"><button class="dclose" type="button" data-action="close-dest">✕</button><div class="dpage-in" id="dpageIn"></div></div>
+
+<script src="/assets/home-ui.js?v=20261110d"></script>
+
+<script src="/assets/home-spatial.js?v=20261110"></script>
+<script src="/assets/home-nav.js?v=20261110"></script>
+<script src="/assets/minisearch.js?v=20261110a"></script>
+<script src="/assets/api-config.js?v=20261111a"></script>
+<script src="/assets/home-engine.js?v=20261111h"></script>
+<script src="/assets/home-form.js?v=20261111d"></script>
+<script src="/assets/analytics-config.js" defer></script>
+<script src="/assets/privacy-controls.js" defer></script>
+<script src="/assets/home-journiq.js?v=20261111b"></script>
+</body>
+</html>

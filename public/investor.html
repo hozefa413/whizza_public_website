@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whizza — Investor Overview</title>
+<meta name="description" content="Whizza — the readiness and evidence-intelligence layer for global migration. Investor overview.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080C18; --bg2:#0B1122; --panel:#111A33; --panel2:#0E1630; --raise:#16203F;
+  --ink:#ECF1FF; --mut:#9EABD2; --mut2:#6B78A4; --line:rgba(150,170,255,.14); --line2:rgba(150,170,255,.08);
+  --jade:#35D0A6; --teal:#2BB3A0; --indigo:#7E89FF; --sky:#44C7F0; --amber:#FFB55C; --coral:#FF7E9C;
+  --aurora:linear-gradient(110deg,#7E89FF,#44C7F0 52%,#35D0A6);
+  --disp:'Archivo',system-ui,sans-serif; --body:'Source Sans 3',system-ui,sans-serif;
+  --container:1180px; --gutter:clamp(18px,4vw,44px); --r:16px; --r-lg:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:
+  radial-gradient(1100px 600px at 82% -8%,rgba(126,137,255,.14),transparent 60%),
+  radial-gradient(900px 560px at -5% 12%,rgba(53,208,166,.10),transparent 55%),var(--bg);
+  color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+p{text-wrap:pretty;color:var(--mut)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--container);margin:0 auto;padding-inline:var(--gutter)}
+.grad{background:var(--aurora);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-family:var(--disp);font-weight:700;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--jade)}
+.sec{padding-block:clamp(44px,6vw,80px);position:relative}
+.sec-head{max-width:760px;margin-bottom:clamp(26px,3.4vw,42px)}
+.sec-head h2{font-size:clamp(1.7rem,1.2rem + 2vw,2.8rem);margin-top:12px}
+.sec-head p{margin-top:14px;font-size:1.08rem;max-width:62ch}
+.mono{font-variant-numeric:tabular-nums}
+
+/* confidential bar */
+.conf{background:rgba(255,181,92,.08);border-bottom:1px solid rgba(255,181,92,.2);color:var(--amber);
+  font-size:.78rem;font-weight:700;letter-spacing:.06em;text-align:center;padding:7px 12px}
+
+/* topbar */
+.top{position:sticky;top:0;z-index:40;background:rgba(8,12,24,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
+.top-in{max-width:var(--container);margin:0 auto;padding:13px var(--gutter);display:flex;align-items:center;gap:14px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--disp);font-weight:900;font-size:1.25rem;letter-spacing:-.01em}
+.brand .m{width:28px;height:28px;border-radius:8px;background:var(--aurora);display:grid;place-items:center;color:#06121f;font-weight:900;box-shadow:0 6px 16px rgba(68,199,240,.3)}
+.brand .iq{font-size:.52em;font-weight:900;letter-spacing:.08em;background:var(--aurora);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top .tag{font-size:.82rem;font-weight:700;color:var(--mut2);border-left:1px solid var(--line);padding-left:14px}
+.top .right{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:.88rem}
+.top .right a{color:var(--mut);font-weight:600}
+.top .right a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:.5em;font-family:var(--body);font-weight:700;font-size:.92rem;
+  padding:.72em 1.25em;border-radius:11px;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.btn-primary{background:var(--aurora);color:#061020;box-shadow:0 8px 22px rgba(68,199,240,.26)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(68,199,240,.4)}
+.btn-line{border:1.5px solid var(--line);color:var(--ink);background:transparent}
+.btn-line:hover{border-color:var(--jade);color:var(--jade);transform:translateY(-2px)}
+
+/* hero */
+.hero{padding-block:clamp(44px,6vw,80px) clamp(30px,4vw,54px)}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:.6em}
+.hero h1{font-size:clamp(2.3rem,1.5rem + 3.4vw,4rem);margin:16px 0 0;max-width:16ch}
+.hero .sub{font-size:clamp(1.05rem,1rem + .5vw,1.35rem);color:var(--mut);max-width:60ch;margin-top:20px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.metric{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);padding:18px 20px}
+.metric .v{font-family:var(--disp);font-weight:800;font-size:1.9rem;letter-spacing:-.02em;line-height:1}
+.metric .l{font-size:.8rem;color:var(--mut2);font-weight:600;margin-top:8px}
+.ph{color:var(--amber);border-bottom:1.5px dashed rgba(255,181,92,.45);cursor:help}
+
+/* generic card + grids */
+.card{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);padding:clamp(20px,2.4vw,26px)}
+.card.raise{background:linear-gradient(180deg,var(--raise),var(--panel))}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,22px)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,22px)}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.icontile{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(53,208,166,.12);color:var(--jade);margin-bottom:14px}
+.icontile svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.2rem;margin-bottom:8px}
+.card p{font-size:.97rem}
+.chip{display:inline-flex;align-items:center;gap:.4em;font-size:.76rem;font-weight:700;padding:.3em .8em;border-radius:99px;
+  background:rgba(126,137,255,.12);color:var(--indigo)}
+.lead-in{font-size:1.06rem;color:var(--mut);max-width:64ch}
+.pt{display:flex;gap:11px;align-items:flex-start;padding:9px 0}
+.pt svg{width:19px;height:19px;stroke:var(--jade);stroke-width:2;fill:none;flex:none;margin-top:3px}
+.pt b{color:var(--ink);font-weight:700}
+.divider{height:1px;background:var(--line2);margin-block:clamp(10px,2vw,18px)}
+
+/* problem band */
+.band{background:var(--bg2);border-block:1px solid var(--line2)}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+.bigstat .v{font-family:var(--disp);font-weight:900;font-size:clamp(2rem,4vw,3rem);line-height:1}
+.bigstat .l{color:var(--mut);font-size:.95rem;margin-top:8px}
+
+/* market TSAM */
+.tsam{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,3vw,40px);align-items:center}
+.rings{position:relative;aspect-ratio:1;max-width:360px;margin-inline:auto;width:100%}
+.ring{position:absolute;border-radius:50%;display:grid;align-content:start;justify-items:center;text-align:center;
+  border:1px solid var(--line);padding-top:16px}
+.ring .rv{font-family:var(--disp);font-weight:800;font-size:1.1rem}
+.ring .rl{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut2);font-weight:700}
+.r-tam{inset:0;background:rgba(126,137,255,.07)}
+.r-sam{inset:16%;background:rgba(68,199,240,.08)}
+.r-som{inset:34%;background:rgba(53,208,166,.12)}
+
+/* model / moat lists */
+.model-col h3{font-size:1.15rem;display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.model-col .tag2{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.25em .6em;border-radius:6px}
+.tag-b2c{background:rgba(53,208,166,.14);color:var(--jade)} .tag-b2b{background:rgba(126,137,255,.14);color:var(--indigo)}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+.road .r{position:relative;padding-top:22px}
+.road .r::before{content:'';position:absolute;top:5px;left:0;width:12px;height:12px;border-radius:50%;background:var(--jade);box-shadow:0 0 0 4px rgba(53,208,166,.18)}
+.road .r:not(:last-child)::after{content:'';position:absolute;top:10px;left:16px;right:-8px;height:2px;background:var(--line)}
+.road .when{font-family:var(--disp);font-weight:800;font-size:.82rem;color:var(--jade);letter-spacing:.04em}
+.road h4{font-size:1.02rem;margin:6px 0 6px}
+.road p{font-size:.88rem}
+
+/* ask / contact */
+.ask{background:linear-gradient(160deg,#101A36,#0B1326);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:clamp(26px,4vw,48px);text-align:center;position:relative;overflow:hidden}
+.ask h2{font-size:clamp(1.6rem,1.2rem + 2vw,2.6rem)}
+.ask .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+
+.footer{border-top:1px solid var(--line2);padding-block:28px;color:var(--mut2);font-size:.85rem}
+.footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.note{background:rgba(126,137,255,.06);border:1px solid var(--line2);border-radius:12px;padding:12px 16px;font-size:.82rem;color:var(--mut2);margin-top:22px}
+
+@media (max-width:900px){
+  .metrics,.g4,.road{grid-template-columns:1fr 1fr}
+  .g3,.stat-row{grid-template-columns:1fr}
+  .tsam{grid-template-columns:1fr;gap:24px}
+  .top .tag{display:none}
+}
+@media (max-width:560px){
+  .metrics,.g2,.g4,.road{grid-template-columns:1fr}
+  .road .r::after{display:none}
+  .top .right a{display:none}
+}
+</style>
+</head>
+<body>
+<div class="conf">● Confidential — Investor Overview · not for distribution · figures marked <span style="color:#FFC98A">⟨amber⟩</span> are placeholders to be filled with validated data</div>
+
+<header class="top">
+  <div class="top-in">
+    <a href="#top" class="brand"><span class="m">W</span>Whizza<span class="iq">IQ</span></a>
+    <span class="tag">Investor Overview</span>
+    <div class="right">
+      <a href="#model">Model</a>
+      <a href="#market">Market</a>
+      <a href="#moat">Moat</a>
+      <a href="#ask" class="btn btn-primary" style="padding:.55em 1em">Request the deck</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="sec hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="grad">Readiness &amp; evidence intelligence for global migration</span></span>
+    <h1>The intelligence layer that tells you where your case stands <span class="grad">before you apply.</span></h1>
+    <p class="sub">Every year, millions commit money and time to visa applications without knowing whether their evidence actually holds together. Whizza reads a case the way a reviewer will — requirements, documents, consistency and gaps — and turns uncertainty into a clear, defensible next step. For applicants, and for the agencies who prepare them.</p>
+    <div class="cta">
+      <a href="#ask" class="btn btn-primary">Request the full deck <span aria-hidden="true">→</span></a>
+      <a href="/" class="btn btn-line">See the live product</a>
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="v grad"><span class="ph" title="placeholder">⟨$X⟩</span></div><div class="l">Raising this round</div></div>
+      <div class="metric"><div class="v"><span class="ph" title="placeholder">⟨N⟩</span></div><div class="l">Waitlist / early users</div></div>
+      <div class="metric"><div class="v"><span class="ph" title="placeholder">⟨4⟩</span></div><div class="l">Rule packs live · UK·Schengen·JP·UAE</div></div>
+      <div class="metric"><div class="v"><span class="ph" title="placeholder">⟨N⟩</span></div><div class="l">Agencies in pilot</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="sec band" id="problem">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">The problem</span><h2>People apply blind — and pay for it.</h2>
+      <p>A visa application is high-stakes and irreversible: fees are non-refundable, a refusal follows you for years, and the system gives no feedback until it's too late. The market is crowded with tools that move applications <em>faster</em> — none answer the only question that decides the outcome: <b>does this case actually hold together?</b></p>
+    </div>
+    <div class="stat-row">
+      <div class="card bigstat"><div class="v grad"><span class="ph" title="placeholder">⟨$X⟩</span></div><div class="l">Spent per application — fees, agents, travel — often before anyone checks readiness.</div></div>
+      <div class="card bigstat"><div class="v"><span class="ph" title="placeholder">⟨X%⟩</span></div><div class="l">of refusals trace to evidence that was inconsistent, insufficient or unexplained — not ineligibility.</div></div>
+      <div class="card bigstat"><div class="v"><span class="ph" title="placeholder">⟨X⟩</span></div><div class="l">rule changes a year across major routes — forum advice and agent memory fall out of date.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="sec" id="solution">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">The solution</span><h2>A deterministic engine that reads the whole case.</h2>
+      <p>Whizza connects an applicant's circumstances, their documents and the applicable requirements into one living model — the <b>Case Map</b> — then explains, in plain words, every question the file will raise and how to resolve it. Deterministic checks decide; AI only reads and narrates. Every finding is traceable to a document, a page and an official rule.</p>
+    </div>
+    <div class="g3">
+      <div class="card"><span class="icontile"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><h3>Evidence intelligence</h3><p>Reads each document, extracts the facts, and checks them against the requirements — and against each other for consistency.</p></div>
+      <div class="card"><span class="icontile"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.3"/><circle cx="18" cy="7" r="2.3"/><circle cx="12" cy="17" r="2.3"/><path d="M8 7l8 .6M7.5 8l3.5 7M16.5 9l-3.5 6"/></svg></span><h3>The Case Map</h3><p>A connected, explainable view of where a case is supported, where it needs attention, and what to do next.</p></div>
+      <div class="card"><span class="icontile"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M4 12v6a2 2 0 0 0 2 2h12"/></svg></span><h3>Provenance by design</h3><p>Same case + same pinned rule pack = same findings. No black-box score — explainable and audit-ready, which is what regulators and agencies require.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT / TWO-SIDED -->
+<section class="sec band" id="product">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">The product</span><h2>One engine. Two sides of the market.</h2></div>
+    <div class="g2">
+      <div class="card raise">
+        <span class="chip" style="background:rgba(53,208,166,.14);color:var(--jade)">B2C · Applicants</span>
+        <h3 style="margin-top:12px">The free readiness check</h3>
+        <p>A live stress test that reads a traveller's case and shows exactly what's ready and what to fix — no account, nothing leaves the browser. The free tier earns trust; the paid deep review verifies real documents.</p>
+        <div class="divider"></div>
+        <div class="pt"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span>Freemium → paid document review &amp; monitoring</span></div>
+        <div class="pt"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span>High-intent, self-qualifying top of funnel</span></div>
+      </div>
+      <div class="card raise">
+        <span class="chip">B2B · Agencies &amp; mobility teams</span>
+        <h3 style="margin-top:12px">The case-preparation platform</h3>
+        <p>Intake, document collection, evidence intelligence and consultant review in one structured workflow — so agencies move beyond document collection to the <b>quality</b> of every case, and scale without adding risk.</p>
+        <div class="divider"></div>
+        <div class="pt"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span>Per-seat SaaS + per-case pricing</span></div>
+        <div class="pt"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span>B2C applicants convert into agency pipeline</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY NOW -->
+<section class="sec" id="whynow">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Why now</span><h2>The window just opened.</h2></div>
+    <div class="g3">
+      <div class="card"><span class="icontile"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></span><h3>AI can finally read documents</h3><p>Reliable extraction + reasoning over messy real-world evidence is newly possible — and newly cheap enough to run per case.</p></div>
+      <div class="card"><span class="icontile"><svg viewBox="0 0 24 24"><path d="M5 21V8l7-4 7 4v13M9 21v-6h6v6"/></svg></span><h3>Rules are digitising</h3><p>Immigration requirements are increasingly structured and source-linkable — making a deterministic, provenance-first engine defensible.</p></div>
+      <div class="card"><span class="icontile"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/><circle cx="12" cy="12" r="9"/></svg></span><h3>Mobility is growing</h3><p>Cross-border study, work and travel keep rising, while scrutiny and refusal rates tighten — demand for readiness grows on both.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section class="sec band" id="market">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Market</span><h2>A large, recurring, underserved spend.</h2>
+      <p>Applicants and agencies already pay for fragments — agents, fixers, appointment services, probability "scores." Whizza captures the decision layer above all of them. Figures below are an <b>illustrative framework</b>; insert your validated bottom-up model.</p>
+    </div>
+    <div class="tsam">
+      <div class="rings" role="img" aria-label="TAM, SAM, SOM nested market rings — values are placeholders">
+        <div class="ring r-tam"><span class="rl">TAM</span><span class="rv ph">⟨$X B⟩</span></div>
+        <div class="ring r-sam"><span class="rl">SAM</span><span class="rv ph">⟨$X B⟩</span></div>
+        <div class="ring r-som"><span class="rl">SOM</span><span class="rv ph">⟨$X M⟩</span></div>
+      </div>
+      <div>
+        <div class="pt"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div><b>TAM — global visa &amp; migration preparation.</b> All applicants + agencies worldwide preparing study, work, visit and settlement cases.</div></div>
+        <div class="pt"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div><b>SAM — priority corridors &amp; routes.</b> The nationalities × destinations covered by live, verified rule packs (UK, Schengen, Japan, UAE today; expanding).</div></div>
+        <div class="pt"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div><b>SOM — reachable in 24–36 months.</b> Early B2C paid conversions + initial agency pilots in the launch corridors.</div></div>
+        <div class="note">Replace ⟨placeholders⟩ with a bottom-up model (applicants × conversion × ARPU, and agencies × seats × per-case). Do not publish unsourced figures.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS MODEL -->
+<section class="sec" id="model">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Business model</span><h2>Two revenue engines that feed each other.</h2></div>
+    <div class="g2">
+      <div class="card model-col">
+        <h3><span class="tag2 tag-b2c">B2C</span> Applicants</h3>
+        <div class="pt"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><div><b>Free readiness check</b> — trust-building, self-qualifying top of funnel.</div></div>
+        <div class="pt"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><div><b>Paid deep review</b> — verify real documents, fix list, re-checks and monitoring.</div></div>
+        <div class="pt"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><div><b>Warm handoff</b> — complex cases routed to partner agencies (referral economics).</div></div>
+      </div>
+      <div class="card model-col">
+        <h3><span class="tag2 tag-b2b">B2B</span> Agencies &amp; mobility teams</h3>
+        <div class="pt"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><div><b>Per-seat SaaS</b> — the case-preparation workspace for consultants.</div></div>
+        <div class="pt"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><div><b>Per-case intelligence</b> — usage-based evidence analysis at scale.</div></div>
+        <div class="pt"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><div><b>Expansion</b> — new corridors unlock new agency segments with the same engine.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOAT -->
+<section class="sec band" id="moat">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Defensibility</span><h2>Why this compounds.</h2></div>
+    <div class="g4">
+      <div class="card"><span class="icontile"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 7.8-8 9-4.5-1.2-8-4-8-9V7z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg></span><h3>Verified rule packs</h3><p>Researched, dated, source-linked. Hard to assemble, costly to keep current — a growing proprietary asset.</p></div>
+      <div class="card"><span class="icontile"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.3"/><circle cx="18" cy="7" r="2.3"/><circle cx="12" cy="17" r="2.3"/><path d="M8 7l8 .6M7.5 8l3.5 7M16.5 9l-3.5 6"/></svg></span><h3>Evidence graph</h3><p>Every verified case sharpens extraction and consistency checks. Data advantage that competitors can't buy.</p></div>
+      <div class="card"><span class="icontile"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M4 12v6a2 2 0 0 0 2 2h12"/></svg></span><h3>Explainable by design</h3><p>Deterministic + provenance = defensible to regulators and agencies, where black-box scores are a liability.</p></div>
+      <div class="card"><span class="icontile"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M15 9a3 3 0 1 0 0-6M4 20a5 5 0 0 1 10 0M14 20a5 5 0 0 1 6-4"/></svg></span><h3>Two-sided network</h3><p>Applicants feed agency pipeline; agencies deepen coverage. Each side makes the other more valuable.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACTION + ROADMAP -->
+<section class="sec" id="traction">
+  <div class="wrap">
+    <div class="g2" style="align-items:start">
+      <div>
+        <span class="eyebrow">Traction</span>
+        <h2 style="font-size:clamp(1.5rem,1.2rem + 1.6vw,2.2rem);margin:12px 0 16px">Built, live, and in market.</h2>
+        <div class="pt"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><div><b>Working product</b> — live rule engine + Case Map + agency workspace (not slideware).</div></div>
+        <div class="pt"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><div><b>4 rule packs live</b> — UK, Schengen, Japan, UAE, source-linked and dated.</div></div>
+        <div class="pt"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><div><span class="ph">⟨waitlist N⟩</span> signups · <span class="ph">⟨N⟩</span> agencies in pilot · <span class="ph">⟨conversion %⟩</span> free→paid.</div></div>
+        <div class="note">Fill the ⟨placeholders⟩ with real numbers before any external send. Claims must be defensible.</div>
+      </div>
+      <div>
+        <span class="eyebrow">Roadmap</span>
+        <h2 style="font-size:clamp(1.5rem,1.2rem + 1.6vw,2.2rem);margin:12px 0 18px">From visa readiness to every journey.</h2>
+        <div class="road">
+          <div class="r"><div class="when">Now</div><h4>Launch corridors</h4><p>B2C readiness + first agency pilots on live packs.</p></div>
+          <div class="r"><div class="when">Next</div><h4>Deep review</h4><p>Paid document verification &amp; monitoring; agency GA.</p></div>
+          <div class="r"><div class="when">Then</div><h4>Corridor expansion</h4><p>More nationalities × destinations; new agency segments.</p></div>
+          <div class="r"><div class="when">Vision</div><h4>The readiness layer</h4><p>The default intelligence layer for global mobility.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ASK -->
+<section class="sec" id="ask">
+  <div class="wrap">
+    <div class="ask">
+      <span class="eyebrow"><span class="grad">The ask</span></span>
+      <h2 style="margin-top:12px">Raising <span class="ph">⟨$X⟩</span> to turn a working engine into a category.</h2>
+      <p class="lead-in" style="margin:14px auto 0">Capital goes to <span class="ph">⟨rule-pack coverage⟩</span>, <span class="ph">⟨B2C growth⟩</span> and <span class="ph">⟨agency go-to-market⟩</span>. Target milestones over <span class="ph">⟨N⟩</span> months: <span class="ph">⟨ARR / corridors / agencies⟩</span>.</p>
+      <div class="cta">
+        <a href="mailto:info@whizzaiq.com?subject=Whizza%20investor%20deck" class="btn btn-primary">Request the full deck <span aria-hidden="true">→</span></a>
+        <a href="mailto:info@whizzaiq.com?subject=Intro%20call" class="btn btn-line">Book an intro call</a>
+      </div>
+      <p class="note" style="display:inline-block;margin-top:22px">Whizza is an independent technology platform. It does not issue visas, make immigration decisions, or guarantee outcomes. No forward-looking statement here is a promise of results.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© 2026 Whizza · Confidential investor overview · <a href="mailto:info@whizzaiq.com" style="color:var(--jade)">info@whizzaiq.com</a></span>
+    <span>Know where you stand before you apply.</span>
+  </div>
+</footer>
+</body>
+</html>

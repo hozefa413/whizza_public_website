@@ -1,0 +1,111 @@
+/* Brand typeface — loaded on every page so all pages share the identity.
+   Source Serif 4 (headings) + Source Sans 3 (body/UI). */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700;800;900&display=swap');
+
+/* App-wide line-wrap hygiene: no stray orphan words, balanced short copy.
+   Loaded on every page, so it governs headings and leads site-wide. */
+h1, h2, h3, h4, .h-xl, .h-lg, .h-sm, .eyebrow { text-wrap: balance; }
+.lead, blockquote, figcaption, .hero-trust { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+.site-cookie-banner {
+  position: fixed;
+  z-index: 10000;
+  right: 16px;
+  bottom: 16px;
+  width: min(680px, calc(100vw - 32px));
+  padding: 18px;
+  border: 1px solid rgba(28, 38, 92, .18);
+  border-radius: 16px;
+  background: #fff;
+  color: #111631;
+  box-shadow: 0 18px 55px rgba(17, 22, 49, .24);
+  font: 14px/1.5 system-ui, sans-serif;
+}
+.site-cookie-banner[hidden] { display: none; }
+.site-cookie-manage {
+  position: fixed;
+  z-index: 9998;
+  bottom: 12px;
+  left: 12px;
+  padding: 7px 10px;
+  border: 1px solid rgba(28, 38, 92, .3);
+  border-radius: 999px;
+  background: #fff;
+  color: #353d62;
+  font: 12px/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+.site-cookie-banner p { margin: 6px 0 14px; color: #3D466E; }
+.site-cookie-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.site-cookie-actions button,
+.site-cookie-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #5B53F5;
+  border-radius: 999px;
+  background: #5B53F5;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.site-cookie-actions button[data-cookie-reject] {
+  background: #fff;
+  color: #353d62;
+  border-color: #b7bdd3;
+}
+.site-legal-links { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+.site-legal-links a, .site-legal-links button { text-decoration: underline; text-underline-offset: 3px; }
+.site-legal-links button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.mobile-sticky-cta { display: none; }
+.legal-page {
+  min-height: 100vh;
+  padding: 48px 20px;
+  background: #F6F8FE;
+  color: #111631;
+  font: 16px/1.7 "Source Sans 3", system-ui, sans-serif;
+}
+.legal-page main { width: min(820px, 100%); margin: 0 auto; }
+.legal-page h1, .legal-page h2 { line-height: 1.2; margin: 1.5em 0 .5em; font-family: "Archivo", system-ui, sans-serif; }
+.legal-page h1 { margin-top: 0; font-size: clamp(1.7rem, 1.1rem + 1.6vw, 2.4rem); text-wrap: balance; }
+.legal-page p, .legal-page ul { margin: 0 0 1em; }
+.legal-page a { color: #5B53F5; text-decoration: underline; }
+.legal-draft {
+  padding: 12px 14px;
+  border-left: 4px solid #9C610B;
+  background: #FFF4DC;
+  color: #563600;
+}
+@media (max-width: 760px) {
+  .mobile-sticky-cta {
+    position: fixed;
+    z-index: 80;
+    right: 14px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    left: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: linear-gradient(110deg, #635BFF, #2BB3EC 55%, #00BFA0);
+    box-shadow: 0 8px 26px rgba(14, 89, 150, .28);
+    color: #052029;
+    font: 700 15px/1.2 system-ui, sans-serif;
+    text-decoration: none;
+  }
+  .site-cookie-banner { right: 10px; bottom: 10px; width: calc(100vw - 20px); }
+  .site-cookie-manage { bottom: calc(136px + env(safe-area-inset-bottom)); }
+}

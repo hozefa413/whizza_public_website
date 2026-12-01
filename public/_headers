@@ -1,0 +1,35 @@
+# Security + caching headers (Cloudflare Pages reads this file).
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https:; upgrade-insecure-requests
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000
+
+# HTML: always revalidate so content updates appear immediately.
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Deploy-time config: must revalidate so production API URL / survey switch
+# changes take effect on the next load instead of being cached stale.
+/assets/api-config.js
+  Cache-Control: public, max-age=0, must-revalidate
+/assets/analytics-config.js
+  Cache-Control: public, max-age=0, must-revalidate
+/assets/portal-config.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Static media rarely changes — cache hard for a year.
+/assets/*.png
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*.svg
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
