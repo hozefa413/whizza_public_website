@@ -12,7 +12,6 @@ readiness checklist and launch gates.
 | File | What it is |
 |---|---|
 | `index.html` | The public marketing website. |
-| `portal.html` | Redirects to the configured B2C customer portal. |
 | `404.html` | Friendly "page not found". |
 | `privacy.html`, `terms.html` | Public privacy and terms drafts. |
 | `thank-you.html` | Survey submission confirmation page. |
@@ -22,14 +21,15 @@ readiness checklist and launch gates.
 | `survey.html` | Product survey page linked from the main website. |
 | `assets/` | Shared readiness styles, survey styles and scripts, configuration, and site icons. |
 | `assets/api-config.js` | Core API URL for survey submissions. |
-| `assets/portal-config.js` | B2C customer portal URL used by product links. |
-| `vercel.json` in this project directory | Configures `public/` as static output and applies the site's redirects and headers. |
+| `vercel.json` in this project directory | Configures `public/` as static output and applies the site's redirects, security headers, and caching. |
 | `.nojekyll` | Makes GitHub Pages serve files as-is. |
 
 Before deployment, set `window.WHIZZA_CORE_API_BASE_URL` in
 `public/assets/api-config.js` (or configure a same-origin `/api` reverse proxy),
-set `window.WHIZZA_B2C_PORTAL_URL` in `public/assets/portal-config.js`, and add
-the public website origin to the core API's exact CORS allowlist. Survey
+and add the public website origin to the core API's exact CORS allowlist. The
+current live build (`index.html`) does not link a B2C portal; the portal link
+and its `portal-config.js` (`window.WHIZZA_B2C_PORTAL_URL`) ship with the
+next-gen design (`v3.html`) and are added when that portal goes live. Survey
 submissions are sent to `POST /api/public/submissions` and stored by the core
 API in PostgreSQL. There is no Google Sheets or Apps Script submission
 integration. Historical spreadsheet responses, if any, have not been imported.

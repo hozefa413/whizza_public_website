@@ -14,5 +14,3 @@ jobs:
         with:
           node-version: 22
       - run: npm run check
-      - run: npm --prefix core-api run check
-      - run: npm --prefix b2b-app run check

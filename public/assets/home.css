@@ -580,10 +580,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 #destGrid .dcard .dscene svg{height:100%!important}
 #destGrid .dcard{display:flex;flex-direction:column}
 #destGrid .dcard .go{margin-top:auto}
-#destGrid .dcard .drow{flex-wrap:nowrap}
-#destGrid .dcard .dchip{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:560px){#destGrid .dcard .drow{flex-wrap:wrap}
-#destGrid .dcard .dchip{white-space:normal;overflow:visible;text-overflow:clip}}
+#destGrid .dcard .drow{flex-wrap:wrap}
+/* Never clip the data: chips size to content and wrap to a new line instead of
+   truncating values like "£135" or "Up to 6 months". */
+#destGrid .dcard .dchip{min-width:0;max-width:100%;white-space:normal;overflow:visible;
+  text-overflow:clip;line-height:1.25;overflow-wrap:anywhere}
+#destGrid .dcard .dchip i{flex:none}
 .bWmark{position:relative;display:inline-block;background:linear-gradient(115deg,#5B53F5 10%,#2BB3EC 60%,#00806E 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bWorbit{position:absolute;left:50%;top:42%;width:2.1em;height:2.1em;margin:-1.05em 0 0 -1.05em;transform:rotate(-32deg) scaleY(.46);pointer-events:none}
 .bWspin{position:absolute;inset:0;animation:bwSpin 5s linear infinite}

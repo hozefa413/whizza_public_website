@@ -4,9 +4,9 @@ This repository groups the Whizza project's separately deployable modules:
 
 | Path | Responsibility |
 |---|---|
-| `public-website/` (repository root here) | Public marketing website, SEO/legal pages, and survey client. Static assets are under `public/`. Its `portal.html` is the consumer entry point that redirects to the deployed B2C portal. |
+| `public-website/` (repository root here) | Public marketing website, SEO/legal pages, and survey client. Static assets are under `public/`. The consumer entry point (B2C portal link) ships with the next-gen design (`v3.html`) and is wired when that portal goes live. |
 | `core-api/` | Shared PostgreSQL API, migrations, shared packages, and infrastructure. Consumed by both channel apps; serves no frontend itself. |
-| `b2c-app/` | B2C self-serve **customer journey portal** (frontend); the consumer-facing counterpart of the B2B app, reached from the public site via `portal.html`. |
+| `b2c-app/` | B2C self-serve **customer journey portal** (frontend); the consumer-facing counterpart of the B2B app, linked from the public site once the portal URL is wired in the next-gen design. |
 | `b2b-app/` | Subscription-based B2B agency workspace frontend and its internal documentation. |
 | `whizza-engine/` | Channel-agnostic AI readiness engine (rules + ML + LLM) consumed by both B2C and B2B. |
 
@@ -19,23 +19,30 @@ Use [`LAUNCH-READINESS.md`](LAUNCH-READINESS.md) for the public site's
 production launch plan and [`SECURITY-ARCHITECTURE.md`](SECURITY-ARCHITECTURE.md)
 for the GoDaddy deployment boundary, WAF controls, and future backend design.
 
-Run the syntax checks from the repository root:
+The public website is a **self-contained, independently deployable package**:
+it has no build step or framework, needs no sibling module to run, and never
+calls another module's services at build time. Run it on its own dedicated port
+(8799, so it never collides with `b2c-app` on 8900 or the OCR tools on 8901):
 
 ```sh
-npm run check
+npm run dev      # serve public/ on http://localhost:8799 (clean URLs, like Vercel)
+npm run check    # syntax + inline-script checks for this package only
+npm run build    # static site: runs check (there is nothing to compile)
+```
+
+When working from the full Whizza monorepo, each module is checked on its own:
+
+```sh
+npm --prefix public-website run check
 npm --prefix core-api run check
 npm --prefix b2b-app run check
 ```
-
-The public website has **no build step or framework**. Its static files are
-served as-is.
 
 ## Public website contents
 
 | File | What it is |
 |---|---|
 | `index.html` | **The marketing website.** One self-contained file — all CSS, JS and graphics are inline. |
-| `portal.html` | Redirects to the configured B2C customer portal; shows an unavailable notice until its URL is set. |
 | `survey.html` | The product survey page, linked from the website. |
 | `waitlist.html` | Lightweight early-access waitlist sign-up page (`/waitlist`). |
 | `assets/waitlist.js` | Waitlist behaviour: validation and submission (`type=waitlist`). |
