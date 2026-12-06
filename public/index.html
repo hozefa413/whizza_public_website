@@ -930,8 +930,8 @@
       <p class="lead">The rule-based stress test is free for everyone. Unlock the AI engine &mdash; Officer Lens, cross-document reasoning, the evidence graph &mdash; when you&rsquo;re ready to submit.</p>
       <div style="display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:16px">
         <div class="bill-toggle" role="tablist" aria-label="Billing scope">
-          <button id="bt-ind" class="on" aria-selected="true" onclick="setBilling('ind')">Individual</button>
-          <button id="bt-fam" aria-selected="false" onclick="setBilling('fam')">Family &middot; up to 4</button>
+          <button id="bt-ind" class="on" type="button" aria-selected="true" data-billing="ind">Individual</button>
+          <button id="bt-fam" type="button" aria-selected="false" data-billing="fam">Family &middot; up to 4</button>
         </div>
         <div style="font-size:.8rem;color:var(--mut)">One-off per application &middot; no subscription, no auto-renew</div>
       </div>
@@ -1012,29 +1012,6 @@
     </p>
   </div>
 </section>
-<script>
-function setBilling(mode){
-  var ind=mode==='ind';
-  document.getElementById('bt-ind').classList.toggle('on',ind);
-  document.getElementById('bt-fam').classList.toggle('on',!ind);
-  document.getElementById('bt-ind').setAttribute('aria-selected',ind);
-  document.getElementById('bt-fam').setAttribute('aria-selected',!ind);
-  document.querySelectorAll('#pricing .amt').forEach(function(el){
-    el.textContent=el.getAttribute(ind?'data-p-ind':'data-p-fam');
-  });
-  ['pro','adv'].forEach(function(t){
-    var u=document.getElementById(t+'-unit'); if(u) u.textContent=ind?'/ application':'/ family';
-    var s=document.getElementById(t+'-sub');
-    if(s) s.textContent = ind
-      ? (t==='pro'?'One applicant, one full review':'One applicant, with expert support')
-      : 'Up to 4 applicants — one shared case';
-  });
-  document.querySelectorAll('#pricing .tier-save').forEach(function(el){
-    var txt=el.getAttribute(ind?'data-save-ind':'data-save-fam')||'';
-    el.textContent=txt; el.style.visibility=txt?'visible':'hidden';
-  });
-}
-</script>
 
 <!-- 19 CONTACT -->
 <section class="sec" id="contact" style="padding-top:40px">
@@ -1348,5 +1325,6 @@ function setBilling(mode){
 <script src="/assets/analytics-config.js" defer></script>
 <script src="/assets/privacy-controls.js" defer></script>
 <script src="/assets/home-journiq.js?v=20261111b"></script>
+<script src="/assets/pricing.js?v=20261206" defer></script>
 </body>
 </html>
