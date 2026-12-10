@@ -1,19 +1,12 @@
-/* ============ dynamic form renderer — the visible face of the Question Intelligence Engine ============
-   Questions are asked in Whizza's voice: travel-experience framed, warm, and
-   scenario-aware (some phrasings change with the destination/route). Engine
-   logic and facts live in home-engine.js; this file only decides how we ask. */
 (function(){
   var host=document.getElementById('engForm'); if(!host)return;
   var VAL={}, CUR_TOUCHED={};
   var CORE=['egDest','egNat','egRes','egPurpose','egSupportVisa','egEmp','egSponsor','egRefusal','egCompliance'];
 
-  /* friendly destination names for scenario-aware phrasing */
   var DESTN={uk:'the UK',schengen:'the Schengen zone',us:'the US',ca:'Canada',au:'Australia',
              jp:'Japan',sg:'Singapore',tr:'Türkiye',nz:'New Zealand',uae:'the UAE'};
   function dn(p){return DESTN[p.dest]||'your destination';}
 
-  /* Specific cities per country of residence and per destination system —
-     so the journey graph shows the real city, not a hardcoded assumption. */
   var RES_CITY={
     AE:['Dubai','Abu Dhabi','Sharjah','Al Ain','Ajman','Ras Al Khaimah'],
     IN:['Mumbai','New Delhi','Bengaluru','Hyderabad','Chennai','Kolkata','Pune','Ahmedabad','Chandigarh','Kochi'],
@@ -42,7 +35,6 @@
       cities.map(function(c){return '<option'+(VAL[id]===c?' selected':'')+'>'+c+'</option>';}).join('')+'</select></label>';
   }
 
-  /* travel-themed section headers: [title, subtitle] keyed by engine domain */
   var DOMT={
     Route:['Where to?','The shape of your journey'],
     Trip:['Your trip','How long, and what for'],
@@ -54,7 +46,6 @@
     Logistics:['Trip logistics','The bookings that back your plan']
   };
 
-  /* creative, on-brand ways of asking — {ask, hint}; either may be a fn(profile) */
   var ASK={
     egDest:{ask:'Where’s the journey taking you?',hint:'The rulebook changes completely by country — let’s start here.'},
     egNat:{ask:'Which passport will you travel on?',hint:'Your passport selects which rules apply — never your risk.'},

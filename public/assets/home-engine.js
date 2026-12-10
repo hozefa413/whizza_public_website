@@ -1,14 +1,4 @@
 
-/* ============================================================
-   WHIZZA RULE ENGINE v2.0.0 · rule packs 2026-08
-   Deterministic, client-side, zero network, zero LLM.
-   v2.0: QUESTION INTELLIGENCE ENGINE, questions are metadata
-   with trigger conditions; the case context decides what is
-   asked; currency is derived from residence; evaluators gained
-   host / refusal-depth / sponsor / employment sub-engines.
-   States: SUPPORTED / ATTENTION / UNRESOLVED · overall adds
-   INSUFFICIENT INFO. Never a score, never approval odds.
-   ============================================================ */
 var WHIZZA_ENGINE=(function(){
 'use strict';
 var VERSION='rule-engine 2.2.0';
@@ -55,11 +45,6 @@ function resolveRoute(p){
   return null;
 }
 
-/* ============================================================
-   QUESTION INTELLIGENCE ENGINE (WHIZZA_QE)
-   Every question is metadata with a trigger. The context decides
-   what exists, the form is generated, never generic.
-   ============================================================ */
 var HOME_CUR={AE:'AED',IN:'INR',PK:'PKR',BD:'BDT',LK:'LKR',NG:'NGN',EG:'EGP'};
 function ctxOf(p){
   var route=resolveRoute(p), pack=PACKS[route]||null;
@@ -69,7 +54,6 @@ function ctxOf(p){
     employed:(p.empType==='employed3'||p.empType==='employed1')};
 }
 var QPACK=[
- /* --- universal core --- */
  {id:'egDest',dom:'Route',label:'Destination',type:'select',fact:'trip.destination',
    opts:[['uk','United Kingdom'],['schengen','Schengen (France/Germany/Italy)'],['us','United States'],['ca','Canada'],['au','Australia'],['jp','Japan'],['sg','Singapore'],['tr','Türkiye'],['nz','New Zealand'],['uae','UAE']],core:true,show:function(){return true;}},
  {id:'egNat',dom:'Route',label:'Passport',type:'select',fact:'applicant.nationality',
@@ -82,21 +66,18 @@ var QPACK=[
    opts:[['no','No'],['yes','Yes, valid on my entry date']],core:true,
    show:function(p,c){return p.dest==='tr' && p.nationality!=='AE' && !!VISA_NATS[p.nationality];}},
  {id:'egDays',dom:'Trip',label:'Trip length (days)',type:'number',val:10,fact:'trip.days',show:function(p,c){return !c.home;}},
- /* --- purpose engine (family) --- */
  {id:'egHostRel',dom:'Host',label:'Who are you visiting?',type:'select',fact:'host.relationship',
    opts:[['parent','Parent / child'],['spouse','Spouse / partner'],['sibling','Sibling'],['relative','Other relative'],['friend','Friend']],
    show:function(p,c){return c.isVisa&&p.purpose==='family';}},
  {id:'egHostStatus',dom:'Host',label:'Their status there',type:'select',fact:'host.immigrationStatus',
    opts:[['citizen','Citizen / settled'],['resident','Temporary resident'],['unknown','Not sure']],
    show:function(p,c){return c.isVisa&&p.purpose==='family';}},
- /* --- financial core (visa routes) --- */
  {id:'egSalary',dom:'Money',label:'Monthly income',type:'number',val:25000,cur:'egSalaryCur',fact:'finance.income',show:function(p,c){return c.isVisa;}},
  {id:'egExpenses',dom:'Money',label:'Monthly commitments',type:'number',val:9000,fact:'finance.commitments',show:function(p,c){return c.isVisa;}},
  {id:'egSavings',dom:'Money',label:'Available savings',type:'number',val:40000,cur:'egSavingsCur',fact:'finance.savings',show:function(p,c){return !c.home;}},
  {id:'egCost',dom:'Money',label:'Trip cost estimate',type:'number',val:12000,cur:'egCostCur',fact:'trip.cost',show:function(p,c){return !c.home;}},
  {id:'egDeposit',dom:'Money',label:'Recent large deposit?',type:'select',fact:'finance.depositSource',
    opts:[['none','No unusual deposits'],['explained','Yes, with source proof'],['unexplained','Yes, no source proof yet']],show:function(p,c){return c.isVisa;}},
- /* --- funding / sponsor engine --- */
  {id:'egSponsor',dom:'Funding',label:'Who pays?',type:'select',fact:'funding.model',
    opts:[['self','Self-funded'],['family','Family sponsor'],['company','Company sponsor']],show:function(p,c){return c.isVisa;}},
  {id:'egSponsorRel',dom:'Funding',label:'Sponsor relationship',type:'select',fact:'sponsor.relationship',
@@ -110,7 +91,6 @@ var QPACK=[
    show:function(p,c){return c.isVisa&&p.sponsor!=='self';}},
  {id:'egCompanyAuth',dom:'Funding',label:'Company authorization letter',type:'check',val:true,fact:'sponsor.authorization',
    show:function(p,c){return c.isVisa&&p.sponsor==='company';}},
- /* --- applicant / employment engine --- */
  {id:'egEmp',dom:'You',label:'Employment',type:'select',fact:'applicant.employment',
    opts:[['employed3','Employed · 3+ yrs'],['employed1','Employed · under 1 yr'],['self','Self-employed'],['student','Student'],['unemployed','Not employed / homemaker / retired']],
    show:function(p,c){return c.isVisa;}},
@@ -121,7 +101,6 @@ var QPACK=[
    show:function(p,c){return c.isVisa&&p.empType==='student';}},
  {id:'egTies',dom:'You',label:'Home obligations',type:'select',fact:'applicant.homeTies',
    opts:[['some','Some (family or lease)'],['strong','Strong (dependents / property)'],['none','None to show']],show:function(p,c){return c.isVisa;}},
- /* --- history engines --- */
  {id:'egPassport',dom:'History',label:'Passport validity',type:'select',fact:'passport.validity',
    opts:[['valid6','6+ months beyond return'],['under3','Under 3 months beyond return'],['expired','Expired']],show:function(p,c){return !c.home;}},
  {id:'egCompliance',dom:'History',label:'Overstays / bans',type:'select',fact:'history.compliance',
@@ -139,7 +118,6 @@ var QPACK=[
    show:function(p,c){return c.isVisa&&p.refusal!=='none';}},
  {id:'egHistory',dom:'History',label:'Travel history',type:'select',fact:'history.travel',
    opts:[['some','Some prior travel'],['strong','Well travelled'],['none','First trip abroad']],show:function(p,c){return c.isVisa;}},
- /* --- logistics --- */
  {id:'egHotel',dom:'Logistics',label:'Accommodation booked',type:'check',val:true,fact:'trip.accommodation',show:function(p,c){return !c.home;}},
  {id:'egTicket',dom:'Logistics',label:'Return ticket',type:'check',val:true,fact:'trip.return',show:function(p,c){return !c.home;}},
  {id:'egIns',dom:'Logistics',label:'Travel insurance',type:'check',val:true,fact:'trip.insurance',show:function(p,c){return !c.home;}},
@@ -150,7 +128,6 @@ var QPACK=[
 ];
 function visibleQuestions(p){var c=ctxOf(p);return QPACK.filter(function(q){return q.show(p,c);}).map(function(q){return q.id;});}
 
-/* small helpers */
 var REQ_KIND={passport:'rule',stay:'rule',ins:'guidance',subsist:'guidance',funds:'heuristic',purpose:'consideration',
   stayplan:'consideration','return':'consideration',ties:'consideration',consistency:'heuristic',
   compliance:'consideration',refusal:'consideration',hist:'consideration',home:'rule'};
@@ -164,9 +141,6 @@ function R(id,label,state,material,trace,fix,ruleRef,missing){
     kind:kind,kindLabel:KIND_LABEL[kind]};
 }
 
-/* ============================================================
-   EVALUATORS (deterministic; each cites rule + trace + fix)
-   ============================================================ */
 function evaluateCase(p){
   var routeKey=resolveRoute(p);
   var pack=PACKS[routeKey]||null;
@@ -216,7 +190,6 @@ function evaluateCase(p){
   var curOK=(p.savingsCur in FX)&&(p.tripCostCur in FX)&&(c.lite||(p.salaryCur in FX));
   if(!curOK) errors.push('Unknown currency, the engine never silently converts');
 
-  /* PassportEvaluator */
   var pr=pack.passportRule;
   var pRuleTxt = pr==='3mo-10yr' ? 'Rule: valid ≥3 months beyond departure from Schengen AND issued within the last 10 years'
                : pr==='6mo'      ? 'Rule: valid ≥6 months on entry'
@@ -235,14 +208,12 @@ function evaluateCase(p){
     reqs.push(R('passport','Passport validity','SUPPORTED',false,[pRuleTxt,'You declared: 6+ months validity beyond return → comfortably clear'],null,pack.src));
   }
 
-  /* StayEvaluator */
   if(okDays){
     var t=['Planned stay = '+p.tripDays+' days','Route ceiling = '+pack.maxDays+' days ('+pack.name+')'];
     if(p.tripDays<=pack.maxDays) reqs.push(R('stay','Length of stay fits this route','SUPPORTED',true,t.concat([''+p.tripDays+' ≤ '+pack.maxDays+' → fits']),null,pack.src));
     else reqs.push(R('stay','Length of stay fits this route','UNRESOLVED',true,t.concat([''+p.tripDays+' > '+pack.maxDays+' → this route cannot cover your stay']),'Shorten the trip or choose a longer-stay route, this rule is binary.',pack.src));
   } else reqs.push(R('stay','Length of stay fits this route','UNRESOLVED',false,['Trip length missing or invalid, cannot assess'],'Enter your trip length.',pack.src,true));
 
-  /* FinancialEvaluator (CALC-FIN-001 / lite variant) */
   if(c.lite){
     if(okSav&&okCost&&curOK){
       var savL=toAED(p.savings,p.savingsCur), costL=toAED(p.tripCost,p.tripCostCur);
@@ -272,7 +243,6 @@ function evaluateCase(p){
     else if(sav>=cost){ fundsState='ATTENTION'; tr.push('savings cover the cost but the buffer is thin → ATTENTION'); fix='Add savings history or reduce trip cost, an officer looks for headroom, not exact change.'; }
     else if(p.sponsor!=='self'){ fundsState='ATTENTION'; tr.push('savings < cost, but a '+p.sponsor+' sponsor is declared → sponsor evidence becomes the load-bearing document'); fix='Sponsor letter + sponsor bank evidence + relationship proof.'; }
     else { fundsState='UNRESOLVED'; tr.push('savings < trip cost and self-funded → the affordability question has no answer yet'); fix='Add funds, add a sponsor, or resize the trip.'; }
-    /* SponsorEvaluator refinements */
     if(p.sponsor==='family'){
       if(p.sponsorRelation==='other'){ tr.push('Sponsor relationship: other/distant, relationship evidence must work harder'); if(fundsState==='SUPPORTED')fundsState='ATTENTION'; fix=(fix?fix+' ':'')+'Document the relationship and why they are supporting you.'; }
       else tr.push('Sponsor relationship: '+(p.sponsorRelation||'family')+', a close-family sponsor is the easiest to evidence');
@@ -284,7 +254,6 @@ function evaluateCase(p){
       if(p.companyAuth===false){ tr.push('No company authorization letter declared, sponsored business travel needs it in writing'); if(fundsState==='SUPPORTED')fundsState='ATTENTION'; fix=(fix?fix+' ':'')+'Get the authorization/expense letter from the company.'; }
       else tr.push('Company authorization declared, the funding chain is documented');
     }
-    /* deposit-source rule */
     if(p.deposit==='unexplained'){
       tr.push('Large recent deposit declared WITHOUT a documented source, officers discount funds they cannot trace');
       if(fundsState==='SUPPORTED'){ fundsState='ATTENTION'; }
@@ -306,7 +275,6 @@ function evaluateCase(p){
     reqs.push(R('funds','Funds for the trip','UNRESOLVED',false,['Cannot compute:'].concat(errors),'Complete the financial inputs, missing data never counts in your favour.',pack.src,true));
   }
 
-  /* InsuranceEvaluator */
   if(pack.insurance==='mandatory-30k'){
     reqs.push(p.insurance
       ? R('ins','Travel medical insurance (€30,000)','SUPPORTED',true,['Rule: €30k medical cover is mandatory for Schengen C','You declared: insurance in place → SUPPORTED'],null,pack.src)
@@ -319,7 +287,6 @@ function evaluateCase(p){
 
   var isVisaRoute=c.isVisa;
 
-  /* PurposeEvaluator + HostEngine */
   if(isVisaRoute){
     if(p.purpose==='tourism'){
       reqs.push(p.hotelBooked
@@ -341,7 +308,6 @@ function evaluateCase(p){
     }
   }
 
-  /* LogisticsEvaluator */
   reqs.push(p.hotelBooked
     ? R('stayplan','Somewhere to stay','SUPPORTED',false,['You declared: accommodation covers the stay'],null,pack.src)
     : R('stayplan','Somewhere to stay','ATTENTION',false,['No accommodation declared for the stay'],'Book (refundable is fine) or document your host.',pack.src));
@@ -349,7 +315,6 @@ function evaluateCase(p){
     ? R('return','Return / onward travel','SUPPORTED',false,['You declared: return or onward ticket in place'],null,pack.src)
     : R('return','Return / onward travel','ATTENTION',false,['No return/onward ticket declared'],'A booked return is the simplest exit-intent evidence there is.',pack.src));
 
-  /* EmploymentEvaluator + TiesEngine */
   if(isVisaRoute){
     var tiesBase={employed3:'SUPPORTED',employed1:'ATTENTION',self:'ATTENTION',student:'ATTENTION',unemployed:'ATTENTION'}[p.empType]||'ATTENTION';
     var tTr=[], tFix=null;
@@ -383,7 +348,6 @@ function evaluateCase(p){
     reqs.push(R('ties','Reasons to return home',tiesBase,false,tTr,tFix,pack.src));
   }
 
-  /* ConsistencyEvaluator */
   (function(){
     var issues=[];
     if(p.sponsor==='company' && p.empType==='unemployed')
@@ -400,7 +364,6 @@ function evaluateCase(p){
       reqs.push(R('consistency','Answer consistency','SUPPORTED',false,['No cross-answer conflicts among your declared facts'],null,pack.src));
   })();
 
-  /* ComplianceEvaluator */
   if(p.compliance==='ban'){
     reqs.push(R('compliance','Immigration compliance','UNRESOLVED',true,
       ['You declared an ACTIVE re-entry ban','A live ban is binary, no preparation quality changes it while it stands'],
@@ -417,7 +380,6 @@ function evaluateCase(p){
     reqs.push(R('compliance','Immigration compliance','SUPPORTED',false,['No overstays, breaches or bans declared'],null,pack.src));
   }
 
-  /* RefusalEvaluator (depth engine) */
   if(isVisaRoute){
     if(p.refusal==='none'){
       reqs.push(R('refusal','Immigration history','SUPPORTED',false,['No previous refusals declared, your story starts clean'],null,pack.src));
@@ -445,7 +407,6 @@ function evaluateCase(p){
     }
   }
 
-  /* TravelHistoryEvaluator */
   if(isVisaRoute){
     reqs.push(p.travelHistory==='none'
       ? R('hist','Travel history','ATTENTION',false,['First international application, nothing adverse, nothing supportive either'],'Everything else must carry slightly more weight; that is normal.',pack.src)
@@ -467,9 +428,6 @@ function finish(p,routeKey,pack,reqs,facts){
     disclaimer:'Readiness states describe your evidence, never the decision. All facts here are user-declared; the paid deep review verifies actual documents. Decisions are made solely by the government.'};
 }
 
-/* ============================================================
-   SELF-TEST v3, engine + question-engine + evaluator depth
-   ============================================================ */
 function selfTest(){
   var results=[],P=0,F=0;
   function T(id,desc,cond){ results.push({id:id,desc:desc,pass:!!cond}); cond?P++:F++; }
@@ -485,7 +443,6 @@ function selfTest(){
   function st(res,id){ var q=res.reqs.find(function(x){return x.id===id;}); return q?q.state:'MISSING'; }
   function vis(over){ return visibleQuestions(base(over)); }
 
-  /* GOLDEN */
   var g1=evaluateCase(base());
   T('G1','Golden IN→UK strong case = GREEN', g1.overall==='GREEN');
   T('G1b','Funds trace shows required 14,400', g1.reqs.find(function(q){return q.id==='funds';}).trace.join('|').indexOf('14,400')>-1);
@@ -505,7 +462,6 @@ function selfTest(){
   T('G7','AE resident → UAE = home, GREEN', g7.routeKey==='home' && g7.overall==='GREEN');
   T('G8','IN→UAE = eVisa route', evaluateCase(base({nationality:'IN',residence:'IN',dest:'uae'})).routeKey==='uae-evisa');
 
-  /* QUESTION INTELLIGENCE ENGINE */
   T('QE1','Tourism never asks host questions', vis().indexOf('egHostRel')===-1);
   T('QE2','Family visit asks host relationship + status', (function(){var v=vis({purpose:'family'});return v.indexOf('egHostRel')>-1&&v.indexOf('egHostStatus')>-1;})());
   T('QE3','Tourism hides the invitation question', vis().indexOf('egInvite')===-1);
@@ -531,18 +487,15 @@ function selfTest(){
   T('QE18','Result exposes context (route + question count + default currency)',
     (function(){var x=evaluateCase(base({residence:'PK',nationality:'PK'}));return x.context&&x.context.defaultCurrency==='PKR'&&x.context.questionCount>0;})());
 
-  /* HOST / PURPOSE DEPTH */
   T('H1','Family visit with unknown host status → purpose ATTENTION', st(evaluateCase(base({purpose:'family',hostStatus:'unknown'})),'purpose')==='ATTENTION');
   T('H2','Friend visit → higher evidence bar (ATTENTION even with invitation)', st(evaluateCase(base({purpose:'family',hostRelation:'friend'})),'purpose')==='ATTENTION');
   T('H3','Close-family host, status known, invitation → SUPPORTED', st(evaluateCase(base({purpose:'family'})),'purpose')==='SUPPORTED');
 
-  /* REFUSAL DEPTH */
   T('RF1','Addressed + much changed → SUPPORTED', st(evaluateCase(base({refusal:'addressed',refusalChanged:'much'})),'refusal')==='SUPPORTED');
   T('RF2','Addressed but little changed → ATTENTION (explanation ≠ answer)', st(evaluateCase(base({refusal:'addressed',refusalChanged:'little'})),'refusal')==='ATTENTION');
   T('RF3','Unaddressed recent refusal → UNRESOLVED, overall AMBER never RED',
     (function(){var x=evaluateCase(base({refusal:'unaddressed',refusalWhen:'within2y'}));return st(x,'refusal')==='UNRESOLVED'&&x.overall==='AMBER';})());
 
-  /* SPONSOR / EMPLOYMENT DEPTH */
   T('SP1','Distant sponsor relation downgrades funds to ATTENTION', st(evaluateCase(base({sponsor:'family',sponsorRelation:'other'})),'funds')==='ATTENTION');
   T('SP2','Company sponsor without authorization → funds ATTENTION', st(evaluateCase(base({sponsor:'company',companyAuth:false})),'funds')==='ATTENTION');
   T('SP3','Close-family sponsor keeps funds math unchanged', st(evaluateCase(base({sponsor:'family'})),'funds')===st(evaluateCase(base()),'funds'));
@@ -550,7 +503,6 @@ function selfTest(){
   T('EM2','Student without enrolment letter → ties ATTENTION', st(evaluateCase(base({empType:'student',enrolLetter:false})),'ties')==='ATTENTION');
   T('EM3','Unregistered self-employment keeps ATTENTION with harder fix', st(evaluateCase(base({empType:'self',bizRegistered:'no'})),'ties')==='ATTENTION');
 
-  /* NATIONALITY COVERAGE + DOCTRINE */
   T('NA1','Pakistani passport routes to the same UK visitor pack', evaluateCase(base({nationality:'PK'})).routeKey==='uk-visitor');
   T('NA2','DOCTRINE: identical profile IN vs PK → identical requirement states',
     JSON.stringify(evaluateCase(base({nationality:'PK'})).reqs.map(function(q){return q.id+q.state;}))===
@@ -561,18 +513,15 @@ function selfTest(){
     st(evaluateCase(base({nationality:'PK',salaryMonthly:1900000,salaryCur:'PKR'})),'funds')===st(evaluateCase(base()),'funds'));
   T('NA6','Unknown passport → UNKNOWN, never borrowed rules', evaluateCase(base({nationality:'XX'})).overall==='UNKNOWN');
 
-  /* INSUFFICIENT INFO GATE */
   T('II1','Missing cost = INSUFFICIENT INFO not AMBER', evaluateCase(base({tripCost:null})).overall==='INSUFFICIENT INFO');
   T('II2','Material RED beats INSUFFICIENT', evaluateCase(base({dest:'schengen',insurance:false,tripCost:null})).overall==='RED');
   T('II3','Declared-adverse UNRESOLVED stays AMBER', evaluateCase(base({savings:11000})).overall==='AMBER');
 
-  /* CONSISTENCY */
   T('CS1','Company sponsor + unemployed → consistency ATTENTION', st(evaluateCase(base({sponsor:'company',empType:'unemployed'})),'consistency')==='ATTENTION');
   T('CS2','30-day trip at 500 AED → unrealistic-cost ATTENTION', st(evaluateCase(base({tripDays:30,tripCost:500})),'consistency')==='ATTENTION');
   T('CS3','Coherent answers → consistency SUPPORTED', st(evaluateCase(base()),'consistency')==='SUPPORTED');
   T('CS4','Friend-host + family-sponsor cross-check flags for clarity', st(evaluateCase(base({purpose:'family',hostRelation:'friend',sponsor:'family'})),'consistency')==='ATTENTION');
 
-  /* DETERMINISM / METAMORPHIC */
   T('D1','Same input → identical output ×3',
     JSON.stringify(evaluateCase(base()))===JSON.stringify(evaluateCase(base())) &&
     JSON.stringify(evaluateCase(base()))===JSON.stringify(evaluateCase(base())));
@@ -582,34 +531,29 @@ function selfTest(){
     evaluateCase(base({purpose:'business'})).overall===evaluateCase(base()).overall);
   T('M2b','Business WITHOUT invitation matters', st(evaluateCase(base({purpose:'business',invitation:false})),'purpose')==='ATTENTION');
 
-  /* PASSPORT */
   T('P1','Expired passport = RED on any route', evaluateCase(base({passport:'expired'})).overall==='RED');
   T('P2','<3mo on Schengen = RED', evaluateCase(base({dest:'schengen',passport:'under3'})).overall==='RED');
   T('P2b','<3mo on UK = AMBER not RED', evaluateCase(base({passport:'under3'})).overall==='AMBER');
   T('P3','<6mo rule: UAE eVisa under3 = RED', evaluateCase(base({nationality:'IN',residence:'IN',dest:'uae',passport:'under3'})).overall==='RED');
   T('P4','Fixing passport restores GREEN', evaluateCase(base({passport:'valid6'})).overall==='GREEN');
 
-  /* DEPOSIT */
   T('DP1','Unexplained deposit downgrades funds', st(evaluateCase(base({deposit:'unexplained'})),'funds')==='ATTENTION');
   T('DP2','Explained deposit keeps GREEN', evaluateCase(base({deposit:'explained'})).overall==='GREEN');
   T('DP3','Explaining a deposit never lowers readiness',
     ord[evaluateCase(base({deposit:'explained'})).overall] >= ord[evaluateCase(base({deposit:'unexplained'})).overall]);
 
-  /* TIES */
   T('T1','Employed but no NOC → ties ATTENTION', st(evaluateCase(base({leaveApproved:false})),'ties')==='ATTENTION');
   T('T2','Strong ties upgrade short tenure', st(evaluateCase(base({empType:'employed1',homeTies:'strong'})),'ties')==='SUPPORTED');
   T('T3','No home ties downgrade 3+yr employment', st(evaluateCase(base({homeTies:'none'})),'ties')==='ATTENTION');
   T('T4','Unemployed + strong ties → SUPPORTED', st(evaluateCase(base({empType:'unemployed',homeTies:'strong'})),'ties')==='SUPPORTED');
   T('T5','Adding ties never lowers readiness', ord[evaluateCase(base({homeTies:'strong'})).overall]>=ord[evaluateCase(base({homeTies:'none'})).overall]);
 
-  /* COMPLIANCE */
   T('CM1','Active ban = RED', evaluateCase(base({compliance:'ban'})).overall==='RED');
   T('CM2','Unexplained overstay = AMBER never auto-RED', evaluateCase(base({compliance:'overstay-open'})).overall==='AMBER');
   T('CM3','Explained overstay = ATTENTION', st(evaluateCase(base({compliance:'overstay-explained'})),'compliance')==='ATTENTION');
   T('CM4','Explaining an overstay never lowers readiness',
     ord[evaluateCase(base({compliance:'overstay-explained'})).overall]>=ord[evaluateCase(base({compliance:'overstay-open'})).overall]);
 
-  /* BOUNDARIES */
   T('B1','Schengen 90 days fits', st(evaluateCase(base({dest:'schengen',tripDays:90})),'stay')==='SUPPORTED');
   T('B2','Schengen 91 = RED', evaluateCase(base({dest:'schengen',tripDays:91})).overall==='RED');
   T('B3','Japan waiver 30 fits / 31 fails',
@@ -620,20 +564,17 @@ function selfTest(){
   T('B7','Zero trip days → INSUFFICIENT INFO', evaluateCase(base({tripDays:0})).overall==='INSUFFICIENT INFO');
   T('B8','Savings 10,000,000 → GREEN, no overflow', evaluateCase(base({savings:10000000})).overall==='GREEN');
 
-  /* CURRENCY */
   T('C1','INR conversion appears in trace',
     evaluateCase(base({salaryMonthly:100000,salaryCur:'INR',savings:40000})).reqs.find(function(q){return q.id==='funds';}).trace.join('|').indexOf('INR')>-1);
   T('C2','Equivalent INR twin classifies identically',
     st(evaluateCase(base({salaryMonthly:567000,salaryCur:'INR'})),'funds')===st(evaluateCase(base()),'funds'));
   T('C3','Unknown currency → UNRESOLVED, never silent', st(evaluateCase(base({savingsCur:'XYZ'})),'funds')==='UNRESOLVED');
 
-  /* MONOTONICITY */
   T('N1','Adding insurance never lowers', ord[evaluateCase(base({dest:'schengen',insurance:true})).overall]>=ord[evaluateCase(base({dest:'schengen',insurance:false})).overall]);
   T('N2','More savings never lowers', ord[evaluateCase(base({savings:41000})).overall]>=ord[evaluateCase(base({savings:40000})).overall]);
   T('N3','Hotel on Schengen never hurts', ord[evaluateCase(base({dest:'schengen',hotelBooked:true})).overall]>=ord[evaluateCase(base({dest:'schengen',hotelBooked:false})).overall]);
   T('N4','Addressing refusal never hurts', ord[evaluateCase(base({refusal:'addressed'})).overall]>=ord[evaluateCase(base({refusal:'unaddressed'})).overall]);
 
-  /* INVARIANTS */
   T('I1','No numeric score anywhere', JSON.stringify(evaluateCase(base())).indexOf('"score"')===-1);
   T('I2','Counts reconcile',
     (function(){var x=evaluateCase(base({dest:'schengen',insurance:false}));
@@ -648,7 +589,6 @@ function selfTest(){
   T('I5','Every requirement carries a rule source', evaluateCase(base()).reqs.every(function(q){return !!q.ruleRef;}));
   T('I6','Every requirement carries a trace', evaluateCase(base()).reqs.every(function(q){return q.trace.length>0;}));
 
-  /* CASEWORKER GATES (v2.1) */
   T('CW1','Refusal with UNKNOWN reason → INSUFFICIENT INFO, never guessed',
     evaluateCase(base({refusal:'unknown-reason'})).overall==='INSUFFICIENT INFO');
   T('CW2','Same-destination refusal reads heavier in the trace (states equal, evidence decides, not fear)',
@@ -676,7 +616,6 @@ function selfTest(){
   T('CW12','Sponsor scope question appears only when sponsored',
     visibleQuestions(base({sponsor:'family'})).indexOf('egSponsorScope')>-1 && visibleQuestions(base()).indexOf('egSponsorScope')===-1);
 
-  /* EXPANDED DESTINATION COVERAGE (v2.2) */
   T('XC1','IN→US routes to B-1/B-2', evaluateCase(base({dest:'us'})).routeKey==='us-b1b2');
   T('XC2','IN→US strong case = GREEN', evaluateCase(base({dest:'us'})).overall==='GREEN');
   T('XC3','IN→Canada routes to TRV', evaluateCase(base({dest:'ca'})).routeKey==='ca-trv');
@@ -712,9 +651,6 @@ function selfTest(){
     (function(){var ref=JSON.stringify(evaluateCase(base({dest:'tr',supportVisa:'yes'})));for(var i=0;i<5;i++){if(JSON.stringify(evaluateCase(base({dest:'tr',supportVisa:'yes'})))!==ref)return false;}return true;})());
   return {version:VERSION,pass:P,fail:F,total:P+F,results:results};
 }
-/* --- runtime rule-pack override: update rules by uploading ONE JSON file, no redeploy ---
-   assets/rulepacks.json shape: {packDate:"Sep 2026", fx:{INR:0.044,...}, packs:{"uk-visitor":{fee:"£140",maxDays:180,...}}}
-   Merges over the embedded packs; embedded packs remain the offline fallback. */
 var PACKS_SOURCE='embedded';
 function applyPackOverride(j){
   if(!j||typeof j!=='object')return false;
@@ -725,7 +661,6 @@ function applyPackOverride(j){
   PACKS_SOURCE='rulepacks.json · '+(j.version||PACK_DATE);
   return true;
 }
-/* reflect the live rule-pack date into any ".pack-date" stamp on the page */
 function fillPackDate(){try{var n=document.querySelectorAll('.pack-date');for(var i=0;i<n.length;i++)n[i].textContent=PACK_DATE;}catch(e){}}
 fillPackDate();
 if(typeof fetch==='function'){
@@ -738,7 +673,6 @@ return {evaluate:evaluateCase,selfTest:selfTest,PACKS:PACKS,FX:FX,VERSION:VERSIO
 })();
 
 
-/* ============ Journiq journey stage, live rule-engine UI v2 ============ */
 (function(){
   var form=document.getElementById('engForm'); if(!form)return;
   var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -849,7 +783,6 @@ return {evaluate:evaluateCase,selfTest:selfTest,PACKS:PACKS,FX:FX,VERSION:VERSIO
     if(halo)halo.setAttribute('fill',col);
     if(rip)rip.setAttribute('stroke',col);
     if(txt)txt.setAttribute('fill','#EAF1FF');
-    /* this link's analysis is done: lock it SOLID (stop the flowing dash) and end its flow pulse */
     if(l){l.setAttribute('stroke',col);l.setAttribute('opacity','.95');l.setAttribute('stroke-width','1.8');l.classList.add('egLink--done');}
     if(pulse)pulse.remove();
     g.classList.remove('lit'); try{g.getBoundingClientRect();}catch(e){} g.classList.add('lit');
@@ -870,7 +803,6 @@ return {evaluate:evaluateCase,selfTest:selfTest,PACKS:PACKS,FX:FX,VERSION:VERSIO
       if(k<1)requestAnimationFrame(f); else g.remove();
     })(t0);
   }
-  /* freeze the graph to a constant, settled final state once the read is complete */
   function settleViz(){
     var svg=document.getElementById('engViz'); if(!svg)return;
     svg.classList.add('eng-settled');
@@ -935,7 +867,6 @@ return {evaluate:evaluateCase,selfTest:selfTest,PACKS:PACKS,FX:FX,VERSION:VERSIO
     chain.innerHTML=chainSteps.map(function(s,i){return '<span data-step="'+i+'">'+s+'</span>';}).join('<b>→</b>');
     var viz=buildViz(res,p);
     movePlane(viz,0);
-    /* fresh run: un-freeze the graph if a previous run settled it */
     var vsvg=document.getElementById('engViz'); if(vsvg){vsvg.classList.remove('eng-settled'); try{vsvg.unpauseAnimations();}catch(e){}}
 
     var lines=[];
@@ -956,7 +887,6 @@ return {evaluate:evaluateCase,selfTest:selfTest,PACKS:PACKS,FX:FX,VERSION:VERSIO
       runBusy(false);
       movePlane(viz,1);
       if(!RM)setTimeout(sweepViz,120);
-      /* analysis complete: mark every chain step done, then freeze the graph to a constant final state */
       var chEnd=document.getElementById('engChain');
       if(chEnd)chEnd.querySelectorAll('span').forEach(function(s){s.classList.remove('on');s.classList.add('done');});
       if(!RM)setTimeout(settleViz,420);
@@ -1003,7 +933,6 @@ return {evaluate:evaluateCase,selfTest:selfTest,PACKS:PACKS,FX:FX,VERSION:VERSIO
       if(L.t!=='')con.insertAdjacentHTML('beforeend','<div class="eng-line eng-c-'+L.c+'">'+L.t+'</div>');
       if(L.status)status.textContent=L.status;
       if(L.step!==undefined){var cur=chain.querySelector('[data-step="'+L.step+'"]');if(cur){
-        /* a step we leave is COMPLETE (solid ✓), not reverted; current step is working */
         chain.querySelectorAll('span.on').forEach(function(s){if(s!==cur){s.classList.remove('on');s.classList.add('done');}});
         cur.classList.remove('done');cur.classList.add('on');}}
       if(L.card!==undefined)out.insertAdjacentHTML('beforeend',cardFor(res.reqs[L.card]));
@@ -1033,7 +962,6 @@ return {evaluate:evaluateCase,selfTest:selfTest,PACKS:PACKS,FX:FX,VERSION:VERSIO
     var stat=document.getElementById('engStatus'); if(stat)stat.textContent='';
     document.getElementById('engForm').scrollIntoView({block:'center'});
   });
-  /* ---- run the engine inside the destination overlay, pre-filled from the visitor's profile ---- */
   var stageHome=null,stageNext=null;
   window.WHIZZA_RESTORE_STAGE=function(){var st=document.getElementById('engStage');
     if(stageHome&&st&&st.parentElement&&st.parentElement.id==='dpEngineSlot'){
@@ -1085,8 +1013,6 @@ return {evaluate:evaluateCase,selfTest:selfTest,PACKS:PACKS,FX:FX,VERSION:VERSIO
       return ('wz'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)).slice(0,32);
     }
   }
-  // Records every stress-test / calculator session server-side. Fails silently when no API
-  // base (or same-origin /api proxy) is reachable, and never blocks the UI.
   function whizzaSendTelemetry(type,payload){
     if(window.WHIZZA_TELEMETRY_ENABLED===false)return;
     try{

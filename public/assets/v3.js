@@ -1,14 +1,11 @@
-/* Whizza v3 — The Clarity Atlas. Progressive enhancement only. */
 (function () {
   'use strict';
   var RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-  /* sticky nav shadow on scroll */
   var nav = document.getElementById('nav');
   function onScroll() { if (nav) nav.classList.toggle('scrolled', window.scrollY > 8); }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* mobile menu */
   var burger = document.getElementById('burger');
   var menu = document.getElementById('mobileMenu');
   var mmClose = document.getElementById('mmClose');
@@ -29,7 +26,6 @@
   }
   addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
-  /* reveal on scroll */
   var reveals = [].slice.call(document.querySelectorAll('.reveal'));
   if (RM || !('IntersectionObserver' in window)) {
     reveals.forEach(function (el) { el.classList.add('in'); });
@@ -42,7 +38,6 @@
     reveals.forEach(function (el) { io.observe(el); });
   }
 
-  /* Case Map interaction */
   var AREAS = {
     profile: {
       label: 'Personal profile', status: 'st-info', statusText: 'Complete',

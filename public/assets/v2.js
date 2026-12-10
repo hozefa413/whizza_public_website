@@ -1,12 +1,8 @@
-/* v2.html page behaviour (year, sticky nav, mobile menu, reveal, canvas). External
-   so the page runs under the site CSP, which forbids inline script. */
-// Year
 (function () {
   var y = document.getElementById('yr');
   if (y) y.textContent = String(new Date().getFullYear());
 })();
 
-// Sticky nav state + mobile menu
 (function () {
   var nav = document.getElementById('nav');
   var burger = document.getElementById('burger');
@@ -32,7 +28,6 @@
   }
 })();
 
-// Scroll reveal
 (function () {
   var items = document.querySelectorAll('.rv');
   if (!('IntersectionObserver' in window)) {
@@ -47,7 +42,6 @@
   items.forEach(function (el) { io.observe(el); });
 })();
 
-// Hero network canvas
 (function () {
   var canvas = document.getElementById('net');
   if (!canvas || !canvas.getContext) return;

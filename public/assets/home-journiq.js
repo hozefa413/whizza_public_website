@@ -1,8 +1,3 @@
-/* Journiq chat popup — coming soon.
-   Small floating window anchored above the launcher (like a typical web-app
-   chatbot). Hover shows the "Coming soon" bubble (CSS); click toggles the
-   popup, whose content is the coming-soon state. External file to comply with
-   the site's strict CSP (script-src 'self'; no inline scripts). */
 (function () {
   var fab = document.getElementById('jqFab');
   var panel = document.getElementById('jqPanel');
@@ -30,7 +25,6 @@
     if (e.key === 'Escape' && isOpen()) close();
   });
 
-  // Click outside the popup (and not on the launcher) closes it.
   document.addEventListener('click', function (e) {
     var opener = e.target.closest ? e.target.closest('[data-action="journiq-open"]') : null;
     if (opener) { e.preventDefault(); e.stopPropagation(); open(); return; }

@@ -1,20 +1,11 @@
-/* ============ knowledge-base verified date ============ */
-/* Single source of truth for every "verified …" stamp on the site. */
-/* Update this one line when the knowledge base is re-verified; the */
-/* command bar, destination cards and Source-of-truth cards all read it. */
 window.KB_VERIFIED='10 Nov 2026';
 
-/* starfield removed with the light retheme */
 
-/* ============ nav scroll ============ */
 addEventListener('scroll',()=>document.getElementById('topnav').classList.toggle('scrolled',scrollY>40));
 
-/* ============ reveal on scroll ============ */
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-/* hero globe now driven by the spatial layer (bottom of file) */
-/* ============ command bar ============ */
 const PLACEHOLDERS=['Can I travel to Japan?','What do I need for a UK visitor visa?','I’m travelling with my family to France.',
   'My visa was refused. What should I do next?','Which documents do I need?','What is the official government website?'];
 let phi=0;
@@ -47,7 +38,6 @@ function askCmd(){
 document.getElementById('cmdIn').addEventListener('keydown',e=>{if(e.key==='Enter')askCmd();if(e.key==='Escape')closeCmd();});
 
 
-/* ============ hand-drawn destination scenes (no stock, no network) ============ */
 const SCENES={
  alps:{cap:'Swiss Alps',sky:['#1B2A5E','#4CC9F0'],glow:'#BFE8FF',
    art:`<polygon points="0,200 60,110 110,170 170,80 235,175 300,105 360,165 420,120 420,260 0,260" fill="#0B1030"/>
@@ -136,7 +126,6 @@ function sceneSVG(key,h=200){
   </svg>`;
 }
 
-/* ============ destinations ============ */
 const DESTS=[
   {c:'United Kingdom',fee:'£135',stay:'Up to 6 months',ptime:'~3 weeks (official guideline)',cc:'gb',f:'🇬🇧',cities:'London • Edinburgh • Manchester',visa:'Visa required · Visitor',prep:4,
    gov:['UK Government · GOV.UK','https://www.gov.uk/standard-visitor'],apply:['Official application portal','https://www.gov.uk/apply-to-come-to-the-uk'],
@@ -187,14 +176,11 @@ const DESTS=[
    guide:['Visitor visa guidance','https://www.immigration.govt.nz/new-zealand-visas'],emb:['NZ missions','https://www.mfat.govt.nz'],
    bio:'Sometimes',route:'Online',type:'Visitor',auth:'NZ Government'},
 ];
-/* all destinations share the single knowledge-base verified date */
 DESTS.forEach(d=>{d.verified=window.KB_VERIFIED;});
-/* fill static "Source of truth" verified dates from the knowledge base */
 document.querySelectorAll('.sot-verified[data-dest]').forEach(el=>{
   const d=DESTS.find(x=>x.c===el.dataset.dest);
   if(d&&d.verified)el.textContent='· verified '+d.verified;
 });
-/* any other bare "verified date" stamps also read the single KB date */
 document.querySelectorAll('.kb-verified-date').forEach(el=>{el.textContent=window.KB_VERIFIED;});
 const FILTERS=[['all','All destinations'],['fast','⚡ eVisa / fast prep'],['schengen','Schengen'],['deep','Deeper preparation']];
 const DCAT=d=>d.c==='Türkiye'||d.c==='Japan'||d.c==='UAE'?'fast':(d.visa.includes('Schengen')?'schengen':(d.prep>=4?'deep':'all'));
@@ -327,7 +313,6 @@ function renderDestIntel(i){
 function closeDest(){document.getElementById('dpage').classList.remove('on');document.body.style.overflow='';if(window.WHIZZA_RESTORE_STAGE)window.WHIZZA_RESTORE_STAGE();}
 addEventListener('keydown',e=>{if(e.key==='Escape')closeDest();});
 
-/* ============ evidence graph ============ */
 (function(){
   const N=[['Passport',80,210],['Identity',200,120],['Employment',200,300],['Salary',340,340],
     ['Bank credits',480,300],['Savings',480,120],['Travel cost',620,200],['Hotel',760,120],
@@ -355,10 +340,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeDest();});
       font-size:.78rem;letter-spacing:.2em;color:rgba(180,190,240,.6)">EVERY DOCUMENT FEEDS ONE STORY</div>`;
 })();
 
-/* legacy stress test removed, replaced by WHIZZA_ENGINE below */
 
 
-/* ============ journiq typing ============ */
 (function(){
   const msg='“Good morning, Ayaan.\nYour UK application is 86% ready.”';
   const el=document.getElementById('jmsg');
@@ -369,9 +352,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeDest();});
     .observe(document.querySelector('.journiq'));
 })();
 
-/* ============ delegated action dispatcher ============
-   Replaces every inline on* handler so the Content-Security-Policy can drop
-   script-src 'unsafe-inline'. Elements opt in with data-action (+ data-i / data-fill). */
 function attrEsc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 (function(){
   function run(action,el){

@@ -1,6 +1,3 @@
-/* Pricing scope toggle (Individual / Family). Display only: the website sells
-   nothing; prices charged are set server-side, never taken from the page.
-   External file so the page needs no inline script under the site CSP. */
 (function () {
   function setBilling(mode){
     var ind=mode==='ind';

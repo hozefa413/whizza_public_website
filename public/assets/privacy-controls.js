@@ -10,7 +10,6 @@
     try {
       var match = document.cookie.match(new RegExp('(?:^|; )' + consentKey.replace(/[.$?*|{}()[\]\\/+^]/g, '\\$&') + '=([^;]*)'));
       if (match) return decodeURIComponent(match[1]);
-      // Retain an existing choice from the earlier local-storage implementation.
       return window.localStorage.getItem(consentKey);
     } catch (error) {
       console.warn('Cookie preference storage is unavailable:', error);

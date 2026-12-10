@@ -50,3 +50,43 @@ test('target=_blank links carry rel=noopener', () => {
     for (const m of s.matchAll(/<a\b[^>]*target=["']?_blank[^>]*>/gi)) assert.match(m[0], /rel=["'][^"']*noopener/i, `${rel(f)}: ${m[0].slice(0, 80)}`);
   }
 });
+
+// Everything in public/ is readable with View Source / Inspect Element, so it must hold nothing internal.
+const join = path.join, extname = path.extname;
+function shipped(dir = path.join(root, 'public')) {
+  return readdirSync(dir).flatMap(n => {
+    const p = join(dir, n);
+    return statSync(p).isDirectory() ? shipped(p) : [p];
+  });
+}
+
+test('the public site ships no source maps, no HTML comments and no comment lines in its own scripts', () => {
+  for (const p of shipped()) {
+    assert.notEqual(extname(p), '.map', `${p} is a source map`);
+    const text = extname(p) === '.html' || extname(p) === '.js' ? readFileSync(p, 'utf8') : '';
+    if (extname(p) === '.html') assert.doesNotMatch(text, /<!--/, `${p} contains an HTML comment`);
+    if (extname(p) === '.js' && !p.endsWith('minisearch.js')) {
+      assert.doesNotMatch(text, /^\s*\/\/|^\s*\/\*/m, `${p} contains a comment line`);
+      assert.doesNotMatch(text, /sourceMappingURL/, `${p} points at a source map`);
+    }
+  }
+});
+
+test('the public site contains no secrets, private addresses or internal hostnames', () => {
+  const bad = [
+    [/(?:sk|pk|rk)_(?:live|test)_[A-Za-z0-9]{10,}/, 'payment key'],
+    [/AKIA[0-9A-Z]{16}/, 'AWS key'],
+    [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, 'private key'],
+    [/\bgh[pousr]_[A-Za-z0-9]{30,}/, 'GitHub token'],
+    [/\bBearer\s+[A-Za-z0-9._-]{20,}/, 'bearer token'],
+    [/(?:^|[^\d.])(?:10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(?:1[6-9]|2\d|3[01])\.\d+\.\d+)(?![\d.])/, 'private IP address'],
+    [/https?:\/\/(?:localhost|127\.0\.0\.1)/, 'local URL'],
+    [/\.internal\b|\.corp\b|\.local\b(?!e)/, 'internal hostname'],
+    [/(?:api[_-]?key|client[_-]?secret|password)\s*[:=]\s*['"][^'"]{6,}['"]/i, 'hard-coded credential'],
+  ];
+  for (const p of shipped()) {
+    if (!/\.(html|js|json|css|txt|xml|webmanifest)$/.test(p)) continue;
+    const text = readFileSync(p, 'utf8');
+    for (const [re, what] of bad) assert.doesNotMatch(text, re, `${p} contains a ${what}`);
+  }
+});

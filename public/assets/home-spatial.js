@@ -1,12 +1,7 @@
-/* ================================================================
-   SPATIAL LAYER, dependency-free 3D. Every effect maps to:
-   GLOBAL · DESTINATION · JOURNEY · INTELLIGENCE · EVIDENCE · TRUST
-   ================================================================ */
 (function(){
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const MOBILE=innerWidth<820;
 
-/* ---------- 1+2+3+11: the living world (canvas 3D dot globe) ---------- */
 const cv=document.getElementById('globeCanvas');
 if(cv&&cv.getContext){
   const ctx=cv.getContext('2d');
@@ -18,7 +13,6 @@ if(cv&&cv.getContext){
     R=Math.min(W,H)*.365;cx=W/2;cy=H*.55;}
   addEventListener('resize',size);size();
 
-  /* stylized landmass, 10° grid, 80N→70S */
   const MASK=['000000000000111100000000000000000000','000000111111111110001111111111111111',
     '011111111111000010011111111111111110','000001111111000000111111111111111111',
     '000000111111000001111111111111100000','000000111110000001111111111111110000',
@@ -59,23 +53,18 @@ if(cv&&cv.getContext){
     if(tRy!==null){ry+=(tRy-ry)*.08;rx+=(tRx-rx)*.08;}
     zoom+=(tZoom-zoom)*.07;
     ctx.clearRect(0,0,W,H);
-    /* atmosphere */
     let g=ctx.createRadialGradient(cx,cy,R*zoom*.6,cx,cy,R*zoom*1.45);
     g.addColorStop(0,'rgba(99,91,255,.14)');g.addColorStop(.72,'rgba(43,179,236,.09)');g.addColorStop(1,'rgba(0,0,0,0)');
     ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R*zoom*1.45,0,7);ctx.fill();
-    /* sphere body */
     g=ctx.createRadialGradient(cx-R*zoom*.35,cy-R*zoom*.4,R*zoom*.1,cx,cy,R*zoom);
     g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(222,229,252,.95)');
     ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R*zoom,0,7);ctx.fill();
-    /* rim */
     ctx.strokeStyle='rgba(91,83,245,.32)';ctx.lineWidth=1.2*DPR;
     ctx.beginPath();ctx.arc(cx,cy,R*zoom,0,7);ctx.stroke();
-    /* land dots */
     for(const d of dots){const q=rot(d);if(q.z<-.12)continue;
       const a=.16+.5*Math.max(0,q.z);
       ctx.fillStyle='rgba(70,80,160,'+a.toFixed(2)+')';
       ctx.beginPath();ctx.arc(cx+q.x*R*zoom,cy-q.y*R*zoom,(q.z>.4?1.5:1.1)*DPR,0,7);ctx.fill();}
-    /* arcs + comets (journeys) */
     for(let i=0;i<arcs.length;i++){const c=arcs[i];
       ctx.beginPath();let started=false;
       for(let s=0;s<=32;s++){const p=proj(slerpArc(dubai.v,c.v,s/32));
@@ -84,7 +73,6 @@ if(cv&&cv.getContext){
       ctx.strokeStyle='rgba(0,163,141,.35)';ctx.lineWidth=1*DPR;ctx.stroke();
       if(!RM){const tt=((now/2600)+i*.2)%1;const p=proj(slerpArc(dubai.v,c.v,tt));
         if(p.z>-.05){ctx.fillStyle='#00A38D';ctx.beginPath();ctx.arc(p.X,p.Y,2.2*DPR,0,7);ctx.fill();}}}
-    /* destination nodes */
     for(const c of cities){const p=proj(c.v);if(p.z<.02)continue;
       const hot=hover===c;
       const pulse=RM?0:(Math.sin(now/500+c.lo)+1)*.5;
@@ -95,14 +83,12 @@ if(cv&&cv.getContext){
     requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
-  /* pause when unseen, performance is a feature */
   new IntersectionObserver(e=>{const on=e[0].isIntersecting&&!document.hidden;
     if(on&&!running){running=true;t0=performance.now();requestAnimationFrame(draw);}else running=on;},
     {threshold:.05}).observe(cv);
   document.addEventListener('visibilitychange',()=>{const on=!document.hidden;
     if(on&&!running){running=true;t0=performance.now();requestAnimationFrame(draw);}else if(!on)running=false;});
 
-  /* interaction: drag to rotate, hover to reveal, click to travel */
   const pos=e=>{const r=cv.getBoundingClientRect();
     return{x:(e.clientX-r.left)*DPR,y:(e.clientY-r.top)*DPR};};
   cv.addEventListener('pointerdown',e=>{dragging=true;tRy=null;lx=e.clientX;ly=e.clientY;});
@@ -125,7 +111,6 @@ if(cv&&cv.getContext){
   cv.addEventListener('click',()=>{
     if(!hover||hover.idx<0)return;
     const c=hover,veil=document.getElementById('zoomveil');
-    /* cinematic: world → destination (center the city, breathe in, then arrive) */
     tRy=c.lo*Math.PI/180-Math.PI/2;tRx=c.la*Math.PI/180*.85;tZoom=RM?1:1.75;
     gcard.classList.remove('on');
     setTimeout(()=>veil.classList.add('on'),RM?0:450);
@@ -134,7 +119,6 @@ if(cv&&cv.getContext){
   });
 }
 
-/* ---------- 9: tactile country cards (tilt + scene parallax) ---------- */
 if(!RM&&matchMedia('(hover:hover)').matches){
   const grid=document.getElementById('destGrid');
   grid?.addEventListener('pointermove',e=>{
@@ -150,7 +134,6 @@ if(!RM&&matchMedia('(hover:hover)').matches){
   });
 }
 
-/* ---------- 5: the evidence universe (hover = show why) ---------- */
 (function(){
   const eg=document.getElementById('egraph');
   if(!eg||!window.__EG)return;
@@ -180,7 +163,6 @@ if(!RM&&matchMedia('(hover:hover)').matches){
   }
 })();
 
-/* ---------- 6: Journiq, a calm intelligence, not a robot ---------- */
 (function(){
   const c=document.getElementById('orbCanvas');if(!c)return;
   const x=c.getContext('2d');const S=64*Math.min(devicePixelRatio||1,2);
@@ -211,7 +193,6 @@ if(!RM&&matchMedia('(hover:hover)').matches){
     if(on&&!run){run=true;requestAnimationFrame(frame);}else run=on;},{threshold:.1}).observe(c);
 })();
 
-/* ---------- 4: the journey becomes spatial as you travel it ---------- */
 (function(){
   const sec=document.getElementById('how');if(!sec||RM)return;
   const steps=[...sec.querySelectorAll('.jstep')];
@@ -226,7 +207,6 @@ if(!RM&&matchMedia('(hover:hover)').matches){
   upd();
 })();
 
-/* ---------- 10: the world converges into one journey (caption injection removed) ---------- */
 (function(){
   const fin=document.querySelector('.final');if(!fin)return;
   const c=document.createElement('canvas');
@@ -259,7 +239,6 @@ if(!RM&&matchMedia('(hover:hover)').matches){
 })();
 })();
 
-/* ============ top nav dropdowns (Product / Solutions) ============ */
 (function(){
   const groups=[...document.querySelectorAll('.topnav-group')];
   groups.forEach(g=>{
