@@ -71,6 +71,7 @@ p, li { text-wrap: pretty; }
 .mobile-sticky-cta { display: none; }
 .legal-page {
   min-height: 100vh;
+  min-height: 100svh;
   padding: 48px 20px;
   background: #F6F8FE;
   color: #111631;
@@ -109,3 +110,41 @@ p, li { text-wrap: pretty; }
   .site-cookie-banner { right: 10px; bottom: 10px; width: calc(100vw - 20px); }
   .site-cookie-manage { bottom: calc(136px + env(safe-area-inset-bottom)); }
 }
+
+/* ---- Design polish (site-wide) ---- */
+
+/* Nothing scrolls sideways: scroll-reveal elements wait off-screen before they appear; clip them. */
+html, body { overflow-x: clip; }
+
+/* Buttons keep their label on one line wherever there is room for it. */
+@media (min-width: 640px) {
+  .btn, button.btn, a.btn { white-space: nowrap; }
+}
+
+/* Keyboard users keep their place: inputs that drop the browser outline still get a visible focus ring. */
+.st-in:focus-visible,
+.cmdbar input:focus-visible,
+.survey-form select:focus-visible,
+.survey-form input:focus-visible,
+.survey-form textarea:focus-visible,
+.country-picker-input:focus-visible,
+.country-picker-option:focus-visible {
+  outline: 2px solid var(--indigo, #5B53F5) !important;
+  outline-offset: 2px;
+}
+
+/* Code and numbers: slashed zero so 0 and O are never confused (access codes, ids, versions). */
+code, pre, kbd, samp, .mono {
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  font-variant-numeric: slashed-zero;
+  font-feature-settings: "zero" 1;
+}
+
+/* Pull quotes: the opening quotation mark hangs outside the text edge so lines start on one edge (where supported). */
+blockquote, q, .quote { hanging-punctuation: first; }
+
+/* Small text stays readable: nothing below 12px, and small caps-style labels are not thin. */
+small, .small, .fine { font-size: max(.75rem, 12px); }
+
+/* The wordmark never breaks across lines. */
+.brand, .brand .bw { white-space: nowrap; flex-shrink: 0; }
